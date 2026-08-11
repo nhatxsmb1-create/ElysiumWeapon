@@ -58,7 +58,16 @@ public class GuiListener implements Listener {
         if (!(e.getPlayer() instanceof Player player)) return;
         ElysiumGui gui = openGuis.get(player.getUniqueId());
         if (gui == null) return;
-        gui.onClose(player);
-        openGuis.remove(player.getUniqueId());
+
+        // Check sau 1 tick - neu player mo GUI moi thi khong unregister
+        org.bukkit.Bukkit.getScheduler().runTaskLater(
+            org.bukkit.Bukkit.getPluginManager().getPlugin("ElysiumWeapon"), () -> {
+                // Neu GUI trong map van la GUI nay thi player thuc su dong
+                if (openGuis.get(player.getUniqueId()) == gui) {
+                    gui.onClose(player);
+                    openGuis.remove(player.getUniqueId());
+                }
+            }, 1L
+        );
     }
 }
