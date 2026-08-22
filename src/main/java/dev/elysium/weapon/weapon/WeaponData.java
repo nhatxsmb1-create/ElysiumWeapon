@@ -73,16 +73,19 @@ public class WeaponData {
 
     public static class PassiveData {
         private final String id;
+        private final String name;
         private final String description;
         private final java.util.Map<String, Object> properties;
 
-        public PassiveData(String id, String description, java.util.Map<String, Object> properties) {
+        public PassiveData(String id, String name, String description, java.util.Map<String, Object> properties) {
             this.id          = id;
+            this.name        = name;
             this.description = description;
             this.properties  = properties;
         }
 
         public String getId()          { return id; }
+        public String getName()        { return name; }
         public String getDescription() { return description; }
         public Object get(String key)  { return properties.get(key); }
         public double getDouble(String key, double def) {

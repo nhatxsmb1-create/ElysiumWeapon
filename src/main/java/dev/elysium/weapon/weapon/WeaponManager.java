@@ -79,6 +79,7 @@ public class WeaponManager {
         Map<String, Object> props = new HashMap<>(s.getValues(false));
         return new WeaponData.PassiveData(
                 s.getString("id", "UNKNOWN"),
+                s.getString("name", "&6[Nội Tại] " + s.getString("id", "UNKNOWN")),
                 s.getString("description", ""),
                 props
         );
