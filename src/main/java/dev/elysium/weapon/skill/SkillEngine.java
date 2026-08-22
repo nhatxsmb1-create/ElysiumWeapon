@@ -78,7 +78,7 @@ public class SkillEngine {
 
         // Hiệu ứng & Âm thanh
         animationEngine.play(player, skill.getAnimationType(), skill.getParticleType());
-        playSound(player, skill.getSoundType());
+        playSound(player, weapon, skill);
 
         // Thông báo ActionBar
         player.sendActionBar(color("&b" + skill.getName() + " &f| &7CD: &e" + finalCooldown + "s"));
@@ -99,7 +99,7 @@ public class SkillEngine {
             int ticks = 0;
             @Override public void run() {
                 if (ticks++ >= 5) { cancel(); return; }
-                spawnParticles(player.getLocation().add(0, 1, 0), skill(s), 5, 0.2);
+                spawnParticles(player, w, s, player.getLocation().add(0, 1, 0), 5, 0.2);
                 for (Entity e : player.getNearbyEntities(2.5, 2.5, 2.5)) {
                     if (!isValidTarget(player, e) || hitTargets.contains(e.getUniqueId())) continue;
                     hitTargets.add(e.getUniqueId());
@@ -119,7 +119,7 @@ public class SkillEngine {
             if (!isValidTarget(player, e) || e.getLocation().distanceSquared(loc) > radSq) continue;
             dealDamageWithMastery(player, (LivingEntity) e, w.getBaseDamage() * dmgMult, w, "SKILL2");
         }
-        spawnRingParticles(loc, skill(s), radius);
+        spawnRingParticles(player, w, s, loc, radius);
     }
 
     private void executeSakuraBloom(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
@@ -140,7 +140,7 @@ public class SkillEngine {
                 arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
                 arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
 
-                spawnParticles(arrow.getLocation(), skill(s), 5, 0.1);
+                spawnParticles(player, w, s, arrow.getLocation(), 5, 0.1);
                 fired++;
             }
         }.runTaskTimer(plugin, 0L, 2L);
@@ -167,7 +167,7 @@ public class SkillEngine {
             }
             target.setVelocity(kbVec);
         }
-        spawnRingParticles(loc, skill(s), radius);
+        spawnRingParticles(player, w, s, loc, radius);
         loc.getWorld().createExplosion(loc, 0f, false, false);
     }
 
@@ -214,7 +214,7 @@ public class SkillEngine {
                                     (target.getLocation().getZ() - impact.getZ()) * 0.3
                             ));
                         }
-                        spawnRingParticles(impact, skill(s), radius);
+                        spawnRingParticles(player, w, s, impact, radius);
                         impact.getWorld().createExplosion(impact, 0f, false, false);
                     }
                 }.runTaskLater(plugin, 12L);
@@ -237,7 +237,7 @@ public class SkillEngine {
             @Override public void run() {
                 if (ticks++ > 30 || !player.isOnline()) { cancel(); return; }
                 loc.add(dir);
-                spawnParticles(loc, skill(s), 3, 0.1);
+                spawnParticles(player, w, s, loc, 3, 0.1);
 
                 for (Entity e : loc.getWorld().getNearbyEntities(loc, 1.2, 1.2, 1.2)) {
                     if (!isValidTarget(player, e) || hitTargets.contains(e.getUniqueId())) continue;
@@ -263,7 +263,7 @@ public class SkillEngine {
             dealDamageWithMastery(player, target, w.getBaseDamage(), w, "SKILL2");
             target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, freezeTicks, 10));
         }
-        spawnRingParticles(loc, skill(s), radius);
+        spawnRingParticles(player, w, s, loc, radius);
     }
 
     private void executeAbsoluteZero(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
@@ -282,7 +282,7 @@ public class SkillEngine {
                         if (!isValidTarget(player, e) || e.getLocation().distanceSquared(center) > radSq) continue;
                         dealDamageWithMastery(player, (LivingEntity) e, w.getBaseDamage() * finalDmgMult, w, "ULTIMATE");
                     }
-                    spawnRingParticles(center, skill(s), radius);
+                    spawnRingParticles(player, w, s, center, radius);
                     cancel(); return;
                 }
                 if (tick % 5 == 0) {
@@ -290,7 +290,7 @@ public class SkillEngine {
                         if (!isValidTarget(player, e) || e.getLocation().distanceSquared(center) > radSq) continue;
                         ((LivingEntity) e).addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 10, slowAmp));
                     }
-                    spawnParticles(center, skill(s), 15, radius * 0.4);
+                    spawnParticles(player, w, s, center, 15, radius * 0.4);
                 }
             }
         }.runTaskTimer(plugin, 0L, 1L);
@@ -304,7 +304,7 @@ public class SkillEngine {
         arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
         arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
         arrow.setPierceLevel(10);
-        spawnParticles(arrow.getLocation(), skill(s), 5, 0.2);
+        spawnParticles(player, w, s, arrow.getLocation(), 5, 0.2);
     }
 
     private void executeRainOfArrows(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
@@ -356,7 +356,7 @@ public class SkillEngine {
                 }
                 double progress = (double) tick / chargeTicks;
                 player.sendActionBar(color("&a▶ Đang tụ lực: &f" + String.format("%.0f%%", progress * 100)));
-                spawnParticles(player.getLocation(), skill(s), 5, progress * 1.5);
+                spawnParticles(player, w, s, player.getLocation(), 5, progress * 1.5);
             }
         }.runTaskTimer(plugin, 0L, 1L);
     }
@@ -382,7 +382,7 @@ public class SkillEngine {
         player.teleport(behind);
 
         dealDamageWithMastery(player, target, w.getBaseDamage() * dmgMult * 1.5, w, "SKILL1");
-        spawnParticles(target.getLocation(), skill(s), 20, 0.5);
+        spawnParticles(player, w, s, target.getLocation(), 20, 0.5);
     }
 
     private void executeBladeStorm(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
@@ -399,7 +399,7 @@ public class SkillEngine {
                     if (!isValidTarget(player, e) || e.getLocation().distanceSquared(loc) > 9.0) continue;
                     dealDamageWithMastery(player, (LivingEntity) e, w.getBaseDamage() * dmgMult, w, "SKILL2");
                 }
-                spawnRingParticles(loc, skill(s), 3.0);
+                spawnRingParticles(player, w, s, loc, 3.0);
             }
         }.runTaskTimer(plugin, 0L, Math.max(1, duration / hits));
     }
@@ -442,7 +442,7 @@ public class SkillEngine {
                     else             dealDamage(player, target, finalDmg);
 
                     spawnParticles(target.getLocation().add(0, 1, 0), combo.getParticleType(), 8, 0.3);
-                    playSound(player, combo.getSoundType());
+                    playSoundRaw(player, combo.getSoundType());
                 }
             }.runTaskLater(plugin, i * 4L);
         }
@@ -543,7 +543,6 @@ public class SkillEngine {
         }
         return closest;
     }
-
     private String getSkillSlot(WeaponData w, WeaponData.SkillData s) {
         if (s == w.getSkill1())   return "SKILL1";
         if (s == w.getSkill2())   return "SKILL2";
@@ -558,14 +557,37 @@ public class SkillEngine {
         return 0;
     }
 
-    private void spawnParticles(Location loc, String type, int count, double spread) {
+    private void spawnParticles(Player player, WeaponData w, WeaponData.SkillData s, Location loc, int count, double spread) {
+        if (loc == null || loc.getWorld() == null || s == null) return;
+        String type = plugin.getWeaponManager().getSkinParticle(player, w.getId(), s.getId(), s.getParticleType());
+        Particle p;
+        try { p = Particle.valueOf(type); } catch (Exception e) { p = Particle.CRIT; }
+        loc.getWorld().spawnParticle(p, loc, count, spread, spread, spread, 0.05);
+    }
+
+    private void spawnParticlesRaw(Location loc, String type, int count, double spread) {
         if (loc == null || loc.getWorld() == null) return;
         Particle p;
         try { p = Particle.valueOf(type); } catch (Exception e) { p = Particle.CRIT; }
         loc.getWorld().spawnParticle(p, loc, count, spread, spread, spread, 0.05);
     }
 
-    private void spawnRingParticles(Location center, String type, double radius) {
+    private void spawnRingParticles(Player player, WeaponData w, WeaponData.SkillData s, Location center, double radius) {
+        if (center == null || center.getWorld() == null || s == null) return;
+        String type = plugin.getWeaponManager().getSkinParticle(player, w.getId(), s.getId(), s.getParticleType());
+        Particle p;
+        try { p = Particle.valueOf(type); } catch (Exception e) { p = Particle.CRIT; }
+        
+        World world = center.getWorld();
+        for (int i = 0; i < 36; i += 2) {
+            double angle = Math.toRadians(i * 10);
+            double x = center.getX() + radius * Math.cos(angle);
+            double z = center.getZ() + radius * Math.sin(angle);
+            world.spawnParticle(p, x, center.getY() + 0.2, z, 1, 0, 0, 0, 0);
+        }
+    }
+
+    private void spawnRingParticlesRaw(Location center, String type, double radius) {
         if (center == null || center.getWorld() == null) return;
         Particle p;
         try { p = Particle.valueOf(type); } catch (Exception e) { p = Particle.CRIT; }
@@ -579,14 +601,28 @@ public class SkillEngine {
         }
     }
 
-    private void playSound(Player player, String soundStr) {
-        if (soundStr == null) return;
+    private void playSound(Player player, WeaponData w, WeaponData.SkillData s) {
+        if (s == null) return;
+        String soundStr = plugin.getWeaponManager().getSkinSound(player, w.getId(), s.getId(), s.getSoundType());
         try {
-            Sound sound = Sound.valueOf(soundStr);
+            Sound sound = Sound.valueOf(soundStr.toUpperCase());
             player.playSound(player.getLocation(), sound, 1f, 1f);
+        } catch (IllegalArgumentException e) {
+            // Nỗ lực phát dưới dạng Custom Sound từ ResourcePack nếu không thuộc danh sách mặc định
+            player.playSound(player.getLocation(), soundStr, 1f, 1f);
         } catch (Exception ignored) {}
     }
 
-    private String skill(WeaponData.SkillData s) { return s != null ? s.getParticleType() : "CRIT"; }
+    private void playSoundRaw(Player player, String soundStr) {
+        if (soundStr == null) return;
+        try {
+            Sound sound = Sound.valueOf(soundStr.toUpperCase());
+            player.playSound(player.getLocation(), sound, 1f, 1f);
+        } catch (IllegalArgumentException e) {
+            // Nỗ lực phát dưới dạng Custom Sound từ ResourcePack nếu không thuộc danh sách mặc định
+            player.playSound(player.getLocation(), soundStr, 1f, 1f);
+        } catch (Exception ignored) {}
+    }
+
     private String color(String s) { return ChatColor.translateAlternateColorCodes('&', s); }
 }

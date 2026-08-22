@@ -171,6 +171,21 @@ public class WeaponGui extends ElysiumGui {
                 new ItemBuilder(Material.BARRIER).name(color("&c✖ Đóng")).build(),
                 e -> { e.setCancelled(true); player.closeInventory(); }
         ));
+
+        // Nut Skin Wardrobe (slot 51)
+        if (held != null) {
+            final String wId = held.getId();
+            setButton(51, new GuiButton(
+                    new ItemBuilder(Material.LEATHER_CHESTPLATE)
+                            .name(color("&d&lTủ Đồ Skin"))
+                            .lore(color("&7Thay đổi ngoại hình vũ khí"))
+                            .build(),
+                    e -> {
+                        e.setCancelled(true);
+                        org.bukkit.Bukkit.dispatchCommand(org.bukkit.Bukkit.getConsoleSender(), "cosmetics open " + player.getName() + " " + wId);
+                    }
+            ));
+        }
     }
 
     // ── Detail: mastery + unlock progress ────────────────────────────────────

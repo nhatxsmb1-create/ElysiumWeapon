@@ -216,6 +216,19 @@ public class WeaponManager {
             double dmgBonus = plugin.getWeaponMastery().getDamageBonus(player, weaponId, "SKILL1");
 
             org.bukkit.inventory.meta.ItemMeta meta = item.getItemMeta();
+            
+            // AP DUNG SKIN NEU CO (Thong qua Reflection de khong bi hard-depend)
+            if (org.bukkit.Bukkit.getPluginManager().isPluginEnabled("ElysiumCosmetics")) {
+                try {
+                    Class<?> cosmeticApi = Class.forName("dev.elysium.cosmetics.api.CosmeticAPI");
+                    java.lang.reflect.Method getSkinModel = cosmeticApi.getMethod("getSkinModel", Player.class, String.class);
+                    int overrideModel = (int) getSkinModel.invoke(null, player, weaponId);
+                    if (overrideModel > 0) {
+                        meta.setCustomModelData(overrideModel);
+                    }
+                } catch (Exception ignored) {}
+            }
+
             java.util.List<String> lore = meta.getLore();
             if (lore == null) lore = new java.util.ArrayList<>();
 
@@ -353,6 +366,32 @@ public class WeaponManager {
     }
 
     public void removeState(UUID uuid) { playerStates.remove(uuid); }
+
+    // ── Cosmetics Integration ─────────────────────────────────────────────────
+
+    public String getSkinParticle(Player player, String weaponId, String skillId, String defaultParticle) {
+        if (org.bukkit.Bukkit.getPluginManager().isPluginEnabled("ElysiumCosmetics")) {
+            try {
+                Class<?> cosmeticApi = Class.forName("dev.elysium.cosmetics.api.CosmeticAPI");
+                java.lang.reflect.Method method = cosmeticApi.getMethod("getSkinParticle", Player.class, String.class, String.class);
+                String p = (String) method.invoke(null, player, weaponId, skillId);
+                if (p != null) return p;
+            } catch (Exception ignored) {}
+        }
+        return defaultParticle;
+    }
+
+    public String getSkinSound(Player player, String weaponId, String skillId, String defaultSound) {
+        if (org.bukkit.Bukkit.getPluginManager().isPluginEnabled("ElysiumCosmetics")) {
+            try {
+                Class<?> cosmeticApi = Class.forName("dev.elysium.cosmetics.api.CosmeticAPI");
+                java.lang.reflect.Method method = cosmeticApi.getMethod("getSkinSound", Player.class, String.class, String.class);
+                String s = (String) method.invoke(null, player, weaponId, skillId);
+                if (s != null) return s;
+            } catch (Exception ignored) {}
+        }
+        return defaultSound;
+    }
 
     // ── Getters ───────────────────────────────────────────────────────────────
 
