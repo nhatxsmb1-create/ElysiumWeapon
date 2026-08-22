@@ -362,7 +362,7 @@ weapons:
       damage-multiplier: 6.5
       ignore-armor: true
       animation: ISSEN
-      particle: SPELL_WITCH
+      particle: WITCH
       sound: ENTITY_WITHER_SHOOT
 
     combo:
