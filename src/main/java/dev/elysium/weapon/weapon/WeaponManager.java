@@ -148,32 +148,30 @@ public class WeaponManager {
 
         // Lore
         List<String> lore = new ArrayList<>();
-        lore.add(color("&8" + data.getType().name() + " | " + data.getAffinity().name()));
+        lore.add(color("&8ID: " + weaponId + " | " + data.getType().name() + " | " + data.getAffinity().name()));
         lore.add("");
         data.getLore().forEach(l -> lore.add(color(l)));
         if (data.getPassive() != null) {
             lore.add("");
             lore.add(color(data.getPassive().getName()));
-            lore.addAll(wrapLore("&f", data.getPassive().getDescription(), 55));
+            lore.addAll(wrapLore("&f", data.getPassive().getDescription(), 60));
         }
         if (data.getSkill1() != null) {
             lore.add(color(data.getSkill1().getName()));
-            lore.addAll(wrapLore("&7", data.getSkill1().getDescription(), 55));
+            lore.addAll(wrapLore("&7", data.getSkill1().getDescription(), 60));
         }
         if (data.getSkill2() != null) {
             lore.add(color(data.getSkill2().getName()));
-            lore.addAll(wrapLore("&7", data.getSkill2().getDescription(), 55));
+            lore.addAll(wrapLore("&7", data.getSkill2().getDescription(), 60));
         }
         if (data.getUltimate() != null) {
             lore.add(color(data.getUltimate().getName()));
-            lore.addAll(wrapLore("&7", data.getUltimate().getDescription(), 55));
+            lore.addAll(wrapLore("&7", data.getUltimate().getDescription(), 60));
         }
         if (data.getCombo() != null) {
             lore.add(color(data.getCombo().getName()));
-            lore.addAll(wrapLore("&7", data.getCombo().getDescription(), 55));
+            lore.addAll(wrapLore("&7", data.getCombo().getDescription(), 60));
         }
-        lore.add("");
-        lore.add(color("&8ID: " + weaponId));
 
         meta.setLore(lore);
 
@@ -221,37 +219,28 @@ public class WeaponManager {
             java.util.List<String> lore = meta.getLore();
             if (lore == null) lore = new java.util.ArrayList<>();
 
-            // Xoa dong ID cu
-            lore.removeIf(l -> l.contains("ID:") || l.contains("Mastery") || l.contains("EXP:") || l.contains("──"));
+            // Xoa dong cu
+            lore.removeIf(l -> l.contains("ID:") || l.contains("Mastery") || l.contains("EXP:") || l.contains("──") || l.contains("Trái Hệ:") || l.contains("Khóa Mastery:") || l.contains("Tiếp theo:"));
 
-            // Them Mastery section
             lore.add(color("&8──────────────────"));
-            lore.add(color("&6✦ Mastery Level: &e" + level + "&7/50"));
-            lore.add(buildExpBar(expCur, expNext, pct));
-
-            // Unlock bonus hien tai
-            if (s1Cd < 0)
-                lore.add(color("&a▸ Skill1 CD: &f" + Math.abs(s1Cd) + "s giam"));
-            if (s2Cd < 0)
-                lore.add(color("&a▸ Skill2 CD: &f" + Math.abs(s2Cd) + "s giam"));
-            if (ultCd < 0)
-                lore.add(color("&a▸ Ultimate CD: &f" + Math.abs(ultCd) + "s giam"));
-            if (dmgBonus > 1.0)
-                lore.add(color("&a▸ Damage Bonus: &f+" + String.format("%.0f%%", (dmgBonus - 1.0) * 100)));
-
+            
+            // Mastery Bar
+            lore.add(color("&6✦ Mastery: &eLv." + level + "&7/50 " + buildExpBar(expCur, expNext, pct).replace("&7EXP: ", "")));
+            
             // Next unlock
             String nextUnlock = getNextUnlockHint(level);
             if (nextUnlock != null)
-                lore.add(color("&7Next unlock: " + nextUnlock));
+                lore.add(color("&7Tiếp theo: " + nextUnlock));
+
+            // Unlock bonus hien tai (Combine if possible, or just keep as is)
+            if (s1Cd < 0) lore.add(color("&a▸ Skill1 CD: &f" + Math.abs(s1Cd) + "s"));
+            if (s2Cd < 0) lore.add(color("&a▸ Skill2 CD: &f" + Math.abs(s2Cd) + "s"));
+            if (ultCd < 0) lore.add(color("&a▸ Ult CD: &f" + Math.abs(ultCd) + "s"));
+            if (dmgBonus > 1.0) lore.add(color("&a▸ Dame Bonus: &f+" + String.format("%.0f%%", (dmgBonus - 1.0) * 100)));
 
             if (!checkAffinity(player, getWeaponData(weaponId))) {
-                lore.add("");
-                lore.add(color("&c⚠ Trái Hệ: &7Giảm 50% TẤT CẢ Sát thương!"));
-                lore.add(color("&c⚠ Khóa Mastery: &7Không thể nhận thêm EXP Vũ khí."));
+                lore.add(color("&c⚠ Trái Hệ: &7Sát thương -50% & Không nhận EXP Mastery"));
             }
-
-            lore.add("");
-            lore.add(color("&8ID: " + weaponId));
 
             meta.setLore(lore);
             item.setItemMeta(meta);
@@ -291,7 +280,7 @@ public class WeaponManager {
     }
 
     private String buildExpBar(long cur, long max, double pct) {
-        int bars   = 15;
+        int bars   = 10;
         int filled = (int) (pct / 100.0 * bars);
         StringBuilder bar = new StringBuilder(color("&7EXP: &6["));
         for (int i = 0; i < bars; i++) {
