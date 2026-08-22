@@ -135,12 +135,20 @@ public class FlorentinoSkill {
 
                         Location pLoc = player.getLocation();
                         Iterator<FlowerEntry> iterator = flowers.iterator();
+                        
+                        // Tao mau sac rieng biet cho player dua vao UUID de phan biet hoa
+                        int hash = player.getUniqueId().hashCode();
+                        org.bukkit.Color pColor = org.bukkit.Color.fromRGB((hash & 0xFF0000) >> 16, (hash & 0x00FF00) >> 8, hash & 0x0000FF);
+                        Particle.DustOptions dust = new Particle.DustOptions(pColor, 1.2f);
 
                         while (iterator.hasNext()) {
                             FlowerEntry flower = iterator.next();
                             if (!flower.ownerUuid.equals(player.getUniqueId())) continue;
 
-                            if (flower.location.distanceSquared(pLoc) <= 6.25) { // Bán kính ~2.5m
+                            // Hien thi mau sac rieng biet cho chu nhan (Moi 2 ticks)
+                            world.spawnParticle(Particle.DUST, flower.location.clone().add(0, 0.5, 0), 2, 0.2, 0.2, 0.2, 0, dust);
+
+                            if (flower.location.distanceSquared(pLoc) <= 9.0) { // Bán kính 3m
                                 onPickupFlower(player, flower, state);
                                 removeFlowerEntity(world, flower.entityId);
                                 iterator.remove();
@@ -149,7 +157,7 @@ public class FlorentinoSkill {
                     }
                 }
             }
-        }.runTaskTimer(plugin, 4L, 4L);
+        }.runTaskTimer(plugin, 2L, 2L);
     }
 
     private void onPickupFlower(Player player, FlowerEntry flower, PlayerWeaponState state) {

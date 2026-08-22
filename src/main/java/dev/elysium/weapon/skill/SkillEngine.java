@@ -70,9 +70,9 @@ public class SkillEngine {
             case "PIERCING_SHOT"  -> executePiercingShot(player, weapon, skill, state);
             case "RAIN_OF_ARROWS" -> executeRainOfArrows(player, weapon, skill, state);
             case "ELVEN_STORM"    -> executeElvenStorm(player, weapon, skill, state);
-            case "SHADOW_STEP"    -> executeShadowStep(player, weapon, skill, state);
-            case "BLADE_STORM"    -> executeBladeStorm(player, weapon, skill, state);
-            case "ISSEN"          -> executeIssen(player, weapon, skill, state);
+            case "PHANTOM_KUNAI"  -> executePhantomKunai(player, weapon, skill, state);
+            case "OMNISLASH"      -> executeOmnislash(player, weapon, skill, state);
+            case "MOON_SLASH"     -> executeMoonSlash(player, weapon, skill, state);
             default -> player.sendMessage(color("&cKỹ năng chưa được khai báo: " + skill.getId()));
         }
 
@@ -363,57 +363,110 @@ public class SkillEngine {
 
     // ── ASSASSIN Skills ───────────────────────────────────────────────────────
 
-    private void executeShadowStep(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
-        double dmgMult = s.getDouble("damage-multiplier", 2.0);
-        LivingEntity target = getClosestTarget(player, 15);
-        if (target == null || !player.hasLineOfSight(target)) { 
-            player.sendMessage(color("&cKhông có mục tiêu hợp lệ trong tầm nhìn!")); 
-            return; 
-        }
-
-        Location behind = target.getLocation().add(target.getLocation().getDirection().normalize().multiply(-1.5));
-        behind.setY(target.getLocation().getY());
+    private void executePhantomKunai(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
+        double dmgMult = s.getDouble("damage-multiplier", 1.5);
         
-        // Ensure teleport location is safe (simplified check)
-        if (behind.getBlock().getType().isSolid()) {
-            behind = target.getLocation().clone();
-        }
+        org.bukkit.entity.Snowball kunai = player.launchProjectile(org.bukkit.entity.Snowball.class);
+        kunai.setItem(new org.bukkit.inventory.ItemStack(org.bukkit.Material.FLINT));
+        kunai.setVelocity(player.getLocation().getDirection().multiply(2.5));
         
-        player.teleport(behind);
-
-        dealDamageWithMastery(player, target, w.getBaseDamage() * dmgMult * 1.5, w, "SKILL1");
-        spawnParticles(player, w, s, target.getLocation(), 20, 0.5);
+        // Luu tru metadata de xu ly khi projectile trung dich
+        kunai.getPersistentDataContainer().set(new org.bukkit.NamespacedKey(plugin, "phantom_kunai"), org.bukkit.persistence.PersistentDataType.DOUBLE, w.getBaseDamage() * dmgMult);
+        
+        new BukkitRunnable() {
+            int ticks = 0;
+            @Override public void run() {
+                if (ticks++ >= 60 || !kunai.isValid() || kunai.isDead()) { cancel(); return; }
+                spawnParticles(player, w, s, kunai.getLocation(), 2, 0.1);
+            }
+        }.runTaskTimer(plugin, 0L, 1L);
     }
 
-    private void executeBladeStorm(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
-        int    hits    = s.getInt("hit-count", 5);
-        double dmgMult = s.getDouble("damage-multiplier", 0.9);
-        int    duration= s.getInt("duration", 40);
+    private void executeOmnislash(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
+        int hits = s.getInt("hit-count", 5);
+        double dmgMult = s.getDouble("damage-multiplier", 1.2);
+        double radius = s.getDouble("radius", 6.0);
+        
+        // Tim cac muc tieu hop le
+        java.util.List<LivingEntity> targets = new java.util.ArrayList<>();
+        for (Entity e : player.getNearbyEntities(radius, radius, radius)) {
+            if (isValidTarget(player, e)) targets.add((LivingEntity) e);
+        }
+        
+        if (targets.isEmpty()) {
+            player.sendMessage(color("&cKhông có kẻ địch xung quanh để thi triển!"));
+            return;
+        }
 
+        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, hits * 4 + 10, 1, false, false, false));
+        
         new BukkitRunnable() {
             int count = 0;
+            LivingEntity lastTarget = null;
+            
             @Override public void run() {
-                if (count++ >= hits || !player.isOnline()) { cancel(); return; }
-                Location loc = player.getLocation();
-                for (Entity e : player.getNearbyEntities(3.0, 3.0, 3.0)) {
-                    if (!isValidTarget(player, e) || e.getLocation().distanceSquared(loc) > 9.0) continue;
-                    dealDamageWithMastery(player, (LivingEntity) e, w.getBaseDamage() * dmgMult, w, "SKILL2");
+                if (count >= hits || !player.isOnline()) { 
+                    player.removePotionEffect(PotionEffectType.INVISIBILITY);
+                    cancel(); 
+                    return; 
                 }
-                spawnRingParticles(player, w, s, loc, 3.0);
+                
+                targets.removeIf(t -> !t.isValid() || t.isDead() || t.getLocation().distanceSquared(player.getLocation()) > 100);
+                if (targets.isEmpty()) {
+                    player.removePotionEffect(PotionEffectType.INVISIBILITY);
+                    cancel();
+                    return;
+                }
+                
+                LivingEntity target = targets.get(new java.util.Random().nextInt(targets.size()));
+                lastTarget = target;
+                
+                Location behind = target.getLocation().add(target.getLocation().getDirection().normalize().multiply(-1.2));
+                behind.setY(target.getLocation().getY());
+                player.teleport(behind);
+                
+                dealDamageWithMastery(player, target, w.getBaseDamage() * dmgMult, w, "SKILL2");
+                spawnParticles(player, w, s, target.getLocation().add(0, 1, 0), 10, 0.5);
+                playSound(player, w, s);
+                
+                count++;
             }
-        }.runTaskTimer(plugin, 0L, Math.max(1, duration / hits));
+        }.runTaskTimer(plugin, 0L, 4L); // Chem 1 phat moi 4 ticks (0.2s)
     }
 
-    private void executeIssen(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
-        int invDuration = s.getInt("invisibility-duration", 20);
-        int speedBoost  = s.getInt("speed-boost", 2);
-        int window      = s.getInt("damage-window", 60);
-
-        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, invDuration, 0));
-        player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, invDuration + window, speedBoost));
-
-        state.addPassiveStack("ISSEN_READY", 1, window);
-        player.sendActionBar(color("&5&lIssen Khai Nòng! &fMột nhát – Một mạng!"));
+    private void executeMoonSlash(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
+        double dmgMult = s.getDouble("damage-multiplier", 5.0);
+        double range = s.getDouble("range", 15.0);
+        
+        Vector direction = player.getLocation().getDirection().normalize();
+        Location startLoc = player.getLocation().add(0, 1.2, 0);
+        
+        new BukkitRunnable() {
+            double traveled = 0;
+            Location current = startLoc.clone();
+            java.util.Set<java.util.UUID> hitTargets = new java.util.HashSet<>();
+            
+            @Override public void run() {
+                if (traveled > range) { cancel(); return; }
+                
+                current.add(direction.clone().multiply(1.5));
+                traveled += 1.5;
+                
+                // Ve hinh luoi liem don gian (Sweep)
+                Vector right = direction.clone().crossProduct(new Vector(0, 1, 0)).normalize();
+                for (double i = -2; i <= 2; i += 0.5) {
+                    Location pLoc = current.clone().add(right.clone().multiply(i));
+                    spawnParticles(player, w, s, pLoc, 1, 0);
+                }
+                
+                for (Entity e : current.getWorld().getNearbyEntities(current, 2.5, 2.5, 2.5)) {
+                    if (!isValidTarget(player, e) || hitTargets.contains(e.getUniqueId())) continue;
+                    hitTargets.add(e.getUniqueId());
+                    dealDamageIgnoreArmor(player, (LivingEntity) e, w.getBaseDamage() * dmgMult);
+                    spawnRingParticles(player, w, s, e.getLocation(), 2.0);
+                }
+            }
+        }.runTaskTimer(plugin, 0L, 1L);
     }
 
     // ── Combo Execution ───────────────────────────────────────────────────────

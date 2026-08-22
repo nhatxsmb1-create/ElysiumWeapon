@@ -330,32 +330,37 @@ weapons:
       kill-heal-percent: 0.15
 
     skill1:
-      id: SHADOW_STEP
-      name: "&5[Chuột Phải] &lBộ Bóng"
-      description: "Tốc biến sau lưng kẻ thù, chém &c200% Sát thương&7. &b(Tiêu hao: 15 Mana)"
+      id: PHANTOM_KUNAI
+      name: "&5[Chuột Phải] &lPhi Dao Ám Ảnh"
+      description: "Ném một phi dao bóng tối. Nếu trúng đích sẽ gây &c150% Sát thương&7 và ngay lập tức dịch chuyển ra sau lưng kẻ địch. &b(Tiêu hao: 15 Mana)"
       cooldown: 7
-      damage-multiplier: 2.0
-      animation: SHADOW_TELEPORT
-      particle: PORTAL
-      sound: ENTITY_ENDERMAN_TELEPORT
+      damage-multiplier: 1.5
+      animation: THROW_KUNAI
+      particle: SQUID_INK
+      sound: ENTITY_ENDER_PEARL_THROW
 
     skill2:
-      id: BLADE_STORM
-      name: "&5[Shift + Chuột Phải] &lBão Kiếm"
-      description: "Chém xoay 5 lần liên tiếp trong 2s, mỗi lần &c90% Sát thương&7. &b(Tiêu hao: 30 Mana)"
+      id: OMNISLASH
+      name: "&5[Shift + Chuột Phải] &lVũ Điệu Bóng Đêm"
+      description: "Lướt ảo ảnh liên tiếp chém ngẫu nhiên các kẻ địch trong bán kính 6m (Tối đa 5 nhát). Mỗi nhát gây &c120% Sát thương&7. &b(Tiêu hao: 30 Mana)"
       cooldown: 12
       hit-count: 5
-      damage-multiplier: 0.9
-      duration: 40
-      animation: BLADE_STORM
-      particle: CRIT
-      sound: ENTITY_PLAYER_ATTACK_SWEEP
+      radius: 6.0
+      damage-multiplier: 1.2
+      animation: OMNISLASH
+      particle: SONIC_BOOM
+      sound: ENTITY_ENDER_DRAGON_FLAP
 
     ultimate:
-      id: ISSEN
-      name: "&5🌟 [Shift + Chuột Trái] &lIssen - Nhất Quang"
-      description: "Ẩn thân 1s. Đòn chém tiếp theo gây &c650% ST Xuyên Giáp&7. &b(Tiêu hao: 55 Mana)"
+      id: MOON_SLASH
+      name: "&5🌟 [Shift + Chuột Trái] &lTrảm Nguyệt"
+      description: "Tích tụ sức mạnh và vung ra một luồng kiếm khí khổng lồ về phía trước. Gây &c500% ST Xuyên Giáp&7 cho mọi kẻ địch trên đường bay. &b(Tiêu hao: 55 Mana)"
       cooldown: 40
+      damage-multiplier: 5.0
+      range: 15.0
+      animation: MOON_SLASH
+      particle: SWEEP_ATTACK
+      sound: ENTITY_WITHER_SHOOT
       invisibility-duration: 20
       speed-boost: 2
       damage-window: 60

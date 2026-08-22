@@ -150,19 +150,14 @@ public class ElysiumWeaponListener implements Listener {
                 }
             }
             case "LETHAL_TEMPO" -> {
-                double backstabMult = passive.getDouble("backstab-multiplier", 1.50);
-                double angle = getAngleBehind(player, target);
-                if (angle > 120) {
+                double backstabMult = passive.getDouble("backstab-multiplier", 1.5);
+                Vector pDir = player.getLocation().getDirection();
+                Vector eDir = target.getLocation().getDirection();
+                double angle = Math.toDegrees(pDir.angle(eDir));
+                
+                if (angle < 60) {
                     event.setDamage(event.getDamage() * backstabMult);
                     player.sendActionBar(color("&5🗡 Backstab! +" + (int)((backstabMult - 1.0) * 100) + "% Dame"));
-                }
-            }
-            case "ISSEN_READY" -> {
-                if (state.getPassiveStack("ISSEN_READY") > 0) {
-                    double dmgMult = passive.getDouble("damage-multiplier", 6.0);
-                    event.setDamage(weapon.getBaseDamage() * dmgMult);
-                    state.clearPassiveStack("ISSEN_READY");
-                    player.sendActionBar(color("&5&l一閃 ISSEN!"));
                 }
             }
         }
