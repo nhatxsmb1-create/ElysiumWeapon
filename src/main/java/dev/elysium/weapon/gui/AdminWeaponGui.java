@@ -31,9 +31,6 @@ public class AdminWeaponGui extends ElysiumGui {
 
     @Override
     public void build(Player player) {
-        getInventory().clear();
-        clearButtons();
-
         // Filler
         fill(ItemBuilder.filler());
 
@@ -72,14 +69,24 @@ public class AdminWeaponGui extends ElysiumGui {
         if (page > 0) {
             setButton(48, new GuiButton(
                     new ItemBuilder(Material.ARROW).name(color("&e⬅ Trang Trước")).build(),
-                    e -> { e.setCancelled(true); page--; build(player); }
+                    e -> { 
+                        e.setCancelled(true);
+                        AdminWeaponGui newGui = new AdminWeaponGui(plugin);
+                        newGui.page = this.page - 1;
+                        newGui.open(player);
+                    }
             ));
         }
 
         if (endIndex < weapons.size()) {
             setButton(50, new GuiButton(
                     new ItemBuilder(Material.ARROW).name(color("&eTrang Tiếp ➡")).build(),
-                    e -> { e.setCancelled(true); page++; build(player); }
+                    e -> { 
+                        e.setCancelled(true);
+                        AdminWeaponGui newGui = new AdminWeaponGui(plugin);
+                        newGui.page = this.page + 1;
+                        newGui.open(player);
+                    }
             ));
         }
 

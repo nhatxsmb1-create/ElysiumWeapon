@@ -42,9 +42,6 @@ public class WeaponGui extends ElysiumGui {
 
     @Override
     public void build(Player player) {
-        getInventory().clear();
-        clearButtons();
-        
         fill(ItemBuilder.filler());
 
         WeaponData held = plugin.getWeaponManager().getHeldWeaponData(player);
@@ -91,8 +88,7 @@ public class WeaponGui extends ElysiumGui {
                             .build(),
                     e -> {
                         e.setCancelled(true);
-                        selectedWeaponId = held.getId();
-                        build(player);
+                        new WeaponGui(plugin).openMastery(player, held.getId());
                     }
             ));
         } else {
@@ -165,8 +161,7 @@ public class WeaponGui extends ElysiumGui {
                             .build(),
                     e -> {
                         e.setCancelled(true);
-                        selectedWeaponId = wId;
-                        build(player);
+                        new WeaponGui(plugin).openMastery(player, wId);
                     }
             ));
         }
@@ -268,8 +263,7 @@ public class WeaponGui extends ElysiumGui {
                 new ItemBuilder(Material.ARROW).name(color("&e⬅ Quay Lại")).build(),
                 e -> {
                     e.setCancelled(true);
-                    selectedWeaponId = null;
-                    build(player);
+                    new WeaponGui(plugin).open(player);
                 }
         ));
 
