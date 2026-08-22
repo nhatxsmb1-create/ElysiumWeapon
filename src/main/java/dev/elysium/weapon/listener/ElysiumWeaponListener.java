@@ -192,7 +192,38 @@ public class ElysiumWeaponListener implements Listener {
         }
     }
 
-    // ── Weapon Switch ─────────────────────────────────────────────────────────
+    // ── Weapon Switch & Auto-Update ───────────────────────────────────────────
+
+    @EventHandler
+    public void onJoin(org.bukkit.event.player.PlayerJoinEvent e) {
+        Player player = e.getPlayer();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (!player.isOnline()) return;
+            
+            // Cập nhật tất cả vũ khí Elysium trong túi đồ người chơi
+            org.bukkit.inventory.Inventory inv = player.getInventory();
+            for (int i = 0; i < inv.getSize(); i++) {
+                org.bukkit.inventory.ItemStack item = inv.getItem(i);
+                if (item == null || !item.hasItemMeta()) continue;
+                
+                var pdc = item.getItemMeta().getPersistentDataContainer();
+                var key = new org.bukkit.NamespacedKey(plugin, dev.elysium.weapon.weapon.WeaponManager.WEAPON_ID_KEY);
+                if (pdc.has(key)) {
+                    String id = pdc.get(key, org.bukkit.persistence.PersistentDataType.STRING);
+                    org.bukkit.inventory.ItemStack updated = plugin.getWeaponManager().createWeaponItemForPlayer(id, player);
+                    if (updated != null) {
+                        inv.setItem(i, updated);
+                    }
+                }
+            }
+            
+            // Thiết lập vũ khí đang cầm hiện tại
+            String currentId = plugin.getWeaponManager().getHeldWeaponId(player);
+            if (currentId != null) {
+                plugin.getWeaponManager().getState(player).setCurrentWeapon(currentId);
+            }
+        }, 20L); // Trễ 1s để chắc chắn load xong data
+    }
 
     @EventHandler
     public void onWeaponSwitch(PlayerItemHeldEvent e) {

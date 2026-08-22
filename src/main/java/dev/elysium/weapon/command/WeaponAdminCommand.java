@@ -18,7 +18,14 @@ public class WeaponAdminCommand implements CommandExecutor {
             sender.sendMessage(color("&cKhong co quyen!")); return true;
         }
 
-        if (args.length == 0) { sendHelp(sender); return true; }
+        if (args.length == 0) {
+            if (sender instanceof Player p) {
+                new dev.elysium.weapon.gui.AdminWeaponGui(plugin).open(p);
+            } else {
+                sendHelp(sender);
+            }
+            return true;
+        }
 
         switch (args[0].toLowerCase()) {
 
@@ -57,6 +64,14 @@ public class WeaponAdminCommand implements CommandExecutor {
                 }
             }
 
+            case "gui" -> {
+                if (sender instanceof Player p) {
+                    new dev.elysium.weapon.gui.AdminWeaponGui(plugin).open(p);
+                } else {
+                    sender.sendMessage(color("&cChỉ người chơi mới có thể mở GUI!"));
+                }
+            }
+
             case "reload" -> {
                 plugin.reloadConfig();
                 sender.sendMessage(color("&aReloaded config!"));
@@ -70,6 +85,7 @@ public class WeaponAdminCommand implements CommandExecutor {
     private void sendHelp(CommandSender s) {
         s.sendMessage(color("&5=== Weapon Admin ==="));
         s.sendMessage(color("  &7/wpadmin give <player> <id> &f- Cho vu khi"));
+        s.sendMessage(color("  &7/wpadmin gui &f- Mở GUI lấy vũ khí"));
         s.sendMessage(color("  &7/wpadmin list &f- Danh sach vu khi"));
         s.sendMessage(color("  &7/wpadmin addexp <player> <id> <amount> &f- Them EXP"));
         s.sendMessage(color("  &7/wpadmin reload &f- Reload config"));

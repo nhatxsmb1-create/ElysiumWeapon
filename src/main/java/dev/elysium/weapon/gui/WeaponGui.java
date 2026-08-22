@@ -42,6 +42,9 @@ public class WeaponGui extends ElysiumGui {
 
     @Override
     public void build(Player player) {
+        getInventory().clear();
+        clearButtons();
+        
         fill(ItemBuilder.filler());
 
         WeaponData held = plugin.getWeaponManager().getHeldWeaponData(player);
@@ -89,7 +92,7 @@ public class WeaponGui extends ElysiumGui {
                     e -> {
                         e.setCancelled(true);
                         selectedWeaponId = held.getId();
-                        open(player);
+                        build(player);
                     }
             ));
         } else {
@@ -163,7 +166,7 @@ public class WeaponGui extends ElysiumGui {
                     e -> {
                         e.setCancelled(true);
                         selectedWeaponId = wId;
-                        open(player);
+                        build(player);
                     }
             ));
         }
@@ -266,7 +269,7 @@ public class WeaponGui extends ElysiumGui {
                 e -> {
                     e.setCancelled(true);
                     selectedWeaponId = null;
-                    open(player);
+                    build(player);
                 }
         ));
 

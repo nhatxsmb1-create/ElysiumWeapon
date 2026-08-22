@@ -154,24 +154,23 @@ public class WeaponManager {
         if (data.getPassive() != null) {
             lore.add("");
             lore.add(color(data.getPassive().getName()));
-            lore.addAll(wrapLore("&f", data.getPassive().getDescription(), 40));
+            lore.addAll(wrapLore("&f", data.getPassive().getDescription(), 55));
         }
-        lore.add("");
         if (data.getSkill1() != null) {
             lore.add(color(data.getSkill1().getName()));
-            lore.addAll(wrapLore("&7", data.getSkill1().getDescription(), 40));
+            lore.addAll(wrapLore("&7", data.getSkill1().getDescription(), 55));
         }
         if (data.getSkill2() != null) {
             lore.add(color(data.getSkill2().getName()));
-            lore.addAll(wrapLore("&7", data.getSkill2().getDescription(), 40));
+            lore.addAll(wrapLore("&7", data.getSkill2().getDescription(), 55));
         }
         if (data.getUltimate() != null) {
             lore.add(color(data.getUltimate().getName()));
-            lore.addAll(wrapLore("&7", data.getUltimate().getDescription(), 40));
+            lore.addAll(wrapLore("&7", data.getUltimate().getDescription(), 55));
         }
         if (data.getCombo() != null) {
             lore.add(color(data.getCombo().getName()));
-            lore.addAll(wrapLore("&7", data.getCombo().getDescription(), 40));
+            lore.addAll(wrapLore("&7", data.getCombo().getDescription(), 55));
         }
         lore.add("");
         lore.add(color("&8ID: " + weaponId));
