@@ -150,21 +150,28 @@ public class WeaponManager {
         lore.add(color("&8" + data.getType().name() + " | " + data.getAffinity().name()));
         lore.add("");
         data.getLore().forEach(l -> lore.add(color(l)));
-        lore.add("");
-        lore.add(color("&7Dame: &f" + data.getBaseDamage()));
         if (data.getPassive() != null) {
             lore.add("");
-            lore.add(color("&6[Noi Tai] &f" + data.getPassive().getDescription()));
+            lore.add(color(data.getPassive().getName()));
+            lore.addAll(wrapLore("&f", data.getPassive().getDescription(), 40));
         }
         lore.add("");
-        if (data.getSkill1() != null)
-            lore.add(color("&b[P.Phải giữ] &f" + data.getSkill1().getName() + " &7- " + data.getSkill1().getDescription()));
-        if (data.getSkill2() != null)
-            lore.add(color("&b[Shift+P.Phải] &f" + data.getSkill2().getName() + " &7- " + data.getSkill2().getDescription()));
-        if (data.getUltimate() != null)
-            lore.add(color("&c[Shift+P.Trái] &f" + data.getUltimate().getName() + " &7- " + data.getUltimate().getDescription()));
-        if (data.getCombo() != null)
-            lore.add(color("&e[Combo x" + data.getCombo().getTriggerClicks() + "] &f" + data.getCombo().getName()));
+        if (data.getSkill1() != null) {
+            lore.add(color(data.getSkill1().getName()));
+            lore.addAll(wrapLore("&7", data.getSkill1().getDescription(), 40));
+        }
+        if (data.getSkill2() != null) {
+            lore.add(color(data.getSkill2().getName()));
+            lore.addAll(wrapLore("&7", data.getSkill2().getDescription(), 40));
+        }
+        if (data.getUltimate() != null) {
+            lore.add(color(data.getUltimate().getName()));
+            lore.addAll(wrapLore("&7", data.getUltimate().getDescription(), 40));
+        }
+        if (data.getCombo() != null) {
+            lore.add(color(data.getCombo().getName()));
+            lore.addAll(wrapLore("&7", data.getCombo().getDescription(), 40));
+        }
         lore.add("");
         lore.add(color("&8ID: " + weaponId));
 
@@ -251,6 +258,36 @@ public class WeaponManager {
         } catch (Exception ignored) {}
 
         return item;
+    }
+
+    private List<String> wrapLore(String prefix, String text, int maxLineLength) {
+        List<String> result = new ArrayList<>();
+        if (text == null || text.isEmpty()) return result;
+        
+        // Ho tro multiple lines (\n) tu config
+        String[] lines = text.split("\\n");
+        for (String rawLine : lines) {
+            String[] words = rawLine.split(" ");
+            StringBuilder currentLine = new StringBuilder(prefix);
+            int currentLength = 0;
+
+            for (String word : words) {
+                // Ignore color codes length roughly
+                int wordLength = word.replaceAll("&[0-9a-fk-or]", "").length();
+                if (currentLength + wordLength > maxLineLength && currentLength > 0) {
+                    result.add(color(currentLine.toString()));
+                    currentLine = new StringBuilder(prefix).append("  ").append(word).append(" ");
+                    currentLength = wordLength + 2;
+                } else {
+                    currentLine.append(word).append(" ");
+                    currentLength += wordLength + 1;
+                }
+            }
+            if (currentLine.length() > prefix.length()) {
+                result.add(color(currentLine.toString().trim()));
+            }
+        }
+        return result;
     }
 
     private String buildExpBar(long cur, long max, double pct) {

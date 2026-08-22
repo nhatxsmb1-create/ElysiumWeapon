@@ -170,7 +170,7 @@ public class WeaponGui extends ElysiumGui {
 
         // Nut dong (slot 49)
         setButton(49, new GuiButton(
-                new ItemBuilder(Material.BARRIER).name(color("&cDong")).build(),
+                new ItemBuilder(Material.BARRIER).name(color("&c✖ Đóng")).build(),
                 e -> { e.setCancelled(true); player.closeInventory(); }
         ));
     }
@@ -198,9 +198,9 @@ public class WeaponGui extends ElysiumGui {
                     buildExpBar(pct)
                 ).glow().build());
 
-        // Unlock milestones (slot 9-44)
+        // Unlock milestones (slot 20-24, 29-33)
         int[] milestones = {5, 10, 15, 20, 25, 30, 35, 40, 45, 50};
-        int[] slots      = {19, 20, 21, 22, 23, 24, 25, 28, 29, 30};
+        int[] slots      = {20, 21, 22, 23, 24, 29, 30, 31, 32, 33};
 
         for (int i = 0; i < milestones.length; i++) {
             int lv = milestones[i];
@@ -212,20 +212,31 @@ public class WeaponGui extends ElysiumGui {
 
             List<String> lore = new ArrayList<>();
             lore.add("");
-            lore.add(color(unlocked ? "&aDa mo khoa!" : "&7Chua mo khoa"));
-            lore.add(color("&7Can level: &e" + lv));
+            lore.add(color(unlocked ? "&a✔ Đã mở khóa!" : "&7🔒 Chưa mở khóa"));
+            lore.add(color("&7Yêu cầu Level: &e" + lv));
             lore.add("");
-            lore.add(color("&f" + unlock.description()));
+            
+            // Wrap text manually for short description
+            String[] words = unlock.description().split(" ");
+            StringBuilder line = new StringBuilder("&f");
+            for (String word : words) {
+                if (line.length() > 25) {
+                    lore.add(color(line.toString()));
+                    line = new StringBuilder("&f");
+                }
+                line.append(word).append(" ");
+            }
+            if (line.length() > 2) lore.add(color(line.toString()));
 
             fill(slots[i], new ItemBuilder(mat)
-                    .name(color((unlocked ? "&a✔ " : "&7○ ") + "Level " + lv))
+                    .name(color((unlocked ? "&a&l" : "&7&l") + "Unlock Lv." + lv))
                     .lore(lore)
                     .build());
         }
 
-        // EXP sources info (slot 38)
-        fill(38, new ItemBuilder(Material.BOOK)
-                .name(color("&6Nguon EXP"))
+        // EXP sources info (slot 40)
+        fill(40, new ItemBuilder(Material.BOOK)
+                .name(color("&6⚡ Nguồn EXP Mastery"))
                 .lore(
                     "",
                     color("&7Dungeon:  &fx1.0"),
@@ -234,35 +245,34 @@ public class WeaponGui extends ElysiumGui {
                     color("&7Quest:    &fx1.0"),
                     color("&6Event:    &6x2.0"),
                     "",
-                    color("&7Chi nhan EXP khi dung vu khi nay!")
+                    color("&c*Chỉ nhận EXP khi đang cầm vũ khí này!")
                 ).build());
 
-        // Passive info (slot 40)
+        // Passive info (slot 42)
         if (data.getPassive() != null) {
-            fill(40, new ItemBuilder(Material.ENCHANTED_BOOK)
-                    .name(color("&6[Noi Tai] " + data.getPassive().getId()))
+            fill(42, new ItemBuilder(Material.ENCHANTED_BOOK)
+                    .name(color("&d" + data.getPassive().getName()))
                     .lore(
                         "",
                         color("&f" + data.getPassive().getDescription()),
                         "",
-                        level >= 35 ? color("&aTier 2 da mo khoa!") : color("&7Tier 2 mo o Level 35")
+                        level >= 35 ? color("&a✔ Tier 2 đã mở khóa!") : color("&7🔒 Tier 2 mở ở Level 35")
                     ).build());
         }
 
-        // Quay lai (slot 45)
-        setButton(45, new GuiButton(
-                new ItemBuilder(Material.ARROW).name(color("&7Quay Lai")).build(),
+        // Quay lai (slot 48)
+        setButton(48, new GuiButton(
+                new ItemBuilder(Material.ARROW).name(color("&e⬅ Quay Lại")).build(),
                 e -> {
                     e.setCancelled(true);
-                    selectedWeaponId = null;
                     selectedWeaponId = null;
                     open(player);
                 }
         ));
 
-        // Dong (slot 49)
-        setButton(49, new GuiButton(
-                new ItemBuilder(Material.BARRIER).name(color("&cDong")).build(),
+        // Dong (slot 50)
+        setButton(50, new GuiButton(
+                new ItemBuilder(Material.BARRIER).name(color("&c✖ Đóng")).build(),
                 e -> { e.setCancelled(true); player.closeInventory(); }
         ));
     }
