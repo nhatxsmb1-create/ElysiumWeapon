@@ -27,6 +27,7 @@ public class PlayerWeaponState {
     private int     normalHitCount    = 0;
     private boolean ultimateCharging  = false;
     private long    chargeStartTime   = 0L;
+    private boolean skillDamage       = false;
 
     public PlayerWeaponState(UUID playerUuid) {
         this.playerUuid = playerUuid;
@@ -137,4 +138,6 @@ public class PlayerWeaponState {
     public UUID   getPlayerUuid()                  { return playerUuid; }
     public String getCurrentWeapon()               { return currentWeaponId; }
     public void   setCurrentWeapon(String id)      { this.currentWeaponId = id; }
+    public boolean isSkillDamage()                 { return skillDamage; }
+    public void   setSkillDamage(boolean v)        { this.skillDamage = v; }
 }

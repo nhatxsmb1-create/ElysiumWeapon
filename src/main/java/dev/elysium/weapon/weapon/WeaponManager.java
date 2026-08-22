@@ -237,6 +237,13 @@ public class WeaponManager {
             if (nextUnlock != null)
                 lore.add(color("&7Next unlock: " + nextUnlock));
 
+            if (!checkAffinity(player, getWeaponData(weaponId))) {
+                lore.add("");
+                lore.add(color("&c⚠ Trái Hệ: &7Giảm 50% TẤT CẢ Sát thương!"));
+                lore.add(color("&c⚠ Khóa Mastery: &7Không thể nhận thêm EXP Vũ khí."));
+            }
+
+            lore.add("");
             lore.add(color("&8ID: " + weaponId));
 
             meta.setLore(lore);
@@ -276,6 +283,24 @@ public class WeaponManager {
         if (item == null) { player.sendMessage(color("&cWeapon khong ton tai: " + weaponId)); return; }
         player.getInventory().addItem(item);
         player.sendMessage(color("&aNhan duoc: " + weaponDataMap.get(weaponId).getDisplayName()));
+    }
+
+    // ── Check Class Affinity (Tương Thích Class) ──────────────────────────────
+    public boolean checkAffinity(Player player, WeaponData weapon) {
+        if (weapon.getAffinity() == WeaponData.ClassAffinity.NONE) return true;
+        try {
+            Class<?> combatApi = Class.forName("dev.elysium.combat.api.CombatAPI");
+            java.lang.reflect.Method getClassMethod = combatApi.getMethod("getClass", Player.class);
+            Object playerClassEnum = getClassMethod.invoke(null, player);
+            if (playerClassEnum != null) {
+                String className = ((Enum<?>) playerClassEnum).name();
+                return weapon.getAffinity().name().equals(className);
+            }
+        } catch (Exception e) {
+            // Nếu không tìm thấy ElysiumCombat, mặc định cho qua
+            return true;
+        }
+        return false;
     }
 
     // ── Detect Held Weapon ────────────────────────────────────────────────────

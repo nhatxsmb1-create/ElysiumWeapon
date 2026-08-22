@@ -31,6 +31,7 @@ public class ElysiumWeapon extends JavaPlugin {
     private SkillEngine           skillEngine;
     private WeaponMastery         weaponMastery;
     private CooldownActionbarTask cooldownActionbar;
+    private dev.elysium.weapon.listener.FlorentinoListener florentinoListener;
 
     @Override
     public void onEnable() {
@@ -58,6 +59,9 @@ public class ElysiumWeapon extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ElysiumDatabaseListener(this), this);
         getServer().getPluginManager().registerEvents(new GuiListener(), this);
 
+        florentinoListener = new dev.elysium.weapon.listener.FlorentinoListener(this);
+        getServer().getPluginManager().registerEvents(florentinoListener, this);
+
         cooldownActionbar.start();
 
         // 🚨 TỰ ĐỘNG DỌN DẸP ARMORSTAND KẸT KHI START/RELOAD PLUGIN 🚨
@@ -73,6 +77,10 @@ public class ElysiumWeapon extends JavaPlugin {
 
         // Dọn dẹp Hologram kẹt trước khi shutdown
         cleanupStuckHolograms();
+        
+        if (florentinoListener != null) {
+            florentinoListener.getFlorentinoSkill().cleanupAll();
+        }
 
         if (weaponDatabase != null) {
             for (Player p : getServer().getOnlinePlayers()) {

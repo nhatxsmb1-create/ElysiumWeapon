@@ -6,14 +6,18 @@ weapons:
   # ── WARRIOR (Bể Mana Gốc: 70) ──────────────────────────────────────────────
 
   HOA_KIEM:
-    display-name: "&c&lHoa Kiếm"
+    display-name: "&c&lHoa Kiếm &7(Sword)"
     type: SWORD
     class-affinity: WARRIOR
     material: IRON_SWORD
     model-data: 1001
     lore:
-      - "&7Kiếm kinh điển của Chiến Binh."
+      - "&7⚔ Kiếm kinh điển của hệ Chiến Binh."
       - "&7Linh hoạt – Cân bằng – Bền bỉ."
+      - ""
+      - "&6❖ &eChỉ số Cơ bản:"
+      - "  &7▪ Sát thương: &c15.0"
+      - "  &7▪ Tốc độ: &f1.6"
     base-damage: 15.0
     base-speed: 1.6
     mana-cost-skill1: 8
@@ -22,14 +26,15 @@ weapons:
 
     passive:
       id: MOMENTUM
-      description: "Mỗi lần diệt kẻ thù +5% Dame trong 5s (Cộng dồn 3 lần)."
+      name: "&6🌀 Nội tại: Quán Tính"
+      description: "Mỗi lần diệt kẻ thù &c+5% Sát thương&7 trong 5s (Cộng dồn 3 lần)."
       stack-max: 3
       stack-duration: 100
 
     skill1:
       id: BLADE_DASH
-      name: "&cLướt Kiếm"
-      description: "Lao tới trước đâm gây 160% Dame theo đường thẳng."
+      name: "&c[Chuột Phải] &lThao Tác: Lướt Kiếm"
+      description: "Lao tới trước đâm gây &c160% Sát thương&7 theo đường thẳng. &b(Tiêu hao: 8 Mana)"
       cooldown: 6
       damage-multiplier: 1.6
       dash-distance: 6.0
@@ -39,8 +44,8 @@ weapons:
 
     skill2:
       id: SPIN_SLASH
-      name: "&cXoáy Phong"
-      description: "Xoay kiếm 360 độ, gây 130% Dame cho kẻ thù xung quanh."
+      name: "&c[Shift + Chuột Phải] &lXoáy Phong"
+      description: "Xoay kiếm 360 độ, gây &c130% Sát thương&7 cho kẻ thù xung quanh. &b(Tiêu hao: 15 Mana)"
       cooldown: 9
       damage-multiplier: 1.3
       radius: 4.0
@@ -50,8 +55,8 @@ weapons:
 
     ultimate:
       id: SAKURA_BLOOM
-      name: "&c&lSakura Bloom"
-      description: "Tung 5 lưỡi kiếm theo hình hoa, mỗi lưỡi gây 200% Dame."
+      name: "&c🌟 [Shift + Chuột Trái] &lSakura Bloom"
+      description: "Tung 5 lưỡi kiếm theo hình hoa, mỗi lưỡi gây &c200% Sát thương&7. &b(Tiêu hao: 30 Mana)"
       cooldown: 35
       damage-multiplier: 2.0
       projectile-count: 5
@@ -63,22 +68,26 @@ weapons:
       trigger-clicks: 3
       window: 1500
       id: TRIPLE_SLASH
-      name: "&cBa Kiếm Liên Hoàn"
-      description: "3 nhát chém nhanh: 90% / 110% / 150% Dame."
+      name: "&c⚡ Ba Kiếm Liên Hoàn (3 Clicks)"
+      description: "Chém nhanh 3 nhịp: &c90% / 110% / 150% Sát thương&7."
       damages: [0.9, 1.1, 1.5]
       animation: TRIPLE_SLASH
       particle: CRIT
       sound: ENTITY_PLAYER_ATTACK_CRIT
 
   DAI_KIEM:
-    display-name: "&6&lĐại Kiếm"
+    display-name: "&6&lĐại Kiếm &7(Greatsword)"
     type: GREATSWORD
     class-affinity: WARRIOR
     material: DIAMOND_SWORD
     model-data: 1002
     lore:
-      - "&7Kiếm lớn trọng lực cao."
+      - "&7⚔ Kiếm lớn siêu trọng lực."
       - "&7Chậm – Đầm – Hủy diệt."
+      - ""
+      - "&6❖ &eChỉ số Cơ bản:"
+      - "  &7▪ Sát thương: &c26.0"
+      - "  &7▪ Tốc độ: &f0.8"
     base-damage: 26.0
     base-speed: 0.8
     mana-cost-skill1: 12
@@ -87,14 +96,15 @@ weapons:
 
     passive:
       id: HEAVY_BLOW
-      description: "Mỗi 4 đòn đánh thường, đòn tiếp theo gây Choáng 1.5s."
+      name: "&6🌀 Nội tại: Trọng Kích"
+      description: "Mỗi 4 đòn đánh thường, đòn tiếp theo gây &eChoáng 1.5s&7."
       stun-duration: 30
       charge-count: 4
 
     skill1:
       id: GROUND_SLAM
-      name: "&6Trảm Địa"
-      description: "Đập kiếm xuống đất, gây 240% Dame AOE và hất văng kẻ thù."
+      name: "&6[Chuột Phải] &lTrảm Địa"
+      description: "Đập kiếm xuống đất, gây &c240% Sát thương AOE&7 và hất văng. &b(Tiêu hao: 12 Mana)"
       cooldown: 8
       damage-multiplier: 2.4
       radius: 5.0
@@ -105,8 +115,8 @@ weapons:
 
     skill2:
       id: WAR_CRY
-      name: "&6Chiến Hống"
-      description: "Hú lớn +40% Dame trong 6s và gây Hốt Hoảng cho kẻ thù."
+      name: "&6[Shift + Chuột Phải] &lChiến Hống"
+      description: "Hú lớn &c+40% Sát thương&7 trong 6s và gây &eMù/Chậm&7 kẻ thù. &b(Tiêu hao: 18 Mana)"
       cooldown: 16
       damage-buff: 0.40
       buff-duration: 120
@@ -118,8 +128,8 @@ weapons:
 
     ultimate:
       id: TITAN_FALL
-      name: "&6&lTitan Fall"
-      description: "Phóng lên cao dập xuống, gây 500% Dame trong vùng 8m."
+      name: "&6🌟 [Shift + Chuột Trái] &lTitan Fall"
+      description: "Phóng lên cao dập xuống, gây &c500% Sát thương&7 trong vùng 8m. &b(Tiêu hao: 35 Mana)"
       cooldown: 45
       damage-multiplier: 5.0
       radius: 8.0
@@ -131,8 +141,8 @@ weapons:
       trigger-clicks: 2
       window: 2000
       id: HEAVY_COMBO
-      name: "&6Song Truy Kích"
-      description: "2 nhát nặng: 180% rồi 280% Dame."
+      name: "&6⚡ Song Truy Kích (2 Clicks)"
+      description: "2 nhát siêu nặng: &c180% rồi 280% Sát thương&7."
       damages: [1.8, 2.8]
       stun-chance: 0.35
       animation: HEAVY_COMBO
@@ -142,14 +152,18 @@ weapons:
   # ── MAGE (Bể Mana Gốc: 200) ────────────────────────────────────────────────
 
   TRUONG_BANG:
-    display-name: "&b&lTrượng Băng"
+    display-name: "&b&lTrượng Băng &7(Staff)"
     type: STAFF
     class-affinity: MAGE
     material: STICK
     model-data: 2001
     lore:
-      - "&7Trượng của Bà Chúa Băng Giá."
-      - "&7Khống chế diện rộng – Dồn sát thương phép."
+      - "&7❄ Trượng của Bà Chúa Băng Giá."
+      - "&7Khống chế diện rộng – Dồn phép."
+      - ""
+      - "&6❖ &eChỉ số Cơ bản:"
+      - "  &7▪ Phép thuật: &c14.0"
+      - "  &7▪ Tốc độ: &f1.2"
     base-damage: 14.0
     base-speed: 1.2
     mana-cost-skill1: 25
@@ -158,15 +172,16 @@ weapons:
 
     passive:
       id: FROSTBITE
-      description: "Đòn đánh có 20% gây Băng Lạnh. Đủ 3 tích trữ = Đóng Băng 2s."
+      name: "&b🌀 Nội tại: Băng Lạnh"
+      description: "Đánh có 20% gây Chậm. Đủ 3 cộng dồn = &bĐóng Băng 2s&7."
       chill-chance: 0.2
       freeze-stacks: 3
       freeze-duration: 40
 
     skill1:
       id: ICE_LANCE
-      name: "&bBăng Thương"
-      description: "Phóng giáo băng xuyên thấu, gây 200% Dame và Băng Lạnh."
+      name: "&b[Chuột Phải] &lBăng Thương"
+      description: "Phóng giáo băng xuyên thấu, gây &c200% Sát thương&7. &b(Tiêu hao: 25 Mana)"
       cooldown: 5
       damage-multiplier: 2.0
       pierce: true
@@ -176,8 +191,8 @@ weapons:
 
     skill2:
       id: FROST_NOVA
-      name: "&bBăng Nova"
-      description: "Bùng nổ băng giá, Đóng Băng toàn bộ kẻ thù trong 3.5m."
+      name: "&b[Shift + Chuột Phải] &lBăng Nova"
+      description: "Bùng nổ băng giá, &bĐóng Băng 2s&7 toàn bộ mục tiêu. &b(Tiêu hao: 45 Mana)"
       cooldown: 12
       radius: 3.5
       freeze-duration: 40
@@ -187,8 +202,8 @@ weapons:
 
     ultimate:
       id: ABSOLUTE_ZERO
-      name: "&b&lAbsolute Zero"
-      description: "Vùng băng 12m làm chậm mạnh, sau 5s nổ gây 400% Dame."
+      name: "&b🌟 [Shift + Chuột Trái] &lTuyệt Đối Độ Không"
+      description: "Vùng băng 12m làm chậm, nổ sau 5s gây &c400% Sát thương&7. &b(Tiêu hao: 90 Mana)"
       cooldown: 50
       radius: 12.0
       duration: 100
@@ -202,8 +217,8 @@ weapons:
       trigger-clicks: 3
       window: 2000
       id: FROST_BARRAGE
-      name: "&bMưa Đá Băng"
-      description: "Phóng 3 viên đá băng, mỗi viên gây 80% Dame."
+      name: "&b⚡ Mưa Đá Băng (3 Clicks)"
+      description: "Phóng 3 viên đá băng, mỗi viên gây &c80% Sát thương&7."
       damages: [0.8, 0.8, 0.8]
       chill-chance: 0.15
       animation: BARRAGE
@@ -213,14 +228,18 @@ weapons:
   # ── RANGER (Bể Mana Gốc: 100) ──────────────────────────────────────────────
 
   CUNG_ELF:
-    display-name: "&a&lCung Elf"
+    display-name: "&a&lCung Elf &7(Bow)"
     type: BOW
     class-affinity: RANGER
     material: BOW
     model-data: 3001
     lore:
-      - "&7Cung linh thiêng của tộc Elf."
+      - "&7🏹 Cung linh thiêng của tộc Elf."
       - "&7Chính xác – Tầm xa – Bạo kích."
+      - ""
+      - "&6❖ &eChỉ số Cơ bản:"
+      - "  &7▪ Sát thương: &c16.0"
+      - "  &7▪ Tốc độ: &f1.0"
     base-damage: 16.0
     base-speed: 1.0
     mana-cost-skill1: 15
@@ -229,14 +248,15 @@ weapons:
 
     passive:
       id: EAGLE_EYE
-      description: "Đứng yên 1.5s trước khi bắn: +40% Dame đòn tiếp theo."
+      name: "&a🌀 Nội tại: Mắt Đại Bàng"
+      description: "Đứng yên 1.5s: &c+40% Sát thương&7 đòn tiếp theo."
       stand-still-time: 30
       damage-bonus: 0.4
 
     skill1:
       id: PIERCING_SHOT
-      name: "&aXuyên Xạ"
-      description: "Bắn tên xuyên mục tiêu trên đường thẳng, gây 150% Dame."
+      name: "&a[Chuột Phải] &lXuyên Xạ"
+      description: "Bắn tên xuyên thấu, gây &c150% Sát thương&7. &b(Tiêu hao: 15 Mana)"
       cooldown: 6
       damage-multiplier: 1.5
       pierce: true
@@ -246,8 +266,8 @@ weapons:
 
     skill2:
       id: RAIN_OF_ARROWS
-      name: "&aMưa Tên"
-      description: "Mưa 12 mũi tên xuống vùng 6m, mỗi mũi tên gây 70% Dame."
+      name: "&a[Shift + Chuột Phải] &lMưa Tên"
+      description: "Mưa 12 mũi tên, mỗi mũi tên gây &c70% Sát thương&7. &b(Tiêu hao: 30 Mana)"
       cooldown: 14
       arrow-count: 12
       radius: 6.0
@@ -259,8 +279,8 @@ weapons:
 
     ultimate:
       id: ELVEN_STORM
-      name: "&a&lElven Storm"
-      description: "Tụ lực 3s bắn tên siêu đại: 600% Dame, Xuyên Giáp."
+      name: "&a🌟 [Shift + Chuột Trái] &lElven Storm"
+      description: "Tụ lực 3s bắn tên siêu đại: &c600% ST Xuyên Giáp&7. &b(Tiêu hao: 50 Mana)"
       cooldown: 45
       charge-time: 60
       damage-multiplier: 6.0
@@ -274,8 +294,8 @@ weapons:
       trigger-clicks: 4
       window: 3000
       id: RAPID_FIRE
-      name: "&aRapid Fire"
-      description: "Bắn 4 tên cực nhanh liên tiếp, mỗi tên 60% Dame."
+      name: "&a⚡ Rapid Fire (4 Clicks)"
+      description: "Bắn 4 tên liên tiếp, mỗi tên &c60% Sát thương&7."
       damages: [0.6, 0.6, 0.6, 0.6]
       animation: RAPID_ARROWS
       particle: CRIT
@@ -284,14 +304,18 @@ weapons:
   # ── ASSASSIN (Bể Mana Gốc: 100) ────────────────────────────────────────────
 
   KATANA:
-    display-name: "&5&lKatana"
+    display-name: "&5&lKatana &7(Assassin Sword)"
     type: KATANA
     class-affinity: ASSASSIN
     material: GOLDEN_SWORD
     model-data: 4001
     lore:
-      - "&7Kiếm Nhật Bản truyền thuyết."
+      - "&7🗡 Kiếm Nhật Bản truyền thuyết."
       - "&7Một nhát – Một mạng."
+      - ""
+      - "&6❖ &eChỉ số Cơ bản:"
+      - "  &7▪ Sát thương: &c20.0"
+      - "  &7▪ Tốc độ: &f1.8"
     base-damage: 20.0
     base-speed: 1.8
     mana-cost-skill1: 15
@@ -300,14 +324,15 @@ weapons:
 
     passive:
       id: LETHAL_TEMPO
-      description: "Đánh từ phía sau +50% Dame. Diệt mục tiêu hồi 15% HP."
+      name: "&5🌀 Nội tại: Ám Sát"
+      description: "Đánh từ sau lưng &c+50% Sát thương&7. Diệt địch hồi &a15% HP&7."
       backstab-multiplier: 1.5
       kill-heal-percent: 0.15
 
     skill1:
       id: SHADOW_STEP
-      name: "&5Bộ Bóng"
-      description: "Tốc biến sau lưng kẻ thù, chém ngay 200% Dame."
+      name: "&5[Chuột Phải] &lBộ Bóng"
+      description: "Tốc biến sau lưng kẻ thù, chém &c200% Sát thương&7. &b(Tiêu hao: 15 Mana)"
       cooldown: 7
       damage-multiplier: 2.0
       animation: SHADOW_TELEPORT
@@ -316,8 +341,8 @@ weapons:
 
     skill2:
       id: BLADE_STORM
-      name: "&5Bão Kiếm"
-      description: "Chém xoay 5 lần liên tiếp trong 2s, mỗi lần 90% Dame."
+      name: "&5[Shift + Chuột Phải] &lBão Kiếm"
+      description: "Chém xoay 5 lần liên tiếp trong 2s, mỗi lần &c90% Sát thương&7. &b(Tiêu hao: 30 Mana)"
       cooldown: 12
       hit-count: 5
       damage-multiplier: 0.9
@@ -328,8 +353,8 @@ weapons:
 
     ultimate:
       id: ISSEN
-      name: "&5&lIssen - Nhất Quang"
-      description: "Ẩn thân 1s. Đòn chém tiếp theo gây 650% Dame Xuyên Giáp."
+      name: "&5🌟 [Shift + Chuột Trái] &lIssen - Nhất Quang"
+      description: "Ẩn thân 1s. Đòn chém tiếp theo gây &c650% ST Xuyên Giáp&7. &b(Tiêu hao: 55 Mana)"
       cooldown: 40
       invisibility-duration: 20
       speed-boost: 2
@@ -344,8 +369,8 @@ weapons:
       trigger-clicks: 3
       window: 1200
       id: IAIDO
-      name: "&5Bật Đồ - Iai"
-      description: "Rút kiếm - Chém - Tra kiếm: 80% / 250% (Xuyên Giáp) / 80%."
+      name: "&5⚡ Bạt Đồ - Iai (3 Clicks)"
+      description: "Rút kiếm - Chém - Tra kiếm: &c80% / 250% (Xuyên Giáp) / 80%&7."
       damages: [0.8, 2.5, 0.8]
       second-hit-ignore-armor: true
       animation: IAIDO_COMBO
@@ -355,7 +380,7 @@ weapons:
   # ── FLORENTINO (Không Dùng Mana) ───────────────────────────────────────────
 
   FLORENTINO_SWORD:
-    display-name: "&d&lKiếm Florentino"
+    display-name: "&d&lKiếm Florentino &7(Hero)"
     type: SWORD
     class-affinity: ASSASSIN
     material: GOLDEN_SWORD
@@ -365,8 +390,12 @@ weapons:
       - HIDE_UNBREAKABLE
       - HIDE_ATTRIBUTES
     lore:
-      - "&7Thánh Kiếm Kiêu Hãnh."
+      - "&7🌸 Thánh Kiếm Kiêu Hãnh."
       - "&7Múa hoa – Sát thương chuẩn – Cơ động tuyệt đối."
+      - ""
+      - "&6❖ &eChỉ số Cơ bản:"
+      - "  &7▪ Sát thương: &c18.0"
+      - "  &7▪ Tốc độ: &f1.8"
     base-damage: 18.0
     base-speed: 1.8
     mana-cost-skill1: 0
@@ -375,26 +404,26 @@ weapons:
 
     passive:
       id: BUOC_HOA
-      name: "&d&lKiếm Phong &7(Bước Hoa)"
-      description: "Đến gần hoa (2.5m) tự hút: Hồi 8% HP, -1.5s CD C1. Click Trái Lướt 4m gây 140% Dame + 4% HP Sát thương chuẩn."
+      name: "&d🌀 Nội tại: Kiếm Phong &7(Bước Hoa)"
+      description: "Đến gần hoa (2.5m) tự hút: Hồi &a8% HP&7, &e-1.5s CD C1&7. Đòn đánh tiếp theo lướt 4m gây &c140% Dame + 4% HP Sát thương chuẩn&7."
 
     skill1:
       id: FLORENTINO_THROW
-      name: "&dThưởng Hoa"
-      description: "Phóng hoa gây 100% Dame, Trói chân 0.75s và tạo 3 hoa xung quanh mục tiêu."
+      name: "&d[Chuột Phải] &lThưởng Hoa"
+      description: "Phóng hoa gây &c100% Sát thương&7, Trói chân 0.75s và tạo 3 hoa xung quanh mục tiêu. &b(Không tốn Mana)"
       cooldown: 7
       mana-cost: 0
 
     skill2:
       id: FLORENTINO_COMBO
-      name: "&dThưởng Kiếm"
-      description: "Combo chém 3 nhịp:\n&7- Nhịp 1: 100% Dame + 2% HP ST Chuẩn (Slow 30%)\n&7- Nhịp 2: 120% Dame + 4% HP ST Chuẩn (Hất Tung)\n&7- Nhịp 3: 180% Dame + 6% HP ST Chuẩn (Chí Mạng)"
+      name: "&d[Chuột Trái x3] &lThưởng Kiếm"
+      description: "Combo chém 3 nhịp:\n  &7▪ Nhịp 1: &c100% Dame + 2% HP ST Chuẩn&7 (Slow 30%)\n  &7▪ Nhịp 2: &c120% Dame + 4% HP ST Chuẩn&7 (Hất Tung)\n  &7▪ Nhịp 3: &c180% Dame + 6% HP ST Chuẩn&7 (Chí Mạng)"
       cooldown: 0
       mana-cost: 0
 
     ultimate:
       id: FLORENTINO_ULT
-      name: "&d&lTài Hoa"
-      description: "Ghim mục tiêu gây 220% Dame + 5% HP ST Chuẩn, tạo 3 hoa. Nhận &a&lBá Thể Miễn Khống 14s &7(Kháng mọi hiệu ứng bất lợi & Hất văng) & +30% Dame lên mục tiêu bị ghim."
+      name: "&d🌟 [Shift + Chuột Phải] &lTài Hoa"
+      description: "Ghim mục tiêu gây &c220% Dame + 5% HP ST Chuẩn&7, tạo 3 hoa. Nhận &a&lBá Thể Miễn Khống 14s&7 & &c+30% Dame&7 lên mục tiêu bị ghim."
       cooldown: 15
       mana-cost: 0

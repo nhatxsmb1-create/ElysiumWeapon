@@ -67,7 +67,7 @@ public class ElysiumWeaponListener implements Listener {
 
     // ── Attack & Combo Detection ──────────────────────────────────────────────
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onAttack(EntityDamageByEntityEvent e) {
         if (!(e.getDamager() instanceof Player player)) return;
         if (!(e.getEntity() instanceof LivingEntity target)) return;
@@ -79,9 +79,15 @@ public class ElysiumWeaponListener implements Listener {
         if ("FLORENTINO_SWORD".equalsIgnoreCase(weapon.getId())) return;
 
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
+        if (state.isSkillDamage()) return;
 
         // Thiết lập dame căn bản & tính toán Nội tại
-        e.setDamage(weapon.getBaseDamage());
+        double baseDmg = weapon.getBaseDamage();
+        if (!plugin.getWeaponManager().checkAffinity(player, weapon)) {
+            baseDmg *= 0.5; // Phạt 50% sát thương nếu trái hệ
+        }
+        e.setDamage(baseDmg);
+
         handlePassive(player, weapon, target, e);
 
         // Xử lý hệ thống Combo Đòn đánh
@@ -158,6 +164,30 @@ public class ElysiumWeaponListener implements Listener {
                     state.clearPassiveStack("ISSEN_READY");
                     player.sendActionBar(color("&5&l一閃 ISSEN!"));
                 }
+            }
+        }
+    }
+
+    // ── Cộng EXP Vũ Khí khi giết Quái / Người chơi ────────────────────────────
+    
+    @EventHandler
+    public void onEntityDeath(org.bukkit.event.entity.EntityDeathEvent e) {
+        if (e.getEntity().getKiller() != null) {
+            Player killer = e.getEntity().getKiller();
+            String weaponId = plugin.getWeaponManager().getHeldWeaponId(killer);
+            if (weaponId != null) {
+                if (!plugin.getWeaponManager().checkAffinity(killer, plugin.getWeaponManager().getWeaponData(weaponId))) {
+                    return; // Trái hệ -> Không nhận EXP
+                }
+
+                // Người chơi: 50 EXP, Quái thú: 10 EXP
+                long exp = (e.getEntity() instanceof Player) ? 50 : 10;
+                dev.elysium.weapon.mastery.WeaponMastery.ExpSource source = 
+                    (e.getEntity() instanceof Player) ? 
+                    dev.elysium.weapon.mastery.WeaponMastery.ExpSource.PVP : 
+                    dev.elysium.weapon.mastery.WeaponMastery.ExpSource.DUNGEON;
+                
+                plugin.getWeaponMastery().addExp(killer, weaponId, exp, source);
             }
         }
     }

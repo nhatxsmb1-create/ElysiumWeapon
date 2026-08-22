@@ -75,6 +75,12 @@ public class FlorentinoSkill {
     public void dealSkillDamage(LivingEntity target, Player damager, double physicalDmg, double percentHpTrueDmg) {
         isInternalDamage = true;
         try {
+            WeaponData wd = plugin.getWeaponManager().getHeldWeaponData(damager);
+            if (wd != null && !plugin.getWeaponManager().checkAffinity(damager, wd)) {
+                physicalDmg *= 0.5;
+                percentHpTrueDmg *= 0.5;
+            }
+
             if (isMarked(damager, target)) {
                 physicalDmg *= 1.30;
                 percentHpTrueDmg *= 1.30;
@@ -141,7 +147,7 @@ public class FlorentinoSkill {
                     }
                 }
             }
-        }.runTaskTimer(plugin, 2L, 2L);
+        }.runTaskTimer(plugin, 4L, 4L);
     }
 
     private void onPickupFlower(Player player, FlowerEntry flower, PlayerWeaponState state) {
@@ -417,7 +423,7 @@ public class FlorentinoSkill {
                     return;
                 }
                 Location pLoc = player.getLocation().add(0, 1.0, 0);
-                world.spawnParticle(Particle.WITCH, pLoc, 4, 0.3, 0.6, 0.3, 0.02);
+                world.spawnParticle(Particle.SPELL_WITCH, pLoc, 4, 0.3, 0.6, 0.3, 0.02);
                 world.spawnParticle(Particle.CHERRY_LEAVES, pLoc, 2, 0.2, 0.4, 0.2, 0.01);
             }
         }.runTaskTimer(plugin, 0L, 3L);

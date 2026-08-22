@@ -128,7 +128,7 @@ public class SkillEngine {
 
                     Arrow arrow = player.getWorld().spawnArrow(player.getEyeLocation(), dir, 1.5f, 5f);
                     arrow.setShooter(player);
-                    arrow.setDamage(w.getBaseDamage() * dmgMult);
+                    arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
                     arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
 
                     spawnParticles(arrow.getLocation(), skill(s), 5, 0.1);
@@ -148,8 +148,13 @@ public class SkillEngine {
             LivingEntity target = (LivingEntity) e;
             dealDamageWithMastery(player, target, w.getBaseDamage() * dmgMult, w, "SKILL1");
             
-            Vector kbVec = target.getLocation().subtract(loc).toVector().normalize().multiply(kb * 0.3);
-            kbVec.setY(0.4);
+            Vector kbVec;
+            if (target.getLocation().distanceSquared(loc) < 0.01) {
+                kbVec = new Vector(0, 0.4, 0);
+            } else {
+                kbVec = target.getLocation().subtract(loc).toVector().normalize().multiply(kb * 0.3);
+                kbVec.setY(0.4);
+            }
             target.setVelocity(kbVec);
         }
         spawnRingParticles(loc, skill(s), radius);
@@ -279,7 +284,7 @@ public class SkillEngine {
     private void executePiercingShot(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
         double dmgMult = s.getDouble("damage-multiplier", 1.5);
         Arrow arrow    = player.launchProjectile(Arrow.class);
-        arrow.setDamage(w.getBaseDamage() * dmgMult);
+        arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
         arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
         arrow.setPierceLevel(10);
         spawnParticles(arrow.getLocation(), skill(s), 5, 0.2);
@@ -306,7 +311,7 @@ public class SkillEngine {
 
                     Arrow arrow = player.getWorld().spawnArrow(from, dir, 2.5f, 0f);
                     arrow.setShooter(player);
-                    arrow.setDamage(w.getBaseDamage() * dmgMult);
+                    arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
                     arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
                 }
             }.runTaskLater(plugin, delay);
@@ -326,7 +331,7 @@ public class SkillEngine {
                 if (!state.isCharging() || tick++ >= chargeTicks) {
                     state.stopCharge();
                     Arrow arrow = player.launchProjectile(Arrow.class);
-                    arrow.setDamage(w.getBaseDamage() * dmgMult);
+                    arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
                     arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
                     arrow.setVelocity(player.getLocation().getDirection().multiply(4.5));
                     cancel(); return;
@@ -429,22 +434,49 @@ public class SkillEngine {
 
     // ── Damage Utils ──────────────────────────────────────────────────────────
 
+    private double getAffinityMultiplier(Player attacker) {
+        WeaponData weapon = plugin.getWeaponManager().getHeldWeaponData(attacker);
+        if (weapon != null && !plugin.getWeaponManager().checkAffinity(attacker, weapon)) {
+            return 0.5; // Trái hệ giảm 50% sát thương kỹ năng
+        }
+        return 1.0;
+    }
+
     public void dealDamage(Player attacker, LivingEntity target, double damage) {
         if (!isValidTarget(attacker, target)) return;
-        target.damage(damage, attacker);
+        PlayerWeaponState state = plugin.getWeaponManager().getState(attacker);
+        state.setSkillDamage(true);
+        target.damage(damage * getAffinityMultiplier(attacker), attacker);
+        state.setSkillDamage(false);
     }
 
     public void dealDamageWithMastery(Player attacker, LivingEntity target, double damage, WeaponData weapon, String skillSlot) {
         if (!isValidTarget(attacker, target)) return;
         double bonus = plugin.getWeaponMastery().getDamageBonus(attacker, weapon.getId(), skillSlot);
-        target.damage(damage * bonus, attacker);
+        double affinityMult = plugin.getWeaponManager().checkAffinity(attacker, weapon) ? 1.0 : 0.5;
+        
+        PlayerWeaponState state = plugin.getWeaponManager().getState(attacker);
+        state.setSkillDamage(true);
+        target.damage(damage * bonus * affinityMult, attacker);
+        state.setSkillDamage(false);
     }
 
     public void dealDamageIgnoreArmor(Player attacker, LivingEntity target, double damage) {
         if (!isValidTarget(attacker, target)) return;
+        PlayerWeaponState state = plugin.getWeaponManager().getState(attacker);
+        
+        double finalDamage = damage * getAffinityMultiplier(attacker);
+        
+        state.setSkillDamage(true);
         double currentHealth = target.getHealth();
         target.damage(0.01, attacker);
-        target.setHealth(Math.max(0.0, currentHealth - damage));
+        double newHealth = Math.max(0.0, currentHealth - finalDamage);
+        if (newHealth == 0.0) {
+            target.setHealth(0.0);
+        } else {
+            target.setHealth(Math.min(target.getMaxHealth(), newHealth));
+        }
+        state.setSkillDamage(false);
     }
 
     // ── Safe Helpers ──────────────────────────────────────────────────────────
