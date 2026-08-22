@@ -494,7 +494,7 @@ public class SkillEngine {
                     if (ignoreArmor) dealDamageIgnoreArmor(player, target, finalDmg);
                     else             dealDamage(player, target, finalDmg);
 
-                    spawnParticles(target.getLocation().add(0, 1, 0), combo.getParticleType(), 8, 0.3);
+                    spawnParticlesRaw(target.getLocation().add(0, 1, 0), combo.getParticleType(), 8, 0.3);
                     playSoundRaw(player, combo.getSoundType());
                 }
             }.runTaskLater(plugin, i * 4L);

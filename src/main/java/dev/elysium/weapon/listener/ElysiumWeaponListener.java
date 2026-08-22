@@ -239,6 +239,33 @@ public class ElysiumWeaponListener implements Listener {
         }, 1L);
     }
 
+    @EventHandler
+    public void onProjectileHit(org.bukkit.event.entity.ProjectileHitEvent event) {
+        if (!(event.getEntity() instanceof org.bukkit.entity.Snowball kunai)) return;
+        
+        org.bukkit.persistence.PersistentDataContainer pdc = kunai.getPersistentDataContainer();
+        org.bukkit.NamespacedKey key = new org.bukkit.NamespacedKey(plugin, "phantom_kunai");
+        if (!pdc.has(key, org.bukkit.persistence.PersistentDataType.DOUBLE)) return;
+        
+        if (!(kunai.getShooter() instanceof Player player)) return;
+        if (!(event.getHitEntity() instanceof LivingEntity target)) return;
+        if (target.equals(player)) return;
+
+        double damage = pdc.get(key, org.bukkit.persistence.PersistentDataType.DOUBLE);
+        
+        // Teleport behind target
+        org.bukkit.Location behind = target.getLocation().add(target.getLocation().getDirection().normalize().multiply(-1.2));
+        behind.setY(target.getLocation().getY());
+        player.teleport(behind);
+        
+        // Deal damage
+        plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, damage);
+        
+        // Particles & Sound
+        player.getWorld().spawnParticle(org.bukkit.Particle.SQUID_INK, target.getLocation().add(0, 1, 0), 10, 0.5, 0.5, 0.5, 0);
+        player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
+    }
+
     // ── Utils ─────────────────────────────────────────────────────────────────
 
     private double getAngleBehind(Player attacker, LivingEntity target) {
