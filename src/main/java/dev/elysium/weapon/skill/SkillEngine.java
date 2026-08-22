@@ -91,60 +91,70 @@ public class SkillEngine {
         double dmgMult = s.getDouble("damage-multiplier", 1.6);
         Vector dir     = player.getLocation().getDirection().normalize();
 
-        player.setVelocity(dir.multiply(dist * 0.4));
+        player.setVelocity(dir.multiply(dist * 0.3).setY(0.1));
+        
+        java.util.Set<java.util.UUID> hitTargets = new java.util.HashSet<>();
 
         new BukkitRunnable() {
+            int ticks = 0;
             @Override public void run() {
-                for (Entity e : player.getNearbyEntities(2, 2, 2)) {
-                    if (!isValidTarget(player, e)) continue;
+                if (ticks++ >= 5) { cancel(); return; }
+                spawnParticles(player.getLocation().add(0, 1, 0), skill(s), 5, 0.2);
+                for (Entity e : player.getNearbyEntities(2.5, 2.5, 2.5)) {
+                    if (!isValidTarget(player, e) || hitTargets.contains(e.getUniqueId())) continue;
+                    hitTargets.add(e.getUniqueId());
                     dealDamageWithMastery(player, (LivingEntity) e, w.getBaseDamage() * dmgMult, w, "SKILL1");
                 }
-                spawnParticles(player.getLocation(), skill(s), 20, 0.5);
             }
-        }.runTaskLater(plugin, 4L);
+        }.runTaskTimer(plugin, 1L, 1L);
     }
 
     private void executeSpinSlash(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
         double radius  = s.getDouble("radius", 4.0);
         double dmgMult = s.getDouble("damage-multiplier", 1.3);
+        double radSq   = radius * radius;
+        Location loc   = player.getLocation();
 
         for (Entity e : player.getNearbyEntities(radius, radius, radius)) {
-            if (!isValidTarget(player, e)) continue;
+            if (!isValidTarget(player, e) || e.getLocation().distanceSquared(loc) > radSq) continue;
             dealDamageWithMastery(player, (LivingEntity) e, w.getBaseDamage() * dmgMult, w, "SKILL2");
         }
-        spawnRingParticles(player.getLocation(), skill(s), radius);
+        spawnRingParticles(loc, skill(s), radius);
     }
 
     private void executeSakuraBloom(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
         int    count   = s.getInt("projectile-count", 5);
         double dmgMult = s.getDouble("damage-multiplier", 2.0);
 
-        for (int i = 0; i < count; i++) {
-            final double angle = (360.0 / count) * i;
-            new BukkitRunnable() {
-                @Override public void run() {
-                    double rad = Math.toRadians(angle);
-                    Vector dir = new Vector(Math.cos(rad), 0.1, Math.sin(rad)).normalize();
+        new BukkitRunnable() {
+            int fired = 0;
+            @Override public void run() {
+                if (fired >= count || !player.isOnline()) { cancel(); return; }
+                
+                double angle = (360.0 / count) * fired;
+                double rad = Math.toRadians(angle);
+                Vector dir = new Vector(Math.cos(rad), 0.1, Math.sin(rad)).normalize();
 
-                    Arrow arrow = player.getWorld().spawnArrow(player.getEyeLocation(), dir, 1.5f, 5f);
-                    arrow.setShooter(player);
-                    arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
-                    arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
+                Arrow arrow = player.getWorld().spawnArrow(player.getEyeLocation(), dir, 1.5f, 5f);
+                arrow.setShooter(player);
+                arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
+                arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
 
-                    spawnParticles(arrow.getLocation(), skill(s), 5, 0.1);
-                }
-            }.runTaskLater(plugin, i * 2L);
-        }
+                spawnParticles(arrow.getLocation(), skill(s), 5, 0.1);
+                fired++;
+            }
+        }.runTaskTimer(plugin, 0L, 2L);
     }
 
     private void executeGroundSlam(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
         double radius  = s.getDouble("radius", 5.0);
         double dmgMult = s.getDouble("damage-multiplier", 2.4);
         double kb      = s.getDouble("knockback", 4.0);
+        double radSq   = radius * radius;
         Location loc   = player.getLocation();
 
         for (Entity e : player.getNearbyEntities(radius, radius, radius)) {
-            if (!isValidTarget(player, e)) continue;
+            if (!isValidTarget(player, e) || e.getLocation().distanceSquared(loc) > radSq) continue;
             LivingEntity target = (LivingEntity) e;
             dealDamageWithMastery(player, target, w.getBaseDamage() * dmgMult, w, "SKILL1");
             
@@ -166,11 +176,12 @@ public class SkillEngine {
         int    buffTicks = s.getInt("buff-duration", 120);
         double fearRad   = s.getDouble("fear-radius", 8.0);
         int    fearTicks = s.getInt("fear-duration", 40);
+        double fearRadSq = fearRad * fearRad;
 
         state.addPassiveStack("WAR_CRY_BUFF", 1, buffTicks);
 
         for (Entity e : player.getNearbyEntities(fearRad, fearRad, fearRad)) {
-            if (!isValidTarget(player, e)) continue;
+            if (!isValidTarget(player, e) || e.getLocation().distanceSquared(player.getLocation()) > fearRadSq) continue;
             LivingEntity target = (LivingEntity) e;
             target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, fearTicks, 3));
             target.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, fearTicks, 0));
@@ -182,6 +193,7 @@ public class SkillEngine {
     private void executeTitanFall(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
         double radius  = s.getDouble("radius", 8.0);
         double dmgMult = s.getDouble("damage-multiplier", 5.0);
+        double radSq   = radius * radius;
 
         player.setVelocity(new Vector(0, 2.2, 0));
 
@@ -193,7 +205,7 @@ public class SkillEngine {
                     @Override public void run() {
                         Location impact = player.getLocation();
                         for (Entity e : impact.getWorld().getNearbyEntities(impact, radius, radius, radius)) {
-                            if (!isValidTarget(player, e)) continue;
+                            if (!isValidTarget(player, e) || e.getLocation().distanceSquared(impact) > radSq) continue;
                             LivingEntity target = (LivingEntity) e;
                             dealDamageWithMastery(player, target, w.getBaseDamage() * dmgMult, w, "ULTIMATE");
                             target.setVelocity(new Vector(
@@ -218,16 +230,18 @@ public class SkillEngine {
 
         new BukkitRunnable() {
             final Location loc = player.getEyeLocation();
-            final Vector   dir = loc.getDirection().normalize();
+            final Vector   dir = loc.getDirection().normalize().multiply(1.5);
             int ticks = 0;
+            java.util.Set<java.util.UUID> hitTargets = new java.util.HashSet<>();
 
             @Override public void run() {
                 if (ticks++ > 30 || !player.isOnline()) { cancel(); return; }
-                loc.add(dir.clone().multiply(1.5));
+                loc.add(dir);
                 spawnParticles(loc, skill(s), 3, 0.1);
 
                 for (Entity e : loc.getWorld().getNearbyEntities(loc, 1.2, 1.2, 1.2)) {
-                    if (!isValidTarget(player, e)) continue;
+                    if (!isValidTarget(player, e) || hitTargets.contains(e.getUniqueId())) continue;
+                    hitTargets.add(e.getUniqueId());
                     LivingEntity target = (LivingEntity) e;
                     dealDamageWithMastery(player, target, w.getBaseDamage() * dmgMult, w, "SKILL1");
                     target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 1));
@@ -240,14 +254,16 @@ public class SkillEngine {
     private void executeFrostNova(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
         double radius      = s.getDouble("radius", 3.5);
         int    freezeTicks = s.getInt("freeze-duration", 40);
+        double radSq       = radius * radius;
+        Location loc       = player.getLocation();
 
         for (Entity e : player.getNearbyEntities(radius, radius, radius)) {
-            if (!isValidTarget(player, e)) continue;
+            if (!isValidTarget(player, e) || e.getLocation().distanceSquared(loc) > radSq) continue;
             LivingEntity target = (LivingEntity) e;
             dealDamageWithMastery(player, target, w.getBaseDamage(), w, "SKILL2");
             target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, freezeTicks, 10));
         }
-        spawnRingParticles(player.getLocation(), skill(s), radius);
+        spawnRingParticles(loc, skill(s), radius);
     }
 
     private void executeAbsoluteZero(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
@@ -256,13 +272,14 @@ public class SkillEngine {
         double finalDmgMult = s.getDouble("final-damage-multiplier", 4.0);
         int    slowAmp      = s.getInt("slow-amplifier", 3);
         Location center     = player.getLocation().clone();
+        double radSq        = radius * radius;
 
         new BukkitRunnable() {
             int tick = 0;
             @Override public void run() {
                 if (tick++ >= duration) {
                     for (Entity e : center.getWorld().getNearbyEntities(center, radius, radius, radius)) {
-                        if (!isValidTarget(player, e)) continue;
+                        if (!isValidTarget(player, e) || e.getLocation().distanceSquared(center) > radSq) continue;
                         dealDamageWithMastery(player, (LivingEntity) e, w.getBaseDamage() * finalDmgMult, w, "ULTIMATE");
                     }
                     spawnRingParticles(center, skill(s), radius);
@@ -270,7 +287,7 @@ public class SkillEngine {
                 }
                 if (tick % 5 == 0) {
                     for (Entity e : center.getWorld().getNearbyEntities(center, radius, radius, radius)) {
-                        if (!isValidTarget(player, e)) continue;
+                        if (!isValidTarget(player, e) || e.getLocation().distanceSquared(center) > radSq) continue;
                         ((LivingEntity) e).addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 10, slowAmp));
                     }
                     spawnParticles(center, skill(s), 15, radius * 0.4);
@@ -300,22 +317,23 @@ public class SkillEngine {
                 ? player.getTargetBlockExact(30).getLocation().add(0.5, 6, 0.5)
                 : player.getLocation().add(player.getLocation().getDirection().multiply(12)).add(0, 6, 0);
 
-        for (int i = 0; i < count; i++) {
-            final int delay = (int) ((duration / (double) count) * i);
-            new BukkitRunnable() {
-                @Override public void run() {
-                    double offX = (Math.random() - 0.5) * radius * 2;
-                    double offZ = (Math.random() - 0.5) * radius * 2;
-                    Location from = targetLoc.clone().add(offX, 0, offZ);
-                    Vector   dir  = new Vector(0, -1, 0);
+        long interval = Math.max(1L, (long) (duration / count));
+        
+        new BukkitRunnable() {
+            int fired = 0;
+            @Override public void run() {
+                if (fired++ >= count || !player.isOnline()) { cancel(); return; }
+                double offX = (Math.random() - 0.5) * radius * 2;
+                double offZ = (Math.random() - 0.5) * radius * 2;
+                Location from = targetLoc.clone().add(offX, 0, offZ);
+                Vector   dir  = new Vector(0, -1, 0);
 
-                    Arrow arrow = player.getWorld().spawnArrow(from, dir, 2.5f, 0f);
-                    arrow.setShooter(player);
-                    arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
-                    arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
-                }
-            }.runTaskLater(plugin, delay);
-        }
+                Arrow arrow = player.getWorld().spawnArrow(from, dir, 2.5f, 0f);
+                arrow.setShooter(player);
+                arrow.setDamage(w.getBaseDamage() * dmgMult * getAffinityMultiplier(player));
+                arrow.setPickupStatus(Arrow.PickupStatus.DISALLOWED);
+            }
+        }.runTaskTimer(plugin, 0L, interval);
     }
 
     private void executeElvenStorm(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
@@ -348,10 +366,19 @@ public class SkillEngine {
     private void executeShadowStep(Player player, WeaponData w, WeaponData.SkillData s, PlayerWeaponState state) {
         double dmgMult = s.getDouble("damage-multiplier", 2.0);
         LivingEntity target = getClosestTarget(player, 15);
-        if (target == null) { player.sendMessage(color("&cKhông có mục tiêu trong phạm vi!")); return; }
+        if (target == null || !player.hasLineOfSight(target)) { 
+            player.sendMessage(color("&cKhông có mục tiêu hợp lệ trong tầm nhìn!")); 
+            return; 
+        }
 
         Location behind = target.getLocation().add(target.getLocation().getDirection().normalize().multiply(-1.5));
         behind.setY(target.getLocation().getY());
+        
+        // Ensure teleport location is safe (simplified check)
+        if (behind.getBlock().getType().isSolid()) {
+            behind = target.getLocation().clone();
+        }
+        
         player.teleport(behind);
 
         dealDamageWithMastery(player, target, w.getBaseDamage() * dmgMult * 1.5, w, "SKILL1");
@@ -366,12 +393,13 @@ public class SkillEngine {
         new BukkitRunnable() {
             int count = 0;
             @Override public void run() {
-                if (count++ >= hits) { cancel(); return; }
+                if (count++ >= hits || !player.isOnline()) { cancel(); return; }
+                Location loc = player.getLocation();
                 for (Entity e : player.getNearbyEntities(3.0, 3.0, 3.0)) {
-                    if (!isValidTarget(player, e)) continue;
+                    if (!isValidTarget(player, e) || e.getLocation().distanceSquared(loc) > 9.0) continue;
                     dealDamageWithMastery(player, (LivingEntity) e, w.getBaseDamage() * dmgMult, w, "SKILL2");
                 }
-                spawnParticles(player.getLocation(), skill(s), 10, 1.0);
+                spawnRingParticles(loc, skill(s), 3.0);
             }
         }.runTaskTimer(plugin, 0L, Math.max(1, duration / hits));
     }
@@ -390,9 +418,9 @@ public class SkillEngine {
 
     // ── Combo Execution ───────────────────────────────────────────────────────
 
-    public void executeCombo(Player player, WeaponData weapon, WeaponData.ComboData combo, PlayerWeaponState state) {
+    public void executeCombo(Player player, WeaponData weapon, WeaponData.ComboData combo, PlayerWeaponState state, LivingEntity exactTarget) {
         List<Double> damages = combo.getDamages();
-        LivingEntity target  = getClosestTarget(player, 5);
+        LivingEntity target  = exactTarget != null ? exactTarget : getClosestTarget(player, 5);
         if (target == null) return;
 
         for (int i = 0; i < damages.size(); i++) {
@@ -446,8 +474,12 @@ public class SkillEngine {
         if (!isValidTarget(attacker, target)) return;
         PlayerWeaponState state = plugin.getWeaponManager().getState(attacker);
         state.setSkillDamage(true);
-        target.damage(damage * getAffinityMultiplier(attacker), attacker);
-        state.setSkillDamage(false);
+        try {
+            target.setNoDamageTicks(0);
+            target.damage(damage * getAffinityMultiplier(attacker), attacker);
+        } finally {
+            state.setSkillDamage(false);
+        }
     }
 
     public void dealDamageWithMastery(Player attacker, LivingEntity target, double damage, WeaponData weapon, String skillSlot) {
@@ -457,8 +489,12 @@ public class SkillEngine {
         
         PlayerWeaponState state = plugin.getWeaponManager().getState(attacker);
         state.setSkillDamage(true);
-        target.damage(damage * bonus * affinityMult, attacker);
-        state.setSkillDamage(false);
+        try {
+            target.setNoDamageTicks(0);
+            target.damage(damage * bonus * affinityMult, attacker);
+        } finally {
+            state.setSkillDamage(false);
+        }
     }
 
     public void dealDamageIgnoreArmor(Player attacker, LivingEntity target, double damage) {
@@ -468,15 +504,19 @@ public class SkillEngine {
         double finalDamage = damage * getAffinityMultiplier(attacker);
         
         state.setSkillDamage(true);
-        double currentHealth = target.getHealth();
-        target.damage(0.01, attacker);
-        double newHealth = Math.max(0.0, currentHealth - finalDamage);
-        if (newHealth == 0.0) {
-            target.setHealth(0.0);
-        } else {
-            target.setHealth(Math.min(target.getMaxHealth(), newHealth));
+        try {
+            target.setNoDamageTicks(0);
+            double currentHealth = target.getHealth();
+            target.damage(0.01, attacker);
+            double newHealth = Math.max(0.0, currentHealth - finalDamage);
+            if (newHealth == 0.0) {
+                target.setHealth(0.0);
+            } else {
+                target.setHealth(Math.min(target.getMaxHealth(), newHealth));
+            }
+        } finally {
+            state.setSkillDamage(false);
         }
-        state.setSkillDamage(false);
     }
 
     // ── Safe Helpers ──────────────────────────────────────────────────────────

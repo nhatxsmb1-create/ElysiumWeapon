@@ -97,7 +97,7 @@ public class ElysiumWeaponListener implements Listener {
         if (clicks >= weapon.getCombo().getTriggerClicks() && !state.isComboActive()) {
             state.setComboActive(true);
             e.setCancelled(true);
-            plugin.getSkillEngine().executeCombo(player, weapon, weapon.getCombo(), state);
+            plugin.getSkillEngine().executeCombo(player, weapon, weapon.getCombo(), state, target);
         }
     }
 

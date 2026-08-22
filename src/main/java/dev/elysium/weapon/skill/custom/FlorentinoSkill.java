@@ -138,6 +138,8 @@ public class FlorentinoSkill {
 
                         while (iterator.hasNext()) {
                             FlowerEntry flower = iterator.next();
+                            if (!flower.ownerUuid.equals(player.getUniqueId())) continue;
+
                             if (flower.location.distanceSquared(pLoc) <= 6.25) { // Bán kính ~2.5m
                                 onPickupFlower(player, flower, state);
                                 removeFlowerEntity(world, flower.entityId);
@@ -482,7 +484,7 @@ public class FlorentinoSkill {
             flower.setCustomNameVisible(true);
 
             long expireMs = System.currentTimeMillis() + 8_000L;
-            flowerMap.computeIfAbsent(world.getUID(), k -> new ArrayList<>()).add(new FlowerEntry(flower.getEntityId(), flowerLoc, expireMs));
+            flowerMap.computeIfAbsent(world.getUID(), k -> new ArrayList<>()).add(new FlowerEntry(flower.getEntityId(), flowerLoc, expireMs, player.getUniqueId()));
 
             final int eid = flower.getEntityId();
             Bukkit.getScheduler().runTaskLater(plugin, () -> removeFlowerEntity(world, eid), 160L);
@@ -523,11 +525,13 @@ public class FlorentinoSkill {
         public final int      entityId;
         public final Location location;
         public final long     expireMs;
+        public final UUID     ownerUuid;
 
-        FlowerEntry(int entityId, Location location, long expireMs) {
-            this.entityId = entityId;
-            this.location = location;
-            this.expireMs = expireMs;
+        FlowerEntry(int entityId, Location location, long expireMs, UUID ownerUuid) {
+            this.entityId  = entityId;
+            this.location  = location;
+            this.expireMs  = expireMs;
+            this.ownerUuid = ownerUuid;
         }
     }
 }
