@@ -20,36 +20,26 @@ weapons:
     mana-cost-skill1: 0
     mana-cost-skill2: 0
     mana-cost-ultimate: 0
-
     passive:
       id: BUOC_HOA
       name: "&d🌀 Nội tại: Kiếm Phong"
-      description: "Nhặt hoa: Hồi &a8% HP&7, &e-1.5s CD C1&7. Đòn đánh sau lướt tới gây &c140% ST + 4% HP (ST Chuẩn)&7."
-
+      description: "Nhặt hoa: Hồi &a8% HP&7, &e-1.5s CD C1&7."
     skill1:
       id: FLORENTINO_THROW
       name: "&d[CP] Thưởng Hoa"
-      description: "Phóng hoa gây &c100% ST&7. Trói chân 0.75s và tạo 3 hoa. &b(Không tốn Mana)"
-      particle: FLAME
-      sound: ENTITY_SNOWBALL_THROW
-
+      description: "Phóng hoa gây &c100% ST&7."
     skill2:
       id: FLORENTINO_COMBO
       name: "&d[CT x3] Thưởng Kiếm"
-      description: "Chém 3 nhịp: &c(100/120/180)% ST &7+ &c(2/4/6)% HP ST Chuẩn&7 kèm hiệu ứng (Chậm/Hất tung/Chí mạng)."
-      particle: SWEEP_ATTACK
-      sound: ENTITY_PLAYER_ATTACK_SWEEP
-
+      description: "Chém 3 nhịp."
     ultimate:
       id: FLORENTINO_ULT
       name: "&d[Shift+CP] Tài Hoa"
-      description: "Ghim mục tiêu, gây &c220% ST + 5% HP ST Chuẩn&7, tạo 3 hoa. Nhận &aBá thể 14s &7và &c+30% ST&7."
-      particle: SPELL_WITCH
-      sound: ENTITY_WITHER_SPAWN
+      description: "Lướt tới mục tiêu."
 
   KATANA:
     display-name: "&c&lKatana &7(Assassin)"
-    type: SWORD
+    type: KATANA
     class-affinity: ASSASSIN
     material: IRON_SWORD
     model-data: 2001
@@ -59,38 +49,159 @@ weapons:
       - HIDE_ATTRIBUTES
     lore:
       - "&7🩸 Thanh kiếm sắc lẹm trong đêm tối."
-      - "&7Tàng hình – Tiếp cận – Kết liễu."
-      - ""
-      - "&6❖ &eChỉ số:"
-      - "  &7▪ ST: &c25.0  &7| Tốc: &f2.2"
     base-damage: 25.0
     base-speed: 2.2
     mana-cost-skill1: 0
     mana-cost-skill2: 0
     mana-cost-ultimate: 0
-
     passive:
       id: SHADOW_STRIKE
       name: "&c🌀 Nội tại: Ẩn Giấu"
-      description: "Tăng &c+15% ST&7 lên các mục tiêu đứng quay lưng lại với bạn."
-
+      description: "Tăng &c+15% ST&7 khi đánh lén."
     skill1:
       id: PHANTOM_KUNAI
       name: "&c[CP] Phi Dao"
-      description: "Ném phi dao. Nếu trúng sẽ gây &c150% ST&7 và &bTốc biến&7 ra sau lưng kẻ địch."
-      particle: SQUID_INK
-      sound: ENTITY_SNOWBALL_THROW
-
+      description: "Ném phi dao."
     skill2:
       id: OMNISLASH
       name: "&c[Shift+CP] Vũ Điệu Bóng Đêm"
-      description: "&8Tàng hình&7 và chớp nhoáng chém 5 nhát ngẫu nhiên xung quanh (6m). Mỗi nhát &c120% ST&7."
-      particle: SWEEP_ATTACK
-      sound: ENTITY_ENDERMAN_TELEPORT
-
+      description: "&8Tàng hình&7 chém 5 nhát."
     ultimate:
       id: MOON_SLASH
       name: "&c[Shift+CT] Trảm Nguyệt"
-      description: "Vung ra một luồng kiếm khí khổng lồ bay thẳng 15m, xuyên qua mọi kẻ địch gây &c500% ST Xuyên Giáp&7."
-      particle: SONIC_BOOM
-      sound: ENTITY_WARDEN_SONIC_BOOM
+      description: "Kiếm khí xuyên thấu."
+
+  ICE_STAFF:
+    display-name: "&b&lTrượng Băng Giá &7(Mage)"
+    type: STAFF
+    class-affinity: MAGE
+    material: DIAMOND_HOE
+    model-data: 3001
+    unbreakable: true
+    hide-flags:
+      - HIDE_UNBREAKABLE
+      - HIDE_ATTRIBUTES
+    lore:
+      - "&7❄ Khống chế cái lạnh vĩnh cửu."
+      - "&7Gây hiệu ứng làm chậm diện rộng."
+      - ""
+      - "&6❖ &eChỉ số:"
+      - "  &7▪ ST Phép: &b40.0  &7| Hồi Mana: &f+15%"
+    base-damage: 40.0
+    base-speed: 1.2
+    mana-cost-skill1: 15
+    mana-cost-skill2: 30
+    mana-cost-ultimate: 100
+    passive:
+      id: FROSTBITE
+      name: "&b🌀 Nội tại: Tê Cóng"
+      description: "Mọi đòn đánh phép gây Làm Chậm 10% trong 2s."
+    skill1:
+      id: ICE_SHARD
+      name: "&b[CP] Mảnh Băng"
+      description: "Bắn ra mũi tên băng gây &c120% ST Phép&7."
+      particle: SNOWBALL
+      sound: BLOCK_GLASS_BREAK
+    skill2:
+      id: BLIZZARD
+      name: "&b[CT x3] Bão Tuyết"
+      description: "Tạo vùng bão tuyết gây sát thương liên tục."
+      particle: SNOWFLAKE
+      sound: WEATHER_RAIN
+    ultimate:
+      id: ABSOLUTE_ZERO
+      name: "&b[Shift+CP] Độ Không Tuyệt Đối"
+      description: "Đóng băng tất cả kẻ địch xung quanh trong 3s."
+      particle: FIREWORKS_SPARK
+      sound: ENTITY_PLAYER_HURT_FREEZE
+
+  HUNTER_BOW:
+    display-name: "&a&lCung Thợ Săn &7(Ranger)"
+    type: BOW
+    class-affinity: RANGER
+    material: BOW
+    model-data: 4001
+    unbreakable: true
+    hide-flags:
+      - HIDE_UNBREAKABLE
+      - HIDE_ATTRIBUTES
+    lore:
+      - "&7🏹 Linh hoạt, bách phát bách trúng."
+      - "&7Sát thương từ xa hoàn hảo."
+      - ""
+      - "&6❖ &eChỉ số:"
+      - "  &7▪ ST: &c30.0  &7| Xuyên Giáp: &f+10%"
+    base-damage: 30.0
+    base-speed: 1.0
+    mana-cost-skill1: 5
+    mana-cost-skill2: 20
+    mana-cost-ultimate: 80
+    passive:
+      id: MARKSMAN
+      name: "&a🌀 Nội tại: Bắn Tỉa"
+      description: "Khoảng cách càng xa, ST càng lớn (tối đa +50%)."
+    skill1:
+      id: RAPID_FIRE
+      name: "&a[CP] Liên Xạ"
+      description: "Bắn liên tục 3 mũi tên."
+      particle: CRIT
+      sound: ENTITY_ARROW_SHOOT
+    skill2:
+      id: POISON_ARROW
+      name: "&a[CT] Tên Tẩm Độc"
+      description: "Mũi tên gây sát thương Độc trong 5s."
+      particle: SLIME
+      sound: ENTITY_SPIDER_DEATH
+    ultimate:
+      id: ARROW_RAIN
+      name: "&a[Shift+CP] Mưa Tên"
+      description: "Trút cơn mưa mũi tên xuống một vùng chỉ định."
+      particle: CAMPFIRE_COSY_SMOKE
+      sound: ENTITY_FIREWORK_ROCKET_BLAST  DRAGON_GREATSWORD:
+    display-name: "&6&lĐại Kiếm Diệt Long &7(Warrior)"
+    type: GREATSWORD
+    class-affinity: WARRIOR
+    material: NETHERITE_SWORD
+    model-data: 1001
+    unbreakable: true
+    hide-flags:
+      - HIDE_UNBREAKABLE
+      - HIDE_ATTRIBUTES
+    lore:
+      - "&7🔥 Thanh cự kiếm rèn từ dung nham."
+      - "&7Chậm chạp nhưng uy lực kinh hoàng."
+      - ""
+      - "&6❖ &eChỉ số:"
+      - "  &7▪ ST: &c55.0  &7| Tốc: &f0.8"
+      - "  &7▪ Chống chịu: &a+20%"
+    base-damage: 55.0
+    base-speed: 0.8
+    mana-cost-skill1: 0
+    mana-cost-skill2: 0
+    mana-cost-ultimate: 0
+
+    passive:
+      id: HEAVY_CLEAVE
+      name: "&6🌀 Nội tại: Cuồng Nộ Sát"
+      description: "Đòn đánh thường đánh lan &c50% ST&7 ra xung quanh. Chịu sát thương giúp tăng &c5% ST&7 đòn tiếp theo (Cộng dồn 10 lần)."
+
+    skill1:
+      id: LEAP_SMASH
+      name: "&6[CP] Dậm Nhảy Đứt Gãy"
+      description: "Phóng vọt lên không và nện mạnh xuống đất. Gây &c180% ST&7 và &eHất tung&7 kẻ địch xung quanh."
+      particle: EXPLOSION
+      sound: ENTITY_GENERIC_EXPLODE
+
+    skill2:
+      id: WHIRLWIND
+      name: "&6[CT x3] Cuồng Phong Trảm"
+      description: "Xoay vô lăng kiếm liên tục trong 3s, mỗi 0.5s gây &c80% ST&7 lên mọi kẻ địch quanh bản thân."
+      particle: SWEEP_ATTACK
+      sound: ENTITY_PLAYER_ATTACK_SWEEP
+
+    ultimate:
+      id: DRAGON_EXECUTION
+      name: "&6[Shift+CP] Long Kiếm Phán Quyết"
+      description: "Tụ lực và chém xuống 1 đòn sấm sét bạo tàn gây &c400% ST&7. Nếu kẻ địch dưới &a30% HP&7, gây &cSát Thương Chuẩn Khổng Lồ (Kết Liễu)&7."
+      particle: FLASH
+      sound: ENTITY_LIGHTNING_BOLT_THUNDER
