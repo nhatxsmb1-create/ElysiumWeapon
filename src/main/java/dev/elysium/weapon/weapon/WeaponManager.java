@@ -30,7 +30,8 @@ public class WeaponManager {
     // ── Load Config ───────────────────────────────────────────────────────────
 
     @SuppressWarnings("unchecked")
-    private void loadWeapons() {
+    public void loadWeapons() {
+        weaponDataMap.clear();
         File f = new File(plugin.getDataFolder(), "weapons.yml");
         if (!f.exists()) plugin.saveResource("weapons.yml", false);
         YamlConfiguration cfg = YamlConfiguration.loadConfiguration(f);

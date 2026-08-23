@@ -74,7 +74,8 @@ public class WeaponAdminCommand implements CommandExecutor {
 
             case "reload" -> {
                 plugin.reloadConfig();
-                sender.sendMessage(color("&aReloaded config!"));
+                plugin.getWeaponManager().loadWeapons();
+                sender.sendMessage(color("&aReloaded config & weapons!"));
             }
 
             default -> sendHelp(sender);
