@@ -222,9 +222,16 @@ public class WeaponManager {
                 try {
                     Class<?> cosmeticApi = Class.forName("dev.elysium.cosmetics.api.CosmeticAPI");
                     java.lang.reflect.Method getSkinModel = cosmeticApi.getMethod("getSkinModel", Player.class, String.class);
+                    java.lang.reflect.Method getSkinMaterial = cosmeticApi.getMethod("getSkinMaterial", Player.class, String.class);
+                    
                     int overrideModel = (int) getSkinModel.invoke(null, player, weaponId);
                     if (overrideModel > 0) {
                         meta.setCustomModelData(overrideModel);
+                    }
+                    
+                    String overrideMaterial = (String) getSkinMaterial.invoke(null, player, weaponId);
+                    if (overrideMaterial != null && !overrideMaterial.isEmpty()) {
+                        item.setType(org.bukkit.Material.valueOf(overrideMaterial.toUpperCase()));
                     }
                 } catch (Exception ignored) {}
             }

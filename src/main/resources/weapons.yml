@@ -1,389 +1,4 @@
-# ElysiumWeapon - Adjusted Mana Costs & Damage Balances
-# Mana Pools Reference: Warrior = 70 | Mage = 200 | Ranger/Assassin = 100
-
 weapons:
-
-  # ── WARRIOR (Bể Mana Gốc: 70) ──────────────────────────────────────────────
-
-  HOA_KIEM:
-    display-name: "&c&lHoa Kiếm &7(Sword)"
-    type: SWORD
-    class-affinity: WARRIOR
-    material: IRON_SWORD
-    model-data: 1001
-    lore:
-      - "&7⚔ Kiếm kinh điển của hệ Chiến Binh."
-      - "&7Linh hoạt – Cân bằng – Bền bỉ."
-      - ""
-      - "&6❖ &eChỉ số Cơ bản:"
-      - "  &7▪ Sát thương: &c15.0"
-      - "  &7▪ Tốc độ: &f1.6"
-    base-damage: 15.0
-    base-speed: 1.6
-    mana-cost-skill1: 8
-    mana-cost-skill2: 15
-    mana-cost-ultimate: 30
-
-    passive:
-      id: MOMENTUM
-      name: "&6🌀 Nội tại: Quán Tính"
-      description: "Mỗi lần diệt kẻ thù &c+5% Sát thương&7 trong 5s (Cộng dồn 3 lần)."
-      stack-max: 3
-      stack-duration: 100
-
-    skill1:
-      id: BLADE_DASH
-      name: "&c[Chuột Phải] &lThao Tác: Lướt Kiếm"
-      description: "Lao tới trước đâm gây &c160% Sát thương&7 theo đường thẳng. &b(Tiêu hao: 8 Mana)"
-      cooldown: 6
-      damage-multiplier: 1.6
-      dash-distance: 6.0
-      animation: DASH_FORWARD
-      particle: CRIT
-      sound: ENTITY_PLAYER_ATTACK_SWEEP
-
-    skill2:
-      id: SPIN_SLASH
-      name: "&c[Shift + Chuột Phải] &lXoáy Phong"
-      description: "Xoay kiếm 360 độ, gây &c130% Sát thương&7 cho kẻ thù xung quanh. &b(Tiêu hao: 15 Mana)"
-      cooldown: 9
-      damage-multiplier: 1.3
-      radius: 4.0
-      animation: SPIN_ATTACK
-      particle: SWEEP_ATTACK
-      sound: ENTITY_PLAYER_ATTACK_STRONG
-
-    ultimate:
-      id: SAKURA_BLOOM
-      name: "&c🌟 [Shift + Chuột Trái] &lSakura Bloom"
-      description: "Tung 5 lưỡi kiếm theo hình hoa, mỗi lưỡi gây &c200% Sát thương&7. &b(Tiêu hao: 30 Mana)"
-      cooldown: 35
-      damage-multiplier: 2.0
-      projectile-count: 5
-      animation: SAKURA_ULTIMATE
-      particle: CHERRY_LEAVES
-      sound: ENTITY_ENDER_DRAGON_FLAP
-
-    combo:
-      trigger-clicks: 3
-      window: 1500
-      id: TRIPLE_SLASH
-      name: "&c⚡ Ba Kiếm Liên Hoàn (3 Clicks)"
-      description: "Chém nhanh 3 nhịp: &c90% / 110% / 150% Sát thương&7."
-      damages: [0.9, 1.1, 1.5]
-      animation: TRIPLE_SLASH
-      particle: CRIT
-      sound: ENTITY_PLAYER_ATTACK_CRIT
-
-  DAI_KIEM:
-    display-name: "&6&lĐại Kiếm &7(Greatsword)"
-    type: GREATSWORD
-    class-affinity: WARRIOR
-    material: DIAMOND_SWORD
-    model-data: 1002
-    lore:
-      - "&7⚔ Kiếm lớn siêu trọng lực."
-      - "&7Chậm – Đầm – Hủy diệt."
-      - ""
-      - "&6❖ &eChỉ số Cơ bản:"
-      - "  &7▪ Sát thương: &c26.0"
-      - "  &7▪ Tốc độ: &f0.8"
-    base-damage: 26.0
-    base-speed: 0.8
-    mana-cost-skill1: 12
-    mana-cost-skill2: 18
-    mana-cost-ultimate: 35
-
-    passive:
-      id: HEAVY_BLOW
-      name: "&6🌀 Nội tại: Trọng Kích"
-      description: "Mỗi 4 đòn đánh thường, đòn tiếp theo gây &eChoáng 1.5s&7."
-      stun-duration: 30
-      charge-count: 4
-
-    skill1:
-      id: GROUND_SLAM
-      name: "&6[Chuột Phải] &lTrảm Địa"
-      description: "Đập kiếm xuống đất, gây &c240% Sát thương AOE&7 và hất văng. &b(Tiêu hao: 12 Mana)"
-      cooldown: 8
-      damage-multiplier: 2.4
-      radius: 5.0
-      knockback: 4.0
-      animation: GROUND_SLAM
-      particle: EXPLOSION_NORMAL
-      sound: ENTITY_GENERIC_EXPLODE
-
-    skill2:
-      id: WAR_CRY
-      name: "&6[Shift + Chuột Phải] &lChiến Hống"
-      description: "Hú lớn &c+40% Sát thương&7 trong 6s và gây &eMù/Chậm&7 kẻ thù. &b(Tiêu hao: 18 Mana)"
-      cooldown: 16
-      damage-buff: 0.40
-      buff-duration: 120
-      fear-radius: 8.0
-      fear-duration: 40
-      animation: WAR_CRY
-      particle: ANGRY_VILLAGER
-      sound: ENTITY_RAVAGER_ROAR
-
-    ultimate:
-      id: TITAN_FALL
-      name: "&6🌟 [Shift + Chuột Trái] &lTitan Fall"
-      description: "Phóng lên cao dập xuống, gây &c500% Sát thương&7 trong vùng 8m. &b(Tiêu hao: 35 Mana)"
-      cooldown: 45
-      damage-multiplier: 5.0
-      radius: 8.0
-      animation: TITAN_FALL
-      particle: CLOUD
-      sound: ENTITY_GENERIC_EXPLODE
-
-    combo:
-      trigger-clicks: 2
-      window: 2000
-      id: HEAVY_COMBO
-      name: "&6⚡ Song Truy Kích (2 Clicks)"
-      description: "2 nhát siêu nặng: &c180% rồi 280% Sát thương&7."
-      damages: [1.8, 2.8]
-      stun-chance: 0.35
-      animation: HEAVY_COMBO
-      particle: EXPLOSION_NORMAL
-      sound: ENTITY_PLAYER_ATTACK_KNOCKBACK
-
-  # ── MAGE (Bể Mana Gốc: 200) ────────────────────────────────────────────────
-
-  TRUONG_BANG:
-    display-name: "&b&lTrượng Băng &7(Staff)"
-    type: STAFF
-    class-affinity: MAGE
-    material: STICK
-    model-data: 2001
-    lore:
-      - "&7❄ Trượng của Bà Chúa Băng Giá."
-      - "&7Khống chế diện rộng – Dồn phép."
-      - ""
-      - "&6❖ &eChỉ số Cơ bản:"
-      - "  &7▪ Phép thuật: &c14.0"
-      - "  &7▪ Tốc độ: &f1.2"
-    base-damage: 14.0
-    base-speed: 1.2
-    mana-cost-skill1: 25
-    mana-cost-skill2: 45
-    mana-cost-ultimate: 90
-
-    passive:
-      id: FROSTBITE
-      name: "&b🌀 Nội tại: Băng Lạnh"
-      description: "Đánh có 20% gây Chậm. Đủ 3 cộng dồn = &bĐóng Băng 2s&7."
-      chill-chance: 0.2
-      freeze-stacks: 3
-      freeze-duration: 40
-
-    skill1:
-      id: ICE_LANCE
-      name: "&b[Chuột Phải] &lBăng Thương"
-      description: "Phóng giáo băng xuyên thấu, gây &c200% Sát thương&7. &b(Tiêu hao: 25 Mana)"
-      cooldown: 5
-      damage-multiplier: 2.0
-      pierce: true
-      animation: PROJECTILE_LAUNCH
-      particle: SNOWFLAKE
-      sound: ENTITY_SNOWBALL_THROW
-
-    skill2:
-      id: FROST_NOVA
-      name: "&b[Shift + Chuột Phải] &lBăng Nova"
-      description: "Bùng nổ băng giá, &bĐóng Băng 2s&7 toàn bộ mục tiêu. &b(Tiêu hao: 45 Mana)"
-      cooldown: 12
-      radius: 3.5
-      freeze-duration: 40
-      animation: NOVA_EXPLODE
-      particle: SNOWFLAKE
-      sound: BLOCK_GLASS_BREAK
-
-    ultimate:
-      id: ABSOLUTE_ZERO
-      name: "&b🌟 [Shift + Chuột Trái] &lTuyệt Đối Độ Không"
-      description: "Vùng băng 12m làm chậm, nổ sau 5s gây &c400% Sát thương&7. &b(Tiêu hao: 90 Mana)"
-      cooldown: 50
-      radius: 12.0
-      duration: 100
-      slow-amplifier: 3
-      final-damage-multiplier: 4.0
-      animation: ABSOLUTE_ZERO
-      particle: SNOWFLAKE
-      sound: ENTITY_ELDER_GUARDIAN_CURSE
-
-    combo:
-      trigger-clicks: 3
-      window: 2000
-      id: FROST_BARRAGE
-      name: "&b⚡ Mưa Đá Băng (3 Clicks)"
-      description: "Phóng 3 viên đá băng, mỗi viên gây &c80% Sát thương&7."
-      damages: [0.8, 0.8, 0.8]
-      chill-chance: 0.15
-      animation: BARRAGE
-      particle: SNOWFLAKE
-      sound: ENTITY_SNOWBALL_THROW
-
-  # ── RANGER (Bể Mana Gốc: 100) ──────────────────────────────────────────────
-
-  CUNG_ELF:
-    display-name: "&a&lCung Elf &7(Bow)"
-    type: BOW
-    class-affinity: RANGER
-    material: BOW
-    model-data: 3001
-    lore:
-      - "&7🏹 Cung linh thiêng của tộc Elf."
-      - "&7Chính xác – Tầm xa – Bạo kích."
-      - ""
-      - "&6❖ &eChỉ số Cơ bản:"
-      - "  &7▪ Sát thương: &c16.0"
-      - "  &7▪ Tốc độ: &f1.0"
-    base-damage: 16.0
-    base-speed: 1.0
-    mana-cost-skill1: 15
-    mana-cost-skill2: 30
-    mana-cost-ultimate: 50
-
-    passive:
-      id: EAGLE_EYE
-      name: "&a🌀 Nội tại: Mắt Đại Bàng"
-      description: "Đứng yên 1.5s: &c+40% Sát thương&7 đòn tiếp theo."
-      stand-still-time: 30
-      damage-bonus: 0.4
-
-    skill1:
-      id: PIERCING_SHOT
-      name: "&a[Chuột Phải] &lXuyên Xạ"
-      description: "Bắn tên xuyên thấu, gây &c150% Sát thương&7. &b(Tiêu hao: 15 Mana)"
-      cooldown: 6
-      damage-multiplier: 1.5
-      pierce: true
-      animation: ARROW_LAUNCH
-      particle: CRIT
-      sound: ENTITY_ARROW_SHOOT
-
-    skill2:
-      id: RAIN_OF_ARROWS
-      name: "&a[Shift + Chuột Phải] &lMưa Tên"
-      description: "Mưa 12 mũi tên, mỗi mũi tên gây &c70% Sát thương&7. &b(Tiêu hao: 30 Mana)"
-      cooldown: 14
-      arrow-count: 12
-      radius: 6.0
-      duration: 60
-      damage-multiplier: 0.7
-      animation: ARROW_RAIN
-      particle: CRIT
-      sound: ENTITY_ARROW_SHOOT
-
-    ultimate:
-      id: ELVEN_STORM
-      name: "&a🌟 [Shift + Chuột Trái] &lElven Storm"
-      description: "Tụ lực 3s bắn tên siêu đại: &c600% ST Xuyên Giáp&7. &b(Tiêu hao: 50 Mana)"
-      cooldown: 45
-      charge-time: 60
-      damage-multiplier: 6.0
-      ignore-armor: true
-      explosion-radius: 3.0
-      animation: CHARGE_SHOT
-      particle: CHERRY_LEAVES
-      sound: ENTITY_ENDER_DRAGON_SHOOT
-
-    combo:
-      trigger-clicks: 4
-      window: 3000
-      id: RAPID_FIRE
-      name: "&a⚡ Rapid Fire (4 Clicks)"
-      description: "Bắn 4 tên liên tiếp, mỗi tên &c60% Sát thương&7."
-      damages: [0.6, 0.6, 0.6, 0.6]
-      animation: RAPID_ARROWS
-      particle: CRIT
-      sound: ENTITY_ARROW_SHOOT
-
-  # ── ASSASSIN (Bể Mana Gốc: 100) ────────────────────────────────────────────
-
-  KATANA:
-    display-name: "&5&lKatana &7(Assassin Sword)"
-    type: KATANA
-    class-affinity: ASSASSIN
-    material: GOLDEN_SWORD
-    model-data: 4001
-    lore:
-      - "&7🗡 Kiếm Nhật Bản truyền thuyết."
-      - "&7Một nhát – Một mạng."
-      - ""
-      - "&6❖ &eChỉ số Cơ bản:"
-      - "  &7▪ Sát thương: &c20.0"
-      - "  &7▪ Tốc độ: &f1.8"
-    base-damage: 20.0
-    base-speed: 1.8
-    mana-cost-skill1: 15
-    mana-cost-skill2: 30
-    mana-cost-ultimate: 55
-
-    passive:
-      id: LETHAL_TEMPO
-      name: "&5🌀 Nội tại: Ám Sát"
-      description: "Đánh từ sau lưng &c+50% Sát thương&7. Diệt địch hồi &a15% HP&7."
-      backstab-multiplier: 1.5
-      kill-heal-percent: 0.15
-
-    skill1:
-      id: PHANTOM_KUNAI
-      name: "&5[Chuột Phải] &lPhi Dao Ám Ảnh"
-      description: "Ném một phi dao bóng tối. Nếu trúng đích sẽ gây &c150% Sát thương&7 và ngay lập tức dịch chuyển ra sau lưng kẻ địch. &b(Tiêu hao: 15 Mana)"
-      cooldown: 7
-      damage-multiplier: 1.5
-      animation: THROW_KUNAI
-      particle: SQUID_INK
-      sound: ENTITY_ENDER_PEARL_THROW
-
-    skill2:
-      id: OMNISLASH
-      name: "&5[Shift + Chuột Phải] &lVũ Điệu Bóng Đêm"
-      description: "Lướt ảo ảnh liên tiếp chém ngẫu nhiên các kẻ địch trong bán kính 6m (Tối đa 5 nhát). Mỗi nhát gây &c120% Sát thương&7. &b(Tiêu hao: 30 Mana)"
-      cooldown: 12
-      hit-count: 5
-      radius: 6.0
-      damage-multiplier: 1.2
-      animation: OMNISLASH
-      particle: SONIC_BOOM
-      sound: ENTITY_ENDER_DRAGON_FLAP
-
-    ultimate:
-      id: MOON_SLASH
-      name: "&5🌟 [Shift + Chuột Trái] &lTrảm Nguyệt"
-      description: "Tích tụ sức mạnh và vung ra một luồng kiếm khí khổng lồ về phía trước. Gây &c500% ST Xuyên Giáp&7 cho mọi kẻ địch trên đường bay. &b(Tiêu hao: 55 Mana)"
-      cooldown: 40
-      damage-multiplier: 5.0
-      range: 15.0
-      animation: MOON_SLASH
-      particle: SWEEP_ATTACK
-      sound: ENTITY_WITHER_SHOOT
-      invisibility-duration: 20
-      speed-boost: 2
-      damage-window: 60
-      damage-multiplier: 6.5
-      ignore-armor: true
-      animation: ISSEN
-      particle: WITCH
-      sound: ENTITY_WITHER_SHOOT
-
-    combo:
-      trigger-clicks: 3
-      window: 1200
-      id: IAIDO
-      name: "&5⚡ Bạt Đồ - Iai (3 Clicks)"
-      description: "Rút kiếm - Chém - Tra kiếm: &c80% / 250% (Xuyên Giáp) / 80%&7."
-      damages: [0.8, 2.5, 0.8]
-      second-hit-ignore-armor: true
-      animation: IAIDO_COMBO
-      particle: CRIT
-      sound: ENTITY_PLAYER_ATTACK_CRIT
-
-  # ── FLORENTINO (Không Dùng Mana) ───────────────────────────────────────────
-
   FLORENTINO_SWORD:
     display-name: "&d&lKiếm Florentino &7(Hero)"
     type: SWORD
@@ -396,11 +11,10 @@ weapons:
       - HIDE_ATTRIBUTES
     lore:
       - "&7🌸 Thánh Kiếm Kiêu Hãnh."
-      - "&7Múa hoa – Sát thương chuẩn – Cơ động tuyệt đối."
+      - "&7Linh hoạt – Hồi phục – Sát thương chuẩn."
       - ""
-      - "&6❖ &eChỉ số Cơ bản:"
-      - "  &7▪ Sát thương: &c18.0"
-      - "  &7▪ Tốc độ: &f1.8"
+      - "&6❖ &eChỉ số:"
+      - "  &7▪ ST: &c18.0  &7| Tốc: &f1.8"
     base-damage: 18.0
     base-speed: 1.8
     mana-cost-skill1: 0
@@ -409,26 +23,74 @@ weapons:
 
     passive:
       id: BUOC_HOA
-      name: "&d🌀 Nội tại: Kiếm Phong &7(Bước Hoa)"
-      description: "Đến gần hoa (2.5m) tự hút: Hồi &a8% HP&7, &e-1.5s CD C1&7. Đòn đánh tiếp theo lướt 4m gây &c140% Dame + 4% HP Sát thương chuẩn&7."
+      name: "&d🌀 Nội tại: Kiếm Phong"
+      description: "Nhặt hoa: Hồi &a8% HP&7, &e-1.5s CD C1&7. Đòn đánh sau lướt tới gây &c140% ST + 4% HP (ST Chuẩn)&7."
 
     skill1:
       id: FLORENTINO_THROW
-      name: "&d[Chuột Phải] &lThưởng Hoa"
-      description: "Phóng hoa gây &c100% Sát thương&7, Trói chân 0.75s và tạo 3 hoa xung quanh mục tiêu. &b(Không tốn Mana)"
-      cooldown: 7
-      mana-cost: 0
+      name: "&d[CP] Thưởng Hoa"
+      description: "Phóng hoa gây &c100% ST&7. Trói chân 0.75s và tạo 3 hoa. &b(Không tốn Mana)"
+      particle: FLAME
+      sound: ENTITY_SNOWBALL_THROW
 
     skill2:
       id: FLORENTINO_COMBO
-      name: "&d[Chuột Trái x3] &lThưởng Kiếm"
-      description: "Combo chém 3 nhịp:\n  &7▪ Nhịp 1: &c100% Dame + 2% HP ST Chuẩn&7 (Slow 30%)\n  &7▪ Nhịp 2: &c120% Dame + 4% HP ST Chuẩn&7 (Hất Tung)\n  &7▪ Nhịp 3: &c180% Dame + 6% HP ST Chuẩn&7 (Chí Mạng)"
-      cooldown: 0
-      mana-cost: 0
+      name: "&d[CT x3] Thưởng Kiếm"
+      description: "Chém 3 nhịp: &c(100/120/180)% ST &7+ &c(2/4/6)% HP ST Chuẩn&7 kèm hiệu ứng (Chậm/Hất tung/Chí mạng)."
+      particle: SWEEP_ATTACK
+      sound: ENTITY_PLAYER_ATTACK_SWEEP
 
     ultimate:
       id: FLORENTINO_ULT
-      name: "&d🌟 [Shift + Chuột Phải] &lTài Hoa"
-      description: "Ghim mục tiêu gây &c220% Dame + 5% HP ST Chuẩn&7, tạo 3 hoa. Nhận &a&lBá Thể Miễn Khống 14s&7 & &c+30% Dame&7 lên mục tiêu bị ghim."
-      cooldown: 15
-      mana-cost: 0
+      name: "&d[Shift+CP] Tài Hoa"
+      description: "Ghim mục tiêu, gây &c220% ST + 5% HP ST Chuẩn&7, tạo 3 hoa. Nhận &aBá thể 14s &7và &c+30% ST&7."
+      particle: SPELL_WITCH
+      sound: ENTITY_WITHER_SPAWN
+
+  KATANA:
+    display-name: "&c&lKatana &7(Assassin)"
+    type: SWORD
+    class-affinity: ASSASSIN
+    material: IRON_SWORD
+    model-data: 2001
+    unbreakable: true
+    hide-flags:
+      - HIDE_UNBREAKABLE
+      - HIDE_ATTRIBUTES
+    lore:
+      - "&7🩸 Thanh kiếm sắc lẹm trong đêm tối."
+      - "&7Tàng hình – Tiếp cận – Kết liễu."
+      - ""
+      - "&6❖ &eChỉ số:"
+      - "  &7▪ ST: &c25.0  &7| Tốc: &f2.2"
+    base-damage: 25.0
+    base-speed: 2.2
+    mana-cost-skill1: 0
+    mana-cost-skill2: 0
+    mana-cost-ultimate: 0
+
+    passive:
+      id: SHADOW_STRIKE
+      name: "&c🌀 Nội tại: Ẩn Giấu"
+      description: "Tăng &c+15% ST&7 lên các mục tiêu đứng quay lưng lại với bạn."
+
+    skill1:
+      id: PHANTOM_KUNAI
+      name: "&c[CP] Phi Dao"
+      description: "Ném phi dao. Nếu trúng sẽ gây &c150% ST&7 và &bTốc biến&7 ra sau lưng kẻ địch."
+      particle: SQUID_INK
+      sound: ENTITY_SNOWBALL_THROW
+
+    skill2:
+      id: OMNISLASH
+      name: "&c[Shift+CP] Vũ Điệu Bóng Đêm"
+      description: "&8Tàng hình&7 và chớp nhoáng chém 5 nhát ngẫu nhiên xung quanh (6m). Mỗi nhát &c120% ST&7."
+      particle: SWEEP_ATTACK
+      sound: ENTITY_ENDERMAN_TELEPORT
+
+    ultimate:
+      id: MOON_SLASH
+      name: "&c[Shift+CT] Trảm Nguyệt"
+      description: "Vung ra một luồng kiếm khí khổng lồ bay thẳng 15m, xuyên qua mọi kẻ địch gây &c500% ST Xuyên Giáp&7."
+      particle: SONIC_BOOM
+      sound: ENTITY_WARDEN_SONIC_BOOM
