@@ -61,6 +61,11 @@ public class ElysiumWeapon extends JavaPlugin {
 
         florentinoListener = new dev.elysium.weapon.listener.FlorentinoListener(this);
         getServer().getPluginManager().registerEvents(florentinoListener, this);
+        getServer().getPluginManager().registerEvents(new DragonGreatsword(this), this);
+        getServer().getPluginManager().registerEvents(new IceStaff(this), this);
+        getServer().getPluginManager().registerEvents(new HunterBow(this), this);
+        getServer().getPluginManager().registerEvents(new Katana(this), this);
+        getServer().getPluginManager().registerEvents(new HoaKiem(this), this);
 
         cooldownActionbar.start();
 

@@ -1,0 +1,409 @@
+Created At: 2026-08-22T16:50:05+07:00
+Completed At: 2026-08-22T16:50:05+07:00
+File Path: `file:///c:/Users/PC/OneDrive/T%C3%A0i%20li%E1%BB%87u/GitHub/ElysiumWeapon/src/main/resources/weapons.yml`
+Total Lines: 401
+Total Bytes: 12336
+Showing lines 1 to 401
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: # ElysiumWeapon - Adjusted Mana Costs & Damage Balances
+2: # Mana Pools Reference: Warrior = 70 | Mage = 200 | Ranger/Assassin = 100
+3: 
+4: weapons:
+5: 
+6:   # ── WARRIOR (Bể Mana Gốc: 70) ──────────────────────────────────────────────
+7: 
+8:   HOA_KIEM:
+9:     display-name: "&c&lHoa Kiếm"
+10:     type: SWORD
+11:     class-affinity: WARRIOR
+12:     material: IRON_SWORD
+13:     model-data: 1001
+14:     lore:
+15:       - "&7Kiếm kinh điển của Chiến Binh."
+16:       - "&7Linh hoạt – Cân bằng – Bền bỉ."
+17:     base-damage: 15.0
+18:     base-speed: 1.6
+19:     mana-cost-skill1: 8
+20:     mana-cost-skill2: 15
+21:     mana-cost-ultimate: 30
+22: 
+23:     passive:
+24:       id: MOMENTUM
+25:       description: "Mỗi lần diệt kẻ thù +5% Dame trong 5s (Cộng dồn 3 lần)."
+26:       stack-max: 3
+27:       stack-duration: 100
+28: 
+29:     skill1:
+30:       id: BLADE_DASH
+31:       name: "&cLướt Kiếm"
+32:       description: "Lao tới trước đâm gây 160% Dame theo đường thẳng."
+33:       cooldown: 6
+34:       damage-multiplier: 1.6
+35:       dash-distance: 6.0
+36:       animation: DASH_FORWARD
+37:       particle: CRIT
+38:       sound: ENTITY_PLAYER_ATTACK_SWEEP
+39: 
+40:     skill2:
+41:       id: SPIN_SLASH
+42:       name: "&cXoáy Phong"
+43:       description: "Xoay kiếm 360 độ, gây 130% Dame cho kẻ thù xung quanh."
+44:       cooldown: 9
+45:       damage-multiplier: 1.3
+46:       radius: 4.0
+47:       animation: SPIN_ATTACK
+48:       particle: SWEEP_ATTACK
+49:       sound: ENTITY_PLAYER_ATTACK_STRONG
+50: 
+51:     ultimate:
+52:       id: SAKURA_BLOOM
+53:       name: "&c&lSakura Bloom"
+54:       description: "Tung 5 lưỡi kiếm theo hình hoa, mỗi lưỡi gây 200% Dame."
+55:       cooldown: 35
+56:       damage-multiplier: 2.0
+57:       projectile-count: 5
+58:       animation: SAKURA_ULTIMATE
+59:       particle: CHERRY_LEAVES
+60:       sound: ENTITY_ENDER_DRAGON_FLAP
+61: 
+62:     combo:
+63:       trigger-clicks: 3
+64:       window: 1500
+65:       id: TRIPLE_SLASH
+66:       name: "&cBa Kiếm Liên Hoàn"
+67:       description: "3 nhát chém nhanh: 90% / 110% / 150% Dame."
+68:       damages: [0.9, 1.1, 1.5]
+69:       animation: TRIPLE_SLASH
+70:       particle: CRIT
+71:       sound: ENTITY_PLAYER_ATTACK_CRIT
+72: 
+73:   DAI_KIEM:
+74:     display-name: "&6&lĐại Kiếm"
+75:     type: GREATSWORD
+76:     class-affinity: WARRIOR
+77:     material: DIAMOND_SWORD
+78:     model-data: 1002
+79:     lore:
+80:       - "&7Kiếm lớn trọng lực cao."
+81:       - "&7Chậm – Đầm – Hủy diệt."
+82:     base-damage: 26.0
+83:     base-speed: 0.8
+84:     mana-cost-skill1: 12
+85:     mana-cost-skill2: 18
+86:     mana-cost-ultimate: 35
+87: 
+88:     passive:
+89:       id: HEAVY_BLOW
+90:       description: "Mỗi 4 đòn đánh thường, đòn tiếp theo gây Choáng 1.5s."
+91:       stun-duration: 30
+92:       charge-count: 4
+93: 
+94:     skill1:
+95:       id: GROUND_SLAM
+96:       name: "&6Trảm Địa"
+97:       description: "Đập kiếm xuống đất, gây 240% Dame AOE và hất văng kẻ thù."
+98:       cooldown: 8
+99:       damage-multiplier: 2.4
+100:       radius: 5.0
+101:       knockback: 4.0
+102:       animation: GROUND_SLAM
+103:       particle: EXPLOSION_NORMAL
+104:       sound: ENTITY_GENERIC_EXPLODE
+105: 
+106:     skill2:
+107:       id: WAR_CRY
+108:       name: "&6Chiến Hống"
+109:       description: "Hú lớn +40% Dame trong 6s và gây Hốt Hoảng cho kẻ thù."
+110:       cooldown: 16
+111:       damage-buff: 0.40
+112:       buff-duration: 120
+113:       fear-radius: 8.0
+114:       fear-duration: 40
+115:       animation: WAR_CRY
+116:       particle: ANGRY_VILLAGER
+117:       sound: ENTITY_RAVAGER_ROAR
+118: 
+119:     ultimate:
+120:       id: TITAN_FALL
+121:       name: "&6&lTitan Fall"
+122:       description: "Phóng lên cao dập xuống, gây 500% Dame trong vùng 8m."
+123:       cooldown: 45
+124:       damage-multiplier: 5.0
+125:       radius: 8.0
+126:       animation: TITAN_FALL
+127:       particle: CLOUD
+128:       sound: ENTITY_GENERIC_EXPLODE
+129: 
+130:     combo:
+131:       trigger-clicks: 2
+132:       window: 2000
+133:       id: HEAVY_COMBO
+134:       name: "&6Song Truy Kích"
+135:       description: "2 nhát nặng: 180% rồi 280% Dame."
+136:       damages: [1.8, 2.8]
+137:       stun-chance: 0.35
+138:       animation: HEAVY_COMBO
+139:       particle: EXPLOSION_NORMAL
+140:       sound: ENTITY_PLAYER_ATTACK_KNOCKBACK
+141: 
+142:   # ── MAGE (Bể Mana Gốc: 200) ────────────────────────────────────────────────
+143: 
+144:   TRUONG_BANG:
+145:     display-name: "&b&lTrượng Băng"
+146:     type: STAFF
+147:     class-affinity: MAGE
+148:     material: STICK
+149:     model-data: 2001
+150:     lore:
+151:       - "&7Trượng của Bà Chúa Băng Giá."
+152:       - "&7Khống chế diện rộng – Dồn sát thương phép."
+153:     base-damage: 14.0
+154:     base-speed: 1.2
+155:     mana-cost-skill1: 25
+156:     mana-cost-skill2: 45
+157:     mana-cost-ultimate: 90
+158: 
+159:     passive:
+160:       id: FROSTBITE
+161:       description: "Đòn đánh có 20% gây Băng Lạnh. Đủ 3 tích trữ = Đóng Băng 2s."
+162:       chill-chance: 0.2
+163:       freeze-stacks: 3
+164:       freeze-duration: 40
+165: 
+166:     skill1:
+167:       id: ICE_LANCE
+168:       name: "&bBăng Thương"
+169:       description: "Phóng giáo băng xuyên thấu, gây 200% Dame và Băng Lạnh."
+170:       cooldown: 5
+171:       damage-multiplier: 2.0
+172:       pierce: true
+173:       animation: PROJECTILE_LAUNCH
+174:       particle: SNOWFLAKE
+175:       sound: ENTITY_SNOWBALL_THROW
+176: 
+177:     skill2:
+178:       id: FROST_NOVA
+179:       name: "&bBăng Nova"
+180:       description: "Bùng nổ băng giá, Đóng Băng toàn bộ kẻ thù trong 3.5m."
+181:       cooldown: 12
+182:       radius: 3.5
+183:       freeze-duration: 40
+184:       animation: NOVA_EXPLODE
+185:       particle: SNOWFLAKE
+186:       sound: BLOCK_GLASS_BREAK
+187: 
+188:     ultimate:
+189:       id: ABSOLUTE_ZERO
+190:       name: "&b&lAbsolute Zero"
+191:       description: "Vùng băng 12m làm chậm mạnh, sau 5s nổ gây 400% Dame."
+192:       cooldown: 50
+193:       radius: 12.0
+194:       duration: 100
+195:       slow-amplifier: 3
+196:       final-damage-multiplier: 4.0
+197:       animation: ABSOLUTE_ZERO
+198:       particle: SNOWFLAKE
+199:       sound: ENTITY_ELDER_GUARDIAN_CURSE
+200: 
+201:     combo:
+202:       trigger-clicks: 3
+203:       window: 2000
+204:       id: FROST_BARRAGE
+205:       name: "&bMưa Đá Băng"
+206:       description: "Phóng 3 viên đá băng, mỗi viên gây 80% Dame."
+207:       damages: [0.8, 0.8, 0.8]
+208:       chill-chance: 0.15
+209:       animation: BARRAGE
+210:       particle: SNOWFLAKE
+211:       sound: ENTITY_SNOWBALL_THROW
+212: 
+213:   # ── RANGER (Bể Mana Gốc: 100) ──────────────────────────────────────────────
+214: 
+215:   CUNG_ELF:
+216:     display-name: "&a&lCung Elf"
+217:     type: BOW
+218:     class-affinity: RANGER
+219:     material: BOW
+220:     model-data: 3001
+221:     lore:
+222:       - "&7Cung linh thiêng của tộc Elf."
+223:       - "&7Chính xác – Tầm xa – Bạo kích."
+224:     base-damage: 16.0
+225:     base-speed: 1.0
+226:     mana-cost-skill1: 15
+227:     mana-cost-skill2: 30
+228:     mana-cost-ultimate: 50
+229: 
+230:     passive:
+231:       id: EAGLE_EYE
+232:       description: "Đứng yên 1.5s trước khi bắn: +40% Dame đòn tiếp theo."
+233:       stand-still-time: 30
+234:       damage-bonus: 0.4
+235: 
+236:     skill1:
+237:       id: PIERCING_SHOT
+238:       name: "&aXuyên Xạ"
+239:       description: "Bắn tên xuyên mục tiêu trên đường thẳng, gây 150% Dame."
+240:       cooldown: 6
+241:       damage-multiplier: 1.5
+242:       pierce: true
+243:       animation: ARROW_LAUNCH
+244:       particle: CRIT
+245:       sound: ENTITY_ARROW_SHOOT
+246: 
+247:     skill2:
+248:       id: RAIN_OF_ARROWS
+249:       name: "&aMưa Tên"
+250:       description: "Mưa 12 mũi tên xuống vùng 6m, mỗi mũi tên gây 70% Dame."
+251:       cooldown: 14
+252:       arrow-count: 12
+253:       radius: 6.0
+254:       duration: 60
+255:       damage-multiplier: 0.7
+256:       animation: ARROW_RAIN
+257:       particle: CRIT
+258:       sound: ENTITY_ARROW_SHOOT
+259: 
+260:     ultimate:
+261:       id: ELVEN_STORM
+262:       name: "&a&lElven Storm"
+263:       description: "Tụ lực 3s bắn tên siêu đại: 600% Dame, Xuyên Giáp."
+264:       cooldown: 45
+265:       charge-time: 60
+266:       damage-multiplier: 6.0
+267:       ignore-armor: true
+268:       explosion-radius: 3.0
+269:       animation: CHARGE_SHOT
+270:       particle: CHERRY_LEAVES
+271:       sound: ENTITY_ENDER_DRAGON_SHOOT
+272: 
+273:     combo:
+274:       trigger-clicks: 4
+275:       window: 3000
+276:       id: RAPID_FIRE
+277:       name: "&aRapid Fire"
+278:       description: "Bắn 4 tên cực nhanh liên tiếp, mỗi tên 60% Dame."
+279:       damages: [0.6, 0.6, 0.6, 0.6]
+280:       animation: RAPID_ARROWS
+281:       particle: CRIT
+282:       sound: ENTITY_ARROW_SHOOT
+283: 
+284:   # ── ASSASSIN (Bể Mana Gốc: 100) ────────────────────────────────────────────
+285: 
+286:   KATANA:
+287:     display-name: "&5&lKatana"
+288:     type: KATANA
+289:     class-affinity: ASSASSIN
+290:     material: GOLDEN_SWORD
+291:     model-data: 4001
+292:     lore:
+293:       - "&7Kiếm Nhật Bản truyền thuyết."
+294:       - "&7Một nhát – Một mạng."
+295:     base-damage: 20.0
+296:     base-speed: 1.8
+297:     mana-cost-skill1: 15
+298:     mana-cost-skill2: 30
+299:     mana-cost-ultimate: 55
+300: 
+301:     passive:
+302:       id: LETHAL_TEMPO
+303:       description: "Đánh từ phía sau +50% Dame. Diệt mục tiêu hồi 15% HP."
+304:       backstab-multiplier: 1.5
+305:       kill-heal-percent: 0.15
+306: 
+307:     skill1:
+308:       id: SHADOW_STEP
+309:       name: "&5Bộ Bóng"
+310:       description: "Tốc biến sau lưng kẻ thù, chém ngay 200% Dame."
+311:       cooldown: 7
+312:       damage-multiplier: 2.0
+313:       animation: SHADOW_TELEPORT
+314:       particle: PORTAL
+315:       sound: ENTITY_ENDERMAN_TELEPORT
+316: 
+317:     skill2:
+318:       id: BLADE_STORM
+319:       name: "&5Bão Kiếm"
+320:       description: "Chém xoay 5 lần liên tiếp trong 2s, mỗi lần 90% Dame."
+321:       cooldown: 12
+322:       hit-count: 5
+323:       damage-multiplier: 0.9
+324:       duration: 40
+325:       animation: BLADE_STORM
+326:       particle: CRIT
+327:       sound: ENTITY_PLAYER_ATTACK_SWEEP
+328: 
+329:     ultimate:
+330:       id: ISSEN
+331:       name: "&5&lIssen - Nhất Quang"
+332:       description: "Ẩn thân 1s. Đòn chém tiếp theo gây 650% Dame Xuyên Giáp."
+333:       cooldown: 40
+334:       invisibility-duration: 20
+335:       speed-boost: 2
+336:       damage-window: 60
+337:       damage-multiplier: 6.5
+338:       ignore-armor: true
+339:       animation: ISSEN
+340:       particle: SPELL_WITCH
+341:       sound: ENTITY_WITHER_SHOOT
+342: 
+343:     combo:
+344:       trigger-clicks: 3
+345:       window: 1200
+346:       id: IAIDO
+347:       name: "&5Bật Đồ - Iai"
+348:       description: "Rút kiếm - Chém - Tra kiếm: 80% / 250% (Xuyên Giáp) / 80%."
+349:       damages: [0.8, 2.5, 0.8]
+350:       second-hit-ignore-armor: true
+351:       animation: IAIDO_COMBO
+352:       particle: CRIT
+353:       sound: ENTITY_PLAYER_ATTACK_CRIT
+354: 
+355:   # ── FLORENTINO (Không Dùng Mana) ───────────────────────────────────────────
+356: 
+357:   FLORENTINO_SWORD:
+358:     display-name: "&d&lKiếm Florentino"
+359:     type: SWORD
+360:     class-affinity: ASSASSIN
+361:     material: GOLDEN_SWORD
+362:     model-data: 5001
+363:     unbreakable: true
+364:     hide-flags:
+365:       - HIDE_UNBREAKABLE
+366:       - HIDE_ATTRIBUTES
+367:     lore:
+368:       - "&7Thánh Kiếm Kiêu Hãnh."
+369:       - "&7Múa hoa – Sát thương chuẩn – Cơ động tuyệt đối."
+370:     base-damage: 18.0
+371:     base-speed: 1.8
+372:     mana-cost-skill1: 0
+373:     mana-cost-skill2: 0
+374:     mana-cost-ultimate: 0
+375: 
+376:     passive:
+377:       id: BUOC_HOA
+378:       name: "&d&lKiếm Phong &7(Bước Hoa)"
+379:       description: "Đến gần hoa (2.5m) tự hút: Hồi 8% HP, -1.5s CD C1. Click Trái Lướt 4m gây 140% Dame + 4% HP Sát thương chuẩn."
+380: 
+381:     skill1:
+382:       id: FLORENTINO_THROW
+383:       name: "&dThưởng Hoa"
+384:       description: "Phóng hoa gây 100% Dame, Trói chân 0.75s và tạo 3 hoa xung quanh mục tiêu."
+385:       cooldown: 7
+386:       mana-cost: 0
+387: 
+388:     skill2:
+389:       id: FLORENTINO_COMBO
+390:       name: "&dThưởng Kiếm"
+391:       description: "Combo chém 3 nhịp:\n&7- Nhịp 1: 100% Dame + 2% HP ST Chuẩn (Slow 30%)\n&7- Nhịp 2: 120% Dame + 4% HP ST Chuẩn (Hất Tung)\n&7- Nhịp 3: 180% Dame + 6% HP ST Chuẩn (Chí Mạng)"
+392:       cooldown: 0
+393:       mana-cost: 0
+394: 
+395:     ultimate:
+396:       id: FLORENTINO_ULT
+397:       name: "&d&lTài Hoa"
+398:       description: "Ghim mục tiêu gây 220% Dame + 5% HP ST Chuẩn, tạo 3 hoa. Nhận &a&lBá Thể Miễn Khống 14s &7(Kháng mọi hiệu ứng bất lợi & Hất văng) & +30% Dame lên mục tiêu bị ghim."
+399:       cooldown: 15
+400:       mana-cost: 0
+401: 
+The above content shows the entire, complete file contents of the requested file.

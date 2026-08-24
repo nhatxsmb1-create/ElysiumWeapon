@@ -1,4 +1,42 @@
 weapons:
+  HOA_KIEM:
+    display-name: "&c&lHoa Kiếm"
+    type: SWORD
+    class-affinity: WARRIOR
+    material: IRON_SWORD
+    model-data: 1001
+    unbreakable: true
+    hide-flags:
+      - HIDE_UNBREAKABLE
+      - HIDE_ATTRIBUTES
+    lore:
+      - "&7Kiếm kinh điển của Chiến Binh."
+      - "&7Linh hoạt – Cân bằng – Bền bỉ."
+      - ""
+      - "&6❖ &eChỉ số:"
+      - "  &7▪ ST: &c15.0  &7| Tốc: &f1.6"
+    base-damage: 15.0
+    base-speed: 1.6
+    mana-cost-skill1: 8
+    mana-cost-skill2: 15
+    mana-cost-ultimate: 30
+    passive:
+      id: MOMENTUM
+      name: "&c🌀 Nội tại: Động Lực Chiến"
+      description: "Mỗi lần hạ gục mục tiêu giúp tăng &c+5% Sát thương&7, cộng dồn vô hạn."
+    skill1:
+      id: BLADE_DASH
+      name: "&c[CP] Lướt Kiếm"
+      description: "Lao tới trước gây &c160% ST&7 theo đường thẳng."
+    skill2:
+      id: SPIN_SLASH
+      name: "&c[Shift+CT] Xoáy Phong"
+      description: "Xoay kiếm 360 độ, gây &c130% ST&7 cho kẻ thù xung quanh."
+    ultimate:
+      id: SAKURA_BLOOM
+      name: "&c[Shift+CP] Bão Hoa Anh Đào"
+      description: "Tạo vùng bão hoa gây sát thương liên tục lên kẻ thù."
+
   FLORENTINO_SWORD:
     display-name: "&d&lKiếm Florentino &7(Hero)"
     type: SWORD
