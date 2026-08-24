@@ -23,6 +23,35 @@ public class SkillEngine {
         this.animationEngine = animationEngine;
     }
 
+        public void executeCombo(Player player, WeaponData weapon, WeaponData.ComboData combo, PlayerWeaponState state, LivingEntity target) {
+        if (combo == null || state.isOnCooldown("COMBO")) return;
+        
+        int cost = combo.getManaCost();
+        if (cost > 0) {
+            try {
+                var ep = dev.elysium.core.api.CoreAPI.getPlayer(player);
+                if (ep != null && ep.getMana() >= cost) {
+                    ep.useMana(cost);
+                } else {
+                    return;
+                }
+            } catch (Exception e) {}
+        }
+
+        state.setCooldown("COMBO", combo.getCooldown());
+        
+        dealDamage(player, target, combo.getDamageMultiplier() * weapon.getBaseDamage());
+        
+        String pType = plugin.getWeaponManager().getSkinParticle(player, weapon.getId(), combo.getId(), combo.getParticleType());
+        if (pType != null) {
+            try { target.getWorld().spawnParticle(Particle.valueOf(pType), target.getLocation().add(0,1,0), 10, 0.5, 0.5, 0.5, 0.1); }
+            catch (Exception ignored) {}
+        }
+        
+        player.sendActionBar(color("&e&l⚡ COMBO: " + combo.getName()));
+        state.addWeaponExp(weapon.getId(), 10L);
+    }
+
     public void executeSkill(Player player, WeaponData weapon,
                               WeaponData.SkillData skill, PlayerWeaponState state) {
         if (state.isOnCooldown(skill.getId())) {
@@ -34,12 +63,12 @@ public class SkillEngine {
             try {
                 var ep = dev.elysium.core.api.CoreAPI.getPlayer(player);
                 if (ep == null || ep.getMana() < manaCost) {
-                    player.sendActionBar(color("&c✗ Không đủ Mana! &7(" + (ep != null ? ep.getMana() : 0) + "/" + manaCost + ")"));
+                    player.sendActionBar(color("&câœ— KhĂ´ng Ä‘á»§ Mana! &7(" + (ep != null ? ep.getMana() : 0) + "/" + manaCost + ")"));
                     return;
                 }
                 ep.useMana(manaCost);
             } catch (Exception e) {
-                plugin.getLogger().warning("Không thể truy cập CoreAPI Mana cho " + player.getName());
+                plugin.getLogger().warning("KhĂ´ng thá»ƒ truy cáº­p CoreAPI Mana cho " + player.getName());
             }
         }
 
@@ -49,7 +78,7 @@ public class SkillEngine {
         int finalCooldown = Math.max(1, baseCooldown + cdModifier);
         state.setCooldown(skill.getId(), finalCooldown);
 
-        // Kỹ năng hiện đã được xử lý trong các class độc lập tại thư mục custom/
+        // Ká»¹ nÄƒng hiá»‡n Ä‘Ă£ Ä‘Æ°á»£c xá»­ lĂ½ trong cĂ¡c class Ä‘á»™c láº­p táº¡i thÆ° má»¥c custom/
         
         animationEngine.play(player, skill.getAnimationType(), skill.getParticleType());
         playSound(player, weapon, skill);

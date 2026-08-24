@@ -94,7 +94,7 @@ public class IceStaff implements Listener {
             public void run() {
                 if (ticks++ > 30) { cancel(); return; }
                 current.add(dir.multiply(1.5));
-                current.getWorld().spawnParticle(Particle.SNOWBALL, current, 3, 0.1, 0.1, 0.1, 0);
+                current.getWorld().spawnParticle(Particle.SNOWFLAKE, current, 3, 0.1, 0.1, 0.1, 0);
                 
                 for (Entity e : current.getWorld().getNearbyEntities(current, 1, 1, 1)) {
                     if (e instanceof LivingEntity target && target != player) {
@@ -135,7 +135,7 @@ public class IceStaff implements Listener {
     private void castAbsoluteZero(Player player, WeaponData weapon, PlayerWeaponState state) {
         Location loc = player.getLocation();
         loc.getWorld().playSound(loc, Sound.ENTITY_PLAYER_HURT_FREEZE, 1f, 0.5f);
-        loc.getWorld().spawnParticle(Particle.FIREWORKS_SPARK, loc.add(0, 1, 0), 100, 5, 2, 5, 0.2);
+        loc.getWorld().spawnParticle(Particle.FIREWORK, loc.add(0, 1, 0), 100, 5, 2, 5, 0.2);
 
         for (Entity e : loc.getWorld().getNearbyEntities(loc, 6, 6, 6)) {
             if (e instanceof LivingEntity target && target != player) {

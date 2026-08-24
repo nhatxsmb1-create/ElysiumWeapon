@@ -88,7 +88,7 @@ public class HunterBow implements Listener {
 
                 if (arrow.hasMetadata("poison_arrow")) {
                     target.addPotionEffect(new PotionEffect(PotionEffectType.POISON, 100, 1));
-                    target.getWorld().spawnParticle(Particle.SLIME, target.getLocation().add(0, 1, 0), 10);
+                    target.getWorld().spawnParticle(Particle.VILLAGER_HAPPY, target.getLocation().add(0, 1, 0), 10);
                 }
             }
         }
@@ -117,7 +117,7 @@ public class HunterBow implements Listener {
             @Override
             public void run() {
                 if (arrow.isDead() || arrow.isOnGround()) { cancel(); return; }
-                arrow.getWorld().spawnParticle(Particle.SLIME, arrow.getLocation(), 2, 0, 0, 0, 0);
+                arrow.getWorld().spawnParticle(Particle.VILLAGER_HAPPY, arrow.getLocation(), 2, 0, 0, 0, 0);
             }
         }.runTaskTimer(plugin, 0L, 1L);
     }

@@ -13,6 +13,7 @@ import dev.elysium.weapon.skill.SkillEngine;
 import dev.elysium.weapon.util.CooldownActionbarTask;
 import dev.elysium.weapon.weapon.PlayerWeaponState;
 import dev.elysium.weapon.weapon.WeaponManager;
+import dev.elysium.weapon.skill.custom.*;
 import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
@@ -69,7 +70,7 @@ public class ElysiumWeapon extends JavaPlugin {
 
         cooldownActionbar.start();
 
-        // 🚨 TỰ ĐỘNG DỌN DẸP ARMORSTAND KẸT KHI START/RELOAD PLUGIN 🚨
+        // đŸ¨ Tá»° Äá»˜NG Dá»ŒN Dáº¸P ARMORSTAND Káº¸T KHI START/RELOAD PLUGIN đŸ¨
         cleanupStuckHolograms();
 
         getLogger().info("=== ElysiumWeapon v" + getDescription().getVersion() + " enabled! ===");
@@ -80,7 +81,7 @@ public class ElysiumWeapon extends JavaPlugin {
     public void onDisable() {
         if (cooldownActionbar != null) cooldownActionbar.stop();
 
-        // Dọn dẹp Hologram kẹt trước khi shutdown
+        // Dá»n dáº¹p Hologram káº¹t trÆ°á»›c khi shutdown
         cleanupStuckHolograms();
         
         if (florentinoListener != null) {
@@ -101,7 +102,7 @@ public class ElysiumWeapon extends JavaPlugin {
     }
 
     /**
-     * Hàm quét và xoá sạch toàn bộ ArmorStand "Marked" bị kẹt trong các World
+     * HĂ m quĂ©t vĂ  xoĂ¡ sáº¡ch toĂ n bá»™ ArmorStand "Marked" bá»‹ káº¹t trong cĂ¡c World
      */
     private void cleanupStuckHolograms() {
         int removedCount = 0;
@@ -116,7 +117,7 @@ public class ElysiumWeapon extends JavaPlugin {
             }
         }
         if (removedCount > 0) {
-            getLogger().info("[CleanUp] Đã dọn dẹp thành công " + removedCount + " ArmorStand 'Marked' bị kẹt!");
+            getLogger().info("[CleanUp] ÄĂ£ dá»n dáº¹p thĂ nh cĂ´ng " + removedCount + " ArmorStand 'Marked' bá»‹ káº¹t!");
         }
     }
 
