@@ -52,7 +52,7 @@ public class HunterBow implements Listener {
     public void onInteract(PlayerInteractEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
         Player player = e.getPlayer();
-        if (!isHoldingHunterBow(player)) return;
+        if (!isHoldingBow(player)) return;
         
         Action action = e.getAction();
         WeaponData weapon = plugin.getWeaponManager().getHeldWeaponData(player);

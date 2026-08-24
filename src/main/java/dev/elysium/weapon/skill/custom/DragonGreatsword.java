@@ -49,7 +49,7 @@ public class DragonGreatsword implements Listener {
     public void onInteract(PlayerInteractEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
         Player player = e.getPlayer();
-        if (!isHoldingDragonGreatsword(player)) return;
+        if (!isHoldingGreatsword(player)) return;
         
         Action action = e.getAction();
         WeaponData weapon = plugin.getWeaponManager().getHeldWeaponData(player);
@@ -134,7 +134,7 @@ public class DragonGreatsword implements Listener {
                     double dmg = weapon.getBaseDamage() * 1.8;
                     for (Entity e : player.getNearbyEntities(4, 4, 4)) {
                         if (e instanceof LivingEntity target && target != player) {
-                            target.setVelocity(new Vector(0, 0.8, 0)); // Háº¥t tung
+                            target.setVelocity(new Vector(0, 0.8, 0)); // HĂ¡ÂºÂ¥t tung
                             plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, dmg);
                         }
                     }
@@ -156,7 +156,7 @@ public class DragonGreatsword implements Listener {
                 }
                 Location loc = player.getLocation();
                 loc.getWorld().spawnParticle(Particle.SWEEP_ATTACK, loc.add(0, 1, 0), 3, 1.5, 0.2, 1.5, 0);
-                if (ticks % 10 == 0) { // Má»—i 0.5s gĂ¢y dame
+                if (ticks % 10 == 0) { // MĂ¡Â»â€”i 0.5s gÄ‚Â¢y dame
                     loc.getWorld().playSound(loc, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.5f);
                     double dmg = weapon.getBaseDamage() * 0.8;
                     for (Entity e : player.getNearbyEntities(3, 3, 3)) {
@@ -181,7 +181,7 @@ public class DragonGreatsword implements Listener {
         for (Entity e : hitLoc.getWorld().getNearbyEntities(hitLoc, 3, 3, 3)) {
             if (e instanceof LivingEntity target && target != player) {
                 if (target.getHealth() / target.getMaxHealth() <= 0.3) {
-                    // Káº¿t liá»…u
+                    // KĂ¡ÂºÂ¿t liĂ¡Â»â€¦u
                     target.getWorld().spawnParticle(Particle.SOUL, target.getLocation().add(0, 1, 0), 20, 0.5, 1, 0.5, 0.1);
                     target.getWorld().playSound(target.getLocation(), Sound.ENTITY_WITHER_DEATH, 1f, 1f);
                     target.setHealth(0);
