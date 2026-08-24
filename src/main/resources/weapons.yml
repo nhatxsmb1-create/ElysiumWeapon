@@ -157,7 +157,9 @@ weapons:
       name: "&a[Shift+CP] Mưa Tên"
       description: "Trút cơn mưa mũi tên xuống một vùng chỉ định."
       particle: CAMPFIRE_COSY_SMOKE
-      sound: ENTITY_FIREWORK_ROCKET_BLAST  DRAGON_GREATSWORD:
+      sound: ENTITY_FIREWORK_ROCKET_BLAST
+
+  DRAGON_GREATSWORD:
     display-name: "&6&lĐại Kiếm Diệt Long &7(Warrior)"
     type: GREATSWORD
     class-affinity: WARRIOR
@@ -179,29 +181,25 @@ weapons:
     mana-cost-skill1: 0
     mana-cost-skill2: 0
     mana-cost-ultimate: 0
-
     passive:
       id: HEAVY_CLEAVE
       name: "&6🌀 Nội tại: Cuồng Nộ Sát"
       description: "Đòn đánh thường đánh lan &c50% ST&7 ra xung quanh. Chịu sát thương giúp tăng &c5% ST&7 đòn tiếp theo (Cộng dồn 10 lần)."
-
     skill1:
       id: LEAP_SMASH
       name: "&6[CP] Dậm Nhảy Đứt Gãy"
       description: "Phóng vọt lên không và nện mạnh xuống đất. Gây &c180% ST&7 và &eHất tung&7 kẻ địch xung quanh."
       particle: EXPLOSION
       sound: ENTITY_GENERIC_EXPLODE
-
     skill2:
       id: WHIRLWIND
       name: "&6[CT x3] Cuồng Phong Trảm"
       description: "Xoay vô lăng kiếm liên tục trong 3s, mỗi 0.5s gây &c80% ST&7 lên mọi kẻ địch quanh bản thân."
       particle: SWEEP_ATTACK
       sound: ENTITY_PLAYER_ATTACK_SWEEP
-
     ultimate:
       id: DRAGON_EXECUTION
       name: "&6[Shift+CP] Long Kiếm Phán Quyết"
-      description: "Tụ lực và chém xuống 1 đòn sấm sét bạo tàn gây &c400% ST&7. Nếu kẻ địch dưới &a30% HP&7, gây &cSát Thương Chuẩn Khổng Lồ (Kết Liễu)&7."
+      description: "Tụ lực và chém xuống đòn sấm sét gây &c400% ST&7. Dưới &a30% HP&7 -> &cKết Liễu&7."
       particle: FLASH
       sound: ENTITY_LIGHTNING_BOLT_THUNDER
