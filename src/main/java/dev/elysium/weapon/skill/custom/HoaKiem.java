@@ -36,12 +36,12 @@ public class HoaKiem implements Listener {
         return weapon != null && "HOA_KIEM".equalsIgnoreCase(weapon.getId());
     }
 
-    private void checkAndCast(Player player, WeaponData.SkillData skillData, Runnable castAction) {
+        private void checkAndCast(Player player, WeaponData weapon, WeaponData.SkillData skillData, Runnable castAction) {
         if (skillData == null) return;
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
-        if (state.isOnCooldown(skillData.getId())) return; 
-        state.setCooldown(skillData.getId(), skillData.getCooldown());
-        castAction.run();
+        if (plugin.getSkillEngine().executeSkill(player, weapon, skillData, state)) {
+            castAction.run();
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -58,17 +58,18 @@ public class HoaKiem implements Listener {
             e.setCancelled(true);
             if (!player.isSneaking()) {
                 // Skill 1: BLADE_DASH
-                checkAndCast(player, weapon.getSkill1(), () -> castBladeDash(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getSkill1(), () -> castBladeDash(player, weapon, state));
             } else {
                 // Ultimate: SAKURA_BLOOM
-                checkAndCast(player, weapon.getUltimate(), () -> castSakuraBloom(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getUltimate(), () -> castSakuraBloom(player, weapon, state));
             }
         }
         
         if (action == Action.LEFT_CLICK_AIR || action == Action.LEFT_CLICK_BLOCK) {
             if (player.isSneaking()) {
                 // Skill 2: SPIN_SLASH (Shift + Left Click)
-                checkAndCast(player, weapon.getSkill2(), () -> castSpinSlash(player, weapon, state));
+                e.setCancelled(true);
+                checkAndCast(player, weapon, weapon.getSkill2(), () -> castSpinSlash(player, weapon, state));
             }
         }
     }

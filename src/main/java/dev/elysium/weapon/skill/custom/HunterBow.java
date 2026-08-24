@@ -40,19 +40,19 @@ public class HunterBow implements Listener {
         return weapon != null && "HUNTER_BOW".equalsIgnoreCase(weapon.getId());
     }
 
-    private void checkAndCast(Player player, WeaponData.SkillData skillData, Runnable castAction) {
+        private void checkAndCast(Player player, WeaponData weapon, WeaponData.SkillData skillData, Runnable castAction) {
         if (skillData == null) return;
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
-        if (state.isOnCooldown(skillData.getId())) return; 
-        state.setCooldown(skillData.getId(), skillData.getCooldown());
-        castAction.run();
+        if (plugin.getSkillEngine().executeSkill(player, weapon, skillData, state)) {
+            castAction.run();
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
         Player player = e.getPlayer();
-        if (!isHoldingBow(player)) return;
+        if (!isHoldingHunterBow(player)) return;
         
         Action action = e.getAction();
         WeaponData weapon = plugin.getWeaponManager().getHeldWeaponData(player);
@@ -62,17 +62,18 @@ public class HunterBow implements Listener {
             e.setCancelled(true);
             if (!player.isSneaking()) {
                 // Skill 1: RAPID_FIRE
-                checkAndCast(player, weapon.getSkill1(), () -> castRapidFire(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getSkill1(), () -> castRapidFire(player, weapon, state));
             } else {
                 // Ultimate: ARROW_RAIN
-                checkAndCast(player, weapon.getUltimate(), () -> castArrowRain(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getUltimate(), () -> castArrowRain(player, weapon, state));
             }
         }
         
         if (action == Action.LEFT_CLICK_AIR || action == Action.LEFT_CLICK_BLOCK) {
             if (player.isSneaking()) {
                 // Skill 2: POISON_ARROW (Shift + Left Click)
-                checkAndCast(player, weapon.getSkill2(), () -> castPoisonArrow(player, weapon, state));
+                e.setCancelled(true);
+                checkAndCast(player, weapon, weapon.getSkill2(), () -> castPoisonArrow(player, weapon, state));
             }
         }
     }

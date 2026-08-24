@@ -27,17 +27,18 @@ public class ElysiumWeaponListener implements Listener {
         this.plugin = plugin; 
     }
 
-    // ── Click Detection (Dùng Chiêu) ──────────────────────────────────────────
+    // Ă¢â€â‚¬Ă¢â€â‚¬ Click Detection (DÄ‚Â¹ng ChiÄ‚Âªu) Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬
 
-    @EventHandler(priority = EventPriority.HIGH)
+        @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
         Player player = e.getPlayer();
         WeaponData weapon = plugin.getWeaponManager().getHeldWeaponData(player);
         if (weapon == null) return;
 
-        // Bỏ qua Florentino (Để FlorentinoListener xử lý)
-        if ("FLORENTINO_SWORD".equalsIgnoreCase(weapon.getId())) return;
+        // Bá» qua cĂ¡c vÅ© khĂ­ cĂ³ Class xá»­ lĂ½ Ä‘á»™c láº­p
+        List<String> customWeapons = Arrays.asList("FLORENTINO_SWORD", "HOA_KIEM", "KATANA", "ICE_STAFF", "HUNTER_BOW", "DRAGON_GREATSWORD");
+        if (customWeapons.contains(weapon.getId().toUpperCase())) return;
 
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
         boolean shift  = player.isSneaking();
@@ -46,7 +47,7 @@ public class ElysiumWeaponListener implements Listener {
         boolean rightClick = action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK;
         boolean leftClick  = action == Action.LEFT_CLICK_AIR  || action == Action.LEFT_CLICK_BLOCK;
 
-        // Vũ khí thường
+        // VĂ…Â© khÄ‚Â­ thĂ†Â°Ă¡Â»Âng
         if (rightClick && !shift) {
             e.setCancelled(true);
             if (weapon.getSkill1() != null) {
@@ -65,7 +66,7 @@ public class ElysiumWeaponListener implements Listener {
         }
     }
 
-    // ── Attack & Combo Detection ──────────────────────────────────────────────
+    // Ă¢â€â‚¬Ă¢â€â‚¬ Attack & Combo Detection Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onAttack(EntityDamageByEntityEvent e) {
@@ -75,22 +76,22 @@ public class ElysiumWeaponListener implements Listener {
         WeaponData weapon = plugin.getWeaponManager().getHeldWeaponData(player);
         if (weapon == null) return;
 
-        // Bỏ qua Florentino (Để FlorentinoListener xử lý)
+        // BĂ¡Â»Â qua Florentino (Ă„ÂĂ¡Â»Æ’ FlorentinoListener xĂ¡Â»Â­ lÄ‚Â½)
         if ("FLORENTINO_SWORD".equalsIgnoreCase(weapon.getId())) return;
 
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
         if (state.isSkillDamage()) return;
 
-        // Thiết lập dame căn bản & tính toán Nội tại
+        // ThiĂ¡ÂºÂ¿t lĂ¡ÂºÂ­p dame cĂ„Æ’n bĂ¡ÂºÂ£n & tÄ‚Â­nh toÄ‚Â¡n NĂ¡Â»â„¢i tĂ¡ÂºÂ¡i
         double baseDmg = weapon.getBaseDamage();
         if (!plugin.getWeaponManager().checkAffinity(player, weapon)) {
-            baseDmg *= 0.5; // Phạt 50% sát thương nếu trái hệ
+            baseDmg *= 0.5; // PhĂ¡ÂºÂ¡t 50% sÄ‚Â¡t thĂ†Â°Ă†Â¡ng nĂ¡ÂºÂ¿u trÄ‚Â¡i hĂ¡Â»â€¡
         }
         e.setDamage(baseDmg);
 
         handlePassive(player, weapon, target, e);
 
-        // Xử lý hệ thống Combo Đòn đánh
+        // XĂ¡Â»Â­ lÄ‚Â½ hĂ¡Â»â€¡ thĂ¡Â»â€˜ng Combo Ă„ÂÄ‚Â²n Ă„â€˜Ä‚Â¡nh
         if (weapon.getCombo() == null) return;
         int clicks = state.registerClick(weapon.getCombo().getWindowMs());
 
@@ -101,12 +102,14 @@ public class ElysiumWeaponListener implements Listener {
         }
     }
 
-    // ── Passive Handling ──────────────────────────────────────────────────────
+    // Ă¢â€â‚¬Ă¢â€â‚¬ Passive Handling Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬
 
-    private void handlePassive(Player player, WeaponData weapon,
-                                LivingEntity target,
-                                EntityDamageByEntityEvent event) {
+        private void handlePassive(Player player, WeaponData weapon,
+                               LivingEntity target,
+                               EntityDamageByEntityEvent event) {
         if (weapon.getPassive() == null) return;
+        List<String> customWeapons = Arrays.asList("FLORENTINO_SWORD", "HOA_KIEM", "KATANA", "ICE_STAFF", "HUNTER_BOW", "DRAGON_GREATSWORD");
+        if (customWeapons.contains(weapon.getId().toUpperCase())) return;
 
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
         WeaponData.PassiveData passive = weapon.getPassive();
@@ -126,7 +129,7 @@ public class ElysiumWeaponListener implements Listener {
                     state.resetHitCount();
                     int stunDuration = passive.getInt("stun-duration", 30);
                     target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, stunDuration, 10));
-                    player.sendActionBar(color("&6&l⚡ Heavy Blow!"));
+                    player.sendActionBar(color("&6&lĂ¢ÂÂ¡ Heavy Blow!"));
                 }
             }
             case "FROSTBITE" -> {
@@ -138,7 +141,7 @@ public class ElysiumWeaponListener implements Listener {
                         state.clearPassiveStack("FROSTBITE");
                         int freezeDuration = passive.getInt("freeze-duration", 40);
                         target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, freezeDuration, 10));
-                        player.sendActionBar(color("&b❄ Freeze!"));
+                        player.sendActionBar(color("&bĂ¢Ââ€ Freeze!"));
                     }
                 }
             }
@@ -146,7 +149,7 @@ public class ElysiumWeaponListener implements Listener {
                 if (player.getVelocity().lengthSquared() < 0.01) {
                     double bonus = passive.getDouble("damage-bonus", 0.40);
                     event.setDamage(event.getDamage() * (1.0 + bonus));
-                    player.sendActionBar(color("&a🎯 Eagle Eye! +" + (int)(bonus * 100) + "% Dame"));
+                    player.sendActionBar(color("&aÄ‘Å¸ÂÂ¯ Eagle Eye! +" + (int)(bonus * 100) + "% Dame"));
                 }
             }
             case "LETHAL_TEMPO" -> {
@@ -157,13 +160,13 @@ public class ElysiumWeaponListener implements Listener {
                 
                 if (angle < 60) {
                     event.setDamage(event.getDamage() * backstabMult);
-                    player.sendActionBar(color("&5🗡 Backstab! +" + (int)((backstabMult - 1.0) * 100) + "% Dame"));
+                    player.sendActionBar(color("&5Ä‘Å¸â€”Â¡ Backstab! +" + (int)((backstabMult - 1.0) * 100) + "% Dame"));
                 }
             }
         }
     }
 
-    // ── Cộng EXP Vũ Khí khi giết Quái / Người chơi ────────────────────────────
+    // Ă¢â€â‚¬Ă¢â€â‚¬ CĂ¡Â»â„¢ng EXP VĂ…Â© KhÄ‚Â­ khi giĂ¡ÂºÂ¿t QuÄ‚Â¡i / NgĂ†Â°Ă¡Â»Âi chĂ†Â¡i Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬
     
     @EventHandler
     public void onEntityDeath(org.bukkit.event.entity.EntityDeathEvent e) {
@@ -172,10 +175,10 @@ public class ElysiumWeaponListener implements Listener {
             String weaponId = plugin.getWeaponManager().getHeldWeaponId(killer);
             if (weaponId != null) {
                 if (!plugin.getWeaponManager().checkAffinity(killer, plugin.getWeaponManager().getWeaponData(weaponId))) {
-                    return; // Trái hệ -> Không nhận EXP
+                    return; // TrÄ‚Â¡i hĂ¡Â»â€¡ -> KhÄ‚Â´ng nhĂ¡ÂºÂ­n EXP
                 }
 
-                // Người chơi: 50 EXP, Quái thú: 10 EXP
+                // NgĂ†Â°Ă¡Â»Âi chĂ†Â¡i: 50 EXP, QuÄ‚Â¡i thÄ‚Âº: 10 EXP
                 long exp = (e.getEntity() instanceof Player) ? 50 : 10;
                 dev.elysium.weapon.mastery.WeaponMastery.ExpSource source = 
                     (e.getEntity() instanceof Player) ? 
@@ -187,7 +190,7 @@ public class ElysiumWeaponListener implements Listener {
         }
     }
 
-    // ── Weapon Switch & Auto-Update ───────────────────────────────────────────
+    // Ă¢â€â‚¬Ă¢â€â‚¬ Weapon Switch & Auto-Update Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬
 
     @EventHandler
     public void onJoin(org.bukkit.event.player.PlayerJoinEvent e) {
@@ -195,7 +198,7 @@ public class ElysiumWeaponListener implements Listener {
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline()) return;
             
-            // Cập nhật tất cả vũ khí Elysium trong túi đồ người chơi
+            // CĂ¡ÂºÂ­p nhĂ¡ÂºÂ­t tĂ¡ÂºÂ¥t cĂ¡ÂºÂ£ vĂ…Â© khÄ‚Â­ Elysium trong tÄ‚Âºi Ă„â€˜Ă¡Â»â€œ ngĂ†Â°Ă¡Â»Âi chĂ†Â¡i
             org.bukkit.inventory.Inventory inv = player.getInventory();
             for (int i = 0; i < inv.getSize(); i++) {
                 org.bukkit.inventory.ItemStack item = inv.getItem(i);
@@ -212,12 +215,12 @@ public class ElysiumWeaponListener implements Listener {
                 }
             }
             
-            // Thiết lập vũ khí đang cầm hiện tại
+            // ThiĂ¡ÂºÂ¿t lĂ¡ÂºÂ­p vĂ…Â© khÄ‚Â­ Ă„â€˜ang cĂ¡ÂºÂ§m hiĂ¡Â»â€¡n tĂ¡ÂºÂ¡i
             String currentId = plugin.getWeaponManager().getHeldWeaponId(player);
             if (currentId != null) {
                 plugin.getWeaponManager().getState(player).setCurrentWeapon(currentId);
             }
-        }, 20L); // Trễ 1s để chắc chắn load xong data
+        }, 20L); // TrĂ¡Â»â€¦ 1s Ă„â€˜Ă¡Â»Æ’ chĂ¡ÂºÂ¯c chĂ¡ÂºÂ¯n load xong data
     }
 
     @EventHandler
@@ -266,7 +269,7 @@ public class ElysiumWeaponListener implements Listener {
         player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
     }
 
-    // ── Utils ─────────────────────────────────────────────────────────────────
+    // Ă¢â€â‚¬Ă¢â€â‚¬ Utils Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬Ă¢â€â‚¬
 
     private double getAngleBehind(Player attacker, LivingEntity target) {
         Vector toAttacker = attacker.getLocation().subtract(target.getLocation()).toVector().normalize();

@@ -41,14 +41,14 @@ public class SkillEngine {
             catch (Exception ignored) {}
         }
         
-        player.sendActionBar(color("&e&l⚡ COMBO: " + combo.getName()));
+        player.sendActionBar(color("&e&lâ¡ COMBO: " + combo.getName()));
         state.addWeaponExp(weapon.getId(), 10L);
     }
 
-    public void executeSkill(Player player, WeaponData weapon,
+        public boolean executeSkill(Player player, WeaponData weapon,
                               WeaponData.SkillData skill, PlayerWeaponState state) {
         if (state.isOnCooldown(skill.getId())) {
-            return;
+            return false;
         }
 
         int manaCost = getManaCost(weapon, skill);
@@ -56,13 +56,11 @@ public class SkillEngine {
             try {
                 var ep = dev.elysium.core.api.CoreAPI.getPlayer(player);
                 if (ep == null || ep.getMana() < manaCost) {
-                    player.sendActionBar(color("&cĂ¢Å“â€” KhÄ‚Â´ng Ă„â€˜Ă¡Â»Â§ Mana! &7(" + (ep != null ? ep.getMana() : 0) + "/" + manaCost + ")"));
-                    return;
+                    player.sendActionBar(color("&c✗ Không đủ Mana! &7(" + (ep != null ? ep.getMana() : 0) + "/" + manaCost + ")"));
+                    return false;
                 }
                 ep.useMana(manaCost);
-            } catch (Exception e) {
-                plugin.getLogger().warning("KhÄ‚Â´ng thĂ¡Â»Æ’ truy cĂ¡ÂºÂ­p CoreAPI Mana cho " + player.getName());
-            }
+            } catch (Exception e) {}
         }
 
         String skillSlot  = getSkillSlot(weapon, skill);
@@ -71,12 +69,11 @@ public class SkillEngine {
         int finalCooldown = Math.max(1, baseCooldown + cdModifier);
         state.setCooldown(skill.getId(), finalCooldown);
 
-        // KĂ¡Â»Â¹ nĂ„Æ’ng hiĂ¡Â»â€¡n Ă„â€˜Ä‚Â£ Ă„â€˜Ă†Â°Ă¡Â»Â£c xĂ¡Â»Â­ lÄ‚Â½ trong cÄ‚Â¡c class Ă„â€˜Ă¡Â»â„¢c lĂ¡ÂºÂ­p tĂ¡ÂºÂ¡i thĂ†Â° mĂ¡Â»Â¥c custom/
-        
         animationEngine.play(player, skill.getAnimationType(), skill.getParticleType());
         playSound(player, weapon, skill);
 
         player.sendActionBar(color("&b" + skill.getName() + " &f| &7CD: &e" + finalCooldown + "s"));
+        return true;
     }
 
     private double getAffinityMultiplier(Player attacker) {

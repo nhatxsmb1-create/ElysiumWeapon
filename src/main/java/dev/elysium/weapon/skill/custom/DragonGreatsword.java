@@ -37,24 +37,19 @@ public class DragonGreatsword implements Listener {
         return weapon != null && "DRAGON_GREATSWORD".equalsIgnoreCase(weapon.getId());
     }
 
-    private void checkAndCast(Player player, WeaponData.SkillData skillData, Runnable castAction) {
+        private void checkAndCast(Player player, WeaponData weapon, WeaponData.SkillData skillData, Runnable castAction) {
         if (skillData == null) return;
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
-        
-        if (state.isOnCooldown(skillData.getId())) return; // Cooldown is shown in Actionbar by engine
-        
-        int cost = skillData.getId().contains("ULT") ? 0 : 0; // Customize mana cost if needed, but it's 0 in yml
-        
-        // Execute
-        state.setCooldown(skillData.getId(), skillData.getCooldown());
-        castAction.run();
+        if (plugin.getSkillEngine().executeSkill(player, weapon, skillData, state)) {
+            castAction.run();
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
         Player player = e.getPlayer();
-        if (!isHoldingGreatsword(player)) return;
+        if (!isHoldingDragonGreatsword(player)) return;
         
         Action action = e.getAction();
         WeaponData weapon = plugin.getWeaponManager().getHeldWeaponData(player);
@@ -64,17 +59,18 @@ public class DragonGreatsword implements Listener {
             e.setCancelled(true);
             if (!player.isSneaking()) {
                 // Skill 1: LEAP_SMASH
-                checkAndCast(player, weapon.getSkill1(), () -> castLeapSmash(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getSkill1(), () -> castLeapSmash(player, weapon, state));
             } else {
                 // Ultimate: DRAGON_EXECUTION
-                checkAndCast(player, weapon.getUltimate(), () -> castExecution(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getUltimate(), () -> castExecution(player, weapon, state));
             }
         }
         
         if (action == Action.LEFT_CLICK_AIR || action == Action.LEFT_CLICK_BLOCK) {
             if (player.isSneaking()) {
                 // Skill 2: WHIRLWIND (Shift + Left Click)
-                checkAndCast(player, weapon.getSkill2(), () -> castWhirlwind(player, weapon, state));
+                e.setCancelled(true);
+                checkAndCast(player, weapon, weapon.getSkill2(), () -> castWhirlwind(player, weapon, state));
             }
         }
     }
@@ -138,7 +134,7 @@ public class DragonGreatsword implements Listener {
                     double dmg = weapon.getBaseDamage() * 1.8;
                     for (Entity e : player.getNearbyEntities(4, 4, 4)) {
                         if (e instanceof LivingEntity target && target != player) {
-                            target.setVelocity(new Vector(0, 0.8, 0)); // Hất tung
+                            target.setVelocity(new Vector(0, 0.8, 0)); // Háº¥t tung
                             plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, dmg);
                         }
                     }
@@ -160,7 +156,7 @@ public class DragonGreatsword implements Listener {
                 }
                 Location loc = player.getLocation();
                 loc.getWorld().spawnParticle(Particle.SWEEP_ATTACK, loc.add(0, 1, 0), 3, 1.5, 0.2, 1.5, 0);
-                if (ticks % 10 == 0) { // Mỗi 0.5s gây dame
+                if (ticks % 10 == 0) { // Má»—i 0.5s gĂ¢y dame
                     loc.getWorld().playSound(loc, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.5f);
                     double dmg = weapon.getBaseDamage() * 0.8;
                     for (Entity e : player.getNearbyEntities(3, 3, 3)) {
@@ -185,7 +181,7 @@ public class DragonGreatsword implements Listener {
         for (Entity e : hitLoc.getWorld().getNearbyEntities(hitLoc, 3, 3, 3)) {
             if (e instanceof LivingEntity target && target != player) {
                 if (target.getHealth() / target.getMaxHealth() <= 0.3) {
-                    // Kết liễu
+                    // Káº¿t liá»…u
                     target.getWorld().spawnParticle(Particle.SOUL, target.getLocation().add(0, 1, 0), 20, 0.5, 1, 0.5, 0.1);
                     target.getWorld().playSound(target.getLocation(), Sound.ENTITY_WITHER_DEATH, 1f, 1f);
                     target.setHealth(0);

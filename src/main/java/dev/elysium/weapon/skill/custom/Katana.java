@@ -34,12 +34,12 @@ public class Katana implements Listener {
         return weapon != null && "KATANA".equalsIgnoreCase(weapon.getId());
     }
 
-    private void checkAndCast(Player player, WeaponData.SkillData skillData, Runnable castAction) {
+        private void checkAndCast(Player player, WeaponData weapon, WeaponData.SkillData skillData, Runnable castAction) {
         if (skillData == null) return;
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
-        if (state.isOnCooldown(skillData.getId())) return; 
-        state.setCooldown(skillData.getId(), skillData.getCooldown());
-        castAction.run();
+        if (plugin.getSkillEngine().executeSkill(player, weapon, skillData, state)) {
+            castAction.run();
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -55,15 +55,16 @@ public class Katana implements Listener {
         if (action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK) {
             e.setCancelled(true);
             if (!player.isSneaking()) {
-                checkAndCast(player, weapon.getSkill1(), () -> castPhantomKunai(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getSkill1(), () -> castPhantomKunai(player, weapon, state));
             } else {
-                checkAndCast(player, weapon.getSkill2(), () -> castOmnislash(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getSkill2(), () -> castOmnislash(player, weapon, state));
             }
         }
         
         if (action == Action.LEFT_CLICK_AIR || action == Action.LEFT_CLICK_BLOCK) {
             if (player.isSneaking()) {
-                checkAndCast(player, weapon.getUltimate(), () -> castMoonSlash(player, weapon, state));
+                e.setCancelled(true);
+                checkAndCast(player, weapon, weapon.getUltimate(), () -> castMoonSlash(player, weapon, state));
             }
         }
     }

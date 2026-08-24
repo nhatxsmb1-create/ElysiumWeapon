@@ -34,12 +34,12 @@ public class IceStaff implements Listener {
         return weapon != null && "ICE_STAFF".equalsIgnoreCase(weapon.getId());
     }
 
-    private void checkAndCast(Player player, WeaponData.SkillData skillData, Runnable castAction) {
+        private void checkAndCast(Player player, WeaponData weapon, WeaponData.SkillData skillData, Runnable castAction) {
         if (skillData == null) return;
         PlayerWeaponState state = plugin.getWeaponManager().getState(player);
-        if (state.isOnCooldown(skillData.getId())) return; 
-        state.setCooldown(skillData.getId(), skillData.getCooldown());
-        castAction.run();
+        if (plugin.getSkillEngine().executeSkill(player, weapon, skillData, state)) {
+            castAction.run();
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -56,17 +56,18 @@ public class IceStaff implements Listener {
             e.setCancelled(true);
             if (!player.isSneaking()) {
                 // Skill 1: ICE_SHARD
-                checkAndCast(player, weapon.getSkill1(), () -> castIceShard(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getSkill1(), () -> castIceShard(player, weapon, state));
             } else {
                 // Ultimate: ABSOLUTE_ZERO
-                checkAndCast(player, weapon.getUltimate(), () -> castAbsoluteZero(player, weapon, state));
+                checkAndCast(player, weapon, weapon.getUltimate(), () -> castAbsoluteZero(player, weapon, state));
             }
         }
         
         if (action == Action.LEFT_CLICK_AIR || action == Action.LEFT_CLICK_BLOCK) {
             if (player.isSneaking()) {
                 // Skill 2: BLIZZARD (Shift + Left Click)
-                checkAndCast(player, weapon.getSkill2(), () -> castBlizzard(player, weapon, state));
+                e.setCancelled(true);
+                checkAndCast(player, weapon, weapon.getSkill2(), () -> castBlizzard(player, weapon, state));
             }
         }
     }
