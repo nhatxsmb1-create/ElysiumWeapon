@@ -99,6 +99,7 @@ public class HoaKiem implements Listener {
     private void castBladeDash(Player player, WeaponData weapon, PlayerWeaponState state) {
         Vector dir = player.getLocation().getDirection().normalize();
         player.setVelocity(dir.multiply(1.8).setY(0.1));
+        try { org.bukkit.Bukkit.getServer().getPluginManager().callEvent(new dev.elysium.core.event.ElysiumDashEvent(player, "HOA_KIEM", "BLADE_DASH")); } catch (Exception ignored) {}
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1f);
         
         Set<UUID> hitTargets = new HashSet<>();

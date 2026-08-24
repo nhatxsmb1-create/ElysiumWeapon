@@ -73,9 +73,14 @@ public class WeaponAdminCommand implements CommandExecutor {
             }
 
             case "reload" -> {
+                try {
+                    plugin.saveResource("weapons.yml", true);
+                    plugin.saveResource("config.yml", true);
+                    sender.sendMessage(color("&e[Hệ Thống] Đã đồng bộ & cập nhật toàn bộ file YML từ lõi Source!"));
+                } catch (Exception ex) {}
                 plugin.reloadConfig();
                 plugin.getWeaponManager().loadWeapons();
-                sender.sendMessage(color("&aReloaded config & weapons!"));
+                sender.sendMessage(color("&aReload hệ thống vũ khí thành công!"));
             }
 
             default -> sendHelp(sender);
