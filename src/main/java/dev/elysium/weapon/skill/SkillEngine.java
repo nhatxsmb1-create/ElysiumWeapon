@@ -135,6 +135,7 @@ public class SkillEngine {
 
     public boolean isValidTarget(Player attacker, Entity entity) {
         if (!(entity instanceof LivingEntity target) || entity == attacker) return false;
+        if (target instanceof org.bukkit.entity.ArmorStand) return false;
         if (target.isDead() || !target.isValid()) return false;
         if (target instanceof Player p) {
             return p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE;

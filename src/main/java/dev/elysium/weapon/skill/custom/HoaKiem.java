@@ -111,6 +111,7 @@ public class HoaKiem implements Listener {
                 player.getWorld().spawnParticle(Particle.CRIT, player.getLocation().add(0, 1, 0), 5, 0.2, 0.2, 0.2, 0);
                 for (Entity e : player.getNearbyEntities(2.5, 2.5, 2.5)) {
                     if (e instanceof LivingEntity target && target != player && !hitTargets.contains(target.getUniqueId())) {
+                        if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
                         hitTargets.add(target.getUniqueId());
                         plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, weapon.getBaseDamage() * 1.6);
                     }
@@ -126,6 +127,7 @@ public class HoaKiem implements Listener {
 
         for (Entity e : player.getNearbyEntities(4, 4, 4)) {
             if (e instanceof LivingEntity target && target != player) {
+                if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
                 plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, weapon.getBaseDamage() * 1.3);
             }
         }
@@ -152,6 +154,7 @@ public class HoaKiem implements Listener {
                 if (ticks % 10 == 0) {
                     for (Entity e : loc.getWorld().getNearbyEntities(loc, radius, 2, radius)) {
                         if (e instanceof LivingEntity target && target != player) {
+                            if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
                             plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, weapon.getBaseDamage() * 0.5);
                         }
                     }

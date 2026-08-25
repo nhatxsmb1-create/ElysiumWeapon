@@ -99,6 +99,7 @@ public class IceStaff implements Listener {
                 
                 for (Entity e : current.getWorld().getNearbyEntities(current, 1, 1, 1)) {
                     if (e instanceof LivingEntity target && target != player) {
+                        if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
                         plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, weapon.getBaseDamage() * 1.2);
                         target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 40, 0));
                         cancel();
@@ -124,6 +125,7 @@ public class IceStaff implements Listener {
                 if (ticks % 10 == 0) {
                     for (Entity e : center.getWorld().getNearbyEntities(center, 4, 4, 4)) {
                         if (e instanceof LivingEntity target && target != player) {
+                            if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
                             plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, weapon.getBaseDamage() * 0.5);
                             target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 20, 1));
                         }
@@ -140,6 +142,7 @@ public class IceStaff implements Listener {
 
         for (Entity e : loc.getWorld().getNearbyEntities(loc, 6, 6, 6)) {
             if (e instanceof LivingEntity target && target != player) {
+                if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
                 plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, weapon.getBaseDamage() * 2.5);
                 target.setFreezeTicks(100);
                 target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 4));

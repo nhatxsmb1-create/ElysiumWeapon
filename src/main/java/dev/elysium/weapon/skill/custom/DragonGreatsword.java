@@ -94,6 +94,7 @@ public class DragonGreatsword implements Listener {
     public void onAttack(EntityDamageByEntityEvent e) {
         if (e.getDamager() instanceof Player player) {
             if (isHoldingGreatsword(player)) {
+                if (plugin.getWeaponManager().getState(player).isSkillDamage()) return;
                 WeaponData weapon = plugin.getWeaponManager().getHeldWeaponData(player);
                 double baseDamage = e.getDamage();
                 
@@ -110,6 +111,7 @@ public class DragonGreatsword implements Listener {
                 double cleaveDamage = baseDamage * 0.5;
                 for (Entity nearby : e.getEntity().getNearbyEntities(3, 3, 3)) {
                     if (nearby instanceof LivingEntity target && target != player && target != e.getEntity()) {
+                        if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
                         plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, cleaveDamage);
                         target.getWorld().spawnParticle(Particle.SWEEP_ATTACK, target.getLocation().add(0, 1, 0), 1);
                     }
@@ -161,6 +163,7 @@ public class DragonGreatsword implements Listener {
                     double dmg = weapon.getBaseDamage() * 0.8;
                     for (Entity e : player.getNearbyEntities(3, 3, 3)) {
                         if (e instanceof LivingEntity target && target != player) {
+                            if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
                             plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, dmg);
                         }
                     }
@@ -180,7 +183,8 @@ public class DragonGreatsword implements Listener {
         double dmg = weapon.getBaseDamage() * 4.0;
         for (Entity e : hitLoc.getWorld().getNearbyEntities(hitLoc, 3, 3, 3)) {
             if (e instanceof LivingEntity target && target != player) {
-                if (target.getHealth() / target.getMaxHealth() <= 0.3) {
+                if (!plugin.getSkillEngine().isValidTarget(player, target)) continue;
+                if (target.getMaxHealth() > 0 && (target.getHealth() / target.getMaxHealth()) <= 0.3) {
                     // KĂ¡ÂºÂ¿t liĂ¡Â»â€¦u
                     target.getWorld().spawnParticle(Particle.SOUL, target.getLocation().add(0, 1, 0), 20, 0.5, 1, 0.5, 0.1);
                     target.getWorld().playSound(target.getLocation(), Sound.ENTITY_WITHER_DEATH, 1f, 1f);
