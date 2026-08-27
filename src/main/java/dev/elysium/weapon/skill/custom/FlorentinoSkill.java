@@ -342,6 +342,7 @@ public class FlorentinoSkill {
         player.setVelocity(dir);
         try {
             org.bukkit.Bukkit.getServer().getPluginManager().callEvent(new dev.elysium.core.event.ElysiumDashEvent(player, "FLORENTINO_SWORD", "ULTIMATE_DASH"));
+            org.bukkit.Bukkit.getServer().getPluginManager().callEvent(new dev.elysium.core.event.ElysiumUltimateEvent(player, "FLORENTINO_SWORD"));
         } catch (Exception ignored) {}
 
         new BukkitRunnable() {
