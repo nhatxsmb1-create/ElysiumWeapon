@@ -73,6 +73,20 @@ public class SkillEngine {
         playSound(player, weapon, skill);
 
         player.sendActionBar(color("&b" + skill.getName() + " &f| &7CD: &e" + finalCooldown + "s"));
+        
+        // --- UNIVERSAL API EVENTS ---
+        try {
+            if (skillSlot.equals("ULTIMATE")) {
+                org.bukkit.Bukkit.getServer().getPluginManager().callEvent(
+                    new dev.elysium.core.event.ElysiumUltimateEvent(player, weapon.getId())
+                );
+            } else {
+                org.bukkit.Bukkit.getServer().getPluginManager().callEvent(
+                    new dev.elysium.core.event.ElysiumSkillCastEvent(player, weapon.getId(), skillSlot)
+                );
+            }
+        } catch (Exception ignored) {}
+        
         return true;
     }
 
