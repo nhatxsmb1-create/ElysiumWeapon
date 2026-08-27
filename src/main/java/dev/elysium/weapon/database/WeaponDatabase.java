@@ -20,7 +20,11 @@ public class WeaponDatabase {
 
     public void initialize() {
         try {
-            File dbFile = new File(plugin.getDataFolder(), "weapon_data.db");
+            File coreFolder = new File(plugin.getDataFolder().getParentFile(), "ElysiumCore/data");
+            if (!coreFolder.exists()) {
+                coreFolder.mkdirs();
+            }
+            File dbFile = new File(coreFolder, "weapon_mastery.db");
             String url  = "jdbc:sqlite:" + dbFile.getAbsolutePath();
             connection  = DriverManager.getConnection(url);
 
