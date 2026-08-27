@@ -109,6 +109,7 @@ public class Katana implements Listener {
                         behind.setDirection(target.getLocation().getDirection()); // face same way
                         player.teleport(behind);
                         player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
+                        try { org.bukkit.Bukkit.getServer().getPluginManager().callEvent(new dev.elysium.core.event.ElysiumDashEvent(player, "KATANA", "PHANTOM_KUNAI")); } catch (Exception ignored) {}
                         
                         cancel();
                         return;
@@ -140,6 +141,7 @@ public class Katana implements Listener {
                     Location tpLoc = target.getLocation().add((Math.random()-0.5)*2, 0, (Math.random()-0.5)*2);
                     tpLoc.setDirection(target.getLocation().toVector().subtract(tpLoc.toVector()));
                     player.teleport(tpLoc);
+                    try { org.bukkit.Bukkit.getServer().getPluginManager().callEvent(new dev.elysium.core.event.ElysiumDashEvent(player, "KATANA", "OMNISLASH_STRIKE")); } catch (Exception ignored) {}
                     
                     plugin.getSkillEngine().dealDamageIgnoreArmor(player, target, weapon.getBaseDamage() * 1.2);
                     player.getWorld().spawnParticle(Particle.SWEEP_ATTACK, target.getLocation().add(0, 1, 0), 1);
