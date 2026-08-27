@@ -23,7 +23,7 @@ weapons:
     passive:
       id: MOMENTUM
       name: "&c🌀 Nội tại: Động Lực Chiến"
-      description: "Mỗi lần hạ gục mục tiêu giúp tăng &c+5% Sát thương&7, cộng dồn vô hạn."
+      description: "Triệu hồi một cơn bão hoa anh đào rực rỡ, liên tục cấu rỉa và làm chậm toàn bộ kẻ địch trong vùng ảnh hưởng."
     skill1:
       id: BLADE_DASH
       name: "&c[CP] Lướt Kiếm"
@@ -64,7 +64,7 @@ weapons:
     passive:
       id: BUOC_HOA
       name: "&d🌀 Nội tại: Kiếm Phong"
-      description: "Nhặt hoa: Hồi &a8% HP&7, &e-1.5s CD C1&7."
+      description: "Lướt chớp nhoáng đến mục tiêu chỉ định, miễn nhiễm khống chế và cường hóa toàn bộ đòn đánh."
     skill1:
       id: FLORENTINO_THROW
       name: "&d[CP] Thưởng Hoa"
@@ -106,7 +106,7 @@ weapons:
     passive:
       id: SHADOW_STRIKE
       name: "&c🌀 Nội tại: Ẩn Giấu"
-      description: "Tăng &c+15% ST&7 khi đánh lén."
+      description: "Vung kiếm chém ra một luồng kiếm khí bán nguyệt khổng lồ, xuyên thấu mọi mục tiêu trên đường bay gây &c300% ST&7."
     skill1:
       id: PHANTOM_KUNAI
       name: "&c[CP] Phi Dao"
@@ -147,7 +147,7 @@ weapons:
     passive:
       id: FROSTBITE
       name: "&b🌀 Nội tại: Tê Cóng"
-      description: "Mọi đòn đánh phép gây Làm Chậm 10% trong 2s."
+      description: "Giải phóng luồng khí lạnh tối thượng, lập tức &bĐóng Băng&7 toàn bộ kẻ địch xung quanh trong 3s."
     skill1:
       id: ICE_SHARD
       name: "&b[CP] Mảnh Băng"
@@ -194,7 +194,7 @@ weapons:
     passive:
       id: MARKSMAN
       name: "&a🌀 Nội tại: Bắn Tỉa"
-      description: "Khoảng cách càng xa, ST càng lớn (tối đa +50%)."
+      description: "Bắn một mũi tên tín hiệu lên trời, kéo theo một cơn &cMưa Tên&7 trút xuống vùng chỉ định gây ST liên tục."
     skill1:
       id: RAPID_FIRE
       name: "&a[CP] Liên Xạ"

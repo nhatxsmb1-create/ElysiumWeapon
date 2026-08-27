@@ -19,10 +19,13 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 
 import java.util.Map;
 
-public class ElysiumWeapon extends JavaPlugin {
+public class ElysiumWeapon extends JavaPlugin implements Listener {
 
     private static ElysiumWeapon instance;
 
@@ -119,6 +122,12 @@ public class ElysiumWeapon extends JavaPlugin {
         if (removedCount > 0) {
             getLogger().info("[CleanUp] ÄĂ£ dá»n dáº¹p thĂ nh cĂ´ng " + removedCount + " ArmorStand 'Marked' bá»‹ káº¹t!");
         }
+    }
+
+    
+    @EventHandler
+    public void onJoinUpdateLore(PlayerJoinEvent e) {
+        weaponManager.updatePlayerInventory(e.getPlayer());
     }
 
     public static ElysiumWeapon   getInstance()         { return instance; }

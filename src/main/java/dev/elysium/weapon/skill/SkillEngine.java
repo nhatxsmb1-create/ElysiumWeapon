@@ -48,6 +48,7 @@ public class SkillEngine {
         public boolean executeSkill(Player player, WeaponData weapon,
                               WeaponData.SkillData skill, PlayerWeaponState state) {
         if (state.isOnCooldown(skill.getId())) {
+            player.sendActionBar(color("&c⏳ Đang hồi chiêu! &e(" + state.getCooldownRemaining(skill.getId()) + "s)"));
             return false;
         }
 
