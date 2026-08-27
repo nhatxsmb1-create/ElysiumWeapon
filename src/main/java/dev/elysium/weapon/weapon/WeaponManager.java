@@ -158,15 +158,21 @@ public class WeaponManager {
             lore.addAll(wrapLore("&f", data.getPassive().getDescription(), 60));
         }
         if (data.getSkill1() != null) {
-            lore.add(color(data.getSkill1().getName()));
+            String mana = data.getManaCostSkill1() > 0 ? " &b(" + data.getManaCostSkill1() + " MP)" : "";
+            String cd = " &e(" + data.getSkill1().getCooldown() + "s CD)";
+            lore.add(color(data.getSkill1().getName() + mana + cd));
             lore.addAll(wrapLore("&7", data.getSkill1().getDescription(), 60));
         }
         if (data.getSkill2() != null) {
-            lore.add(color(data.getSkill2().getName()));
+            String mana = data.getManaCostSkill2() > 0 ? " &b(" + data.getManaCostSkill2() + " MP)" : "";
+            String cd = " &e(" + data.getSkill2().getCooldown() + "s CD)";
+            lore.add(color(data.getSkill2().getName() + mana + cd));
             lore.addAll(wrapLore("&7", data.getSkill2().getDescription(), 60));
         }
         if (data.getUltimate() != null) {
-            lore.add(color(data.getUltimate().getName()));
+            String mana = data.getManaCostUltimate() > 0 ? " &b(" + data.getManaCostUltimate() + " MP)" : "";
+            String cd = " &e(" + data.getUltimate().getCooldown() + "s CD)";
+            lore.add(color(data.getUltimate().getName() + mana + cd));
             lore.addAll(wrapLore("&7", data.getUltimate().getDescription(), 60));
         }
         if (data.getCombo() != null) {

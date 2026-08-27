@@ -17,9 +17,9 @@ weapons:
       - "  &7▪ ST: &c15.0  &7| Tốc: &f1.6"
     base-damage: 15.0
     base-speed: 1.6
-    mana-cost-skill1: 8
+    mana-cost-skill1: 5
     mana-cost-skill2: 15
-    mana-cost-ultimate: 30
+    mana-cost-ultimate: 35
     passive:
       id: MOMENTUM
       name: "&c🌀 Nội tại: Động Lực Chiến"
@@ -28,14 +28,17 @@ weapons:
       id: BLADE_DASH
       name: "&c[CP] Lướt Kiếm"
       description: "Lao tới trước gây &c160% ST&7 theo đường thẳng."
+      cooldown: 3
     skill2:
       id: SPIN_SLASH
       name: "&c[Shift+CT] Xoáy Phong"
       description: "Xoay kiếm 360 độ, gây &c130% ST&7 cho kẻ thù xung quanh."
+      cooldown: 8
     ultimate:
       id: SAKURA_BLOOM
       name: "&c[Shift+CP] Bão Hoa Anh Đào"
       description: "Tạo vùng bão hoa gây sát thương liên tục lên kẻ thù."
+      cooldown: 25
 
   FLORENTINO_SWORD:
     display-name: "&d&lKiếm Florentino &7(Hero)"
@@ -55,9 +58,9 @@ weapons:
       - "  &7▪ ST: &c18.0  &7| Tốc: &f1.8"
     base-damage: 18.0
     base-speed: 1.8
-    mana-cost-skill1: 0
-    mana-cost-skill2: 0
-    mana-cost-ultimate: 0
+    mana-cost-skill1: 20
+    mana-cost-skill2: 35
+    mana-cost-ultimate: 70
     passive:
       id: BUOC_HOA
       name: "&d🌀 Nội tại: Kiếm Phong"
@@ -66,14 +69,17 @@ weapons:
       id: FLORENTINO_THROW
       name: "&d[CP] Thưởng Hoa"
       description: "Phóng hoa gây &c100% ST&7."
+      cooldown: 4
     skill2:
       id: FLORENTINO_COMBO
       name: "&d[CT x3] Thưởng Kiếm"
       description: "Chém 3 nhịp."
+      cooldown: 2
     ultimate:
       id: FLORENTINO_ULT
       name: "&d[Shift+CP] Tài Hoa"
       description: "Lướt tới mục tiêu."
+      cooldown: 20
 
   KATANA:
     display-name: "&c&lKatana &7(Assassin)"
@@ -87,11 +93,16 @@ weapons:
       - HIDE_ATTRIBUTES
     lore:
       - "&7🩸 Thanh kiếm sắc lẹm trong đêm tối."
+      - "&7Tốc độ vung kiếm nhanh như chớp."
+      - ""
+      - "&6❖ &eChỉ số:"
+      - "  &7▪ ST: &c25.0  &7| Tốc: &f2.2"
+      - "  &7▪ Chí Mạng: &c+15%"
     base-damage: 25.0
     base-speed: 2.2
-    mana-cost-skill1: 0
-    mana-cost-skill2: 0
-    mana-cost-ultimate: 0
+    mana-cost-skill1: 5
+    mana-cost-skill2: 20
+    mana-cost-ultimate: 50
     passive:
       id: SHADOW_STRIKE
       name: "&c🌀 Nội tại: Ẩn Giấu"
@@ -100,14 +111,17 @@ weapons:
       id: PHANTOM_KUNAI
       name: "&c[CP] Phi Dao"
       description: "Ném phi dao."
+      cooldown: 1
     skill2:
       id: OMNISLASH
       name: "&c[Shift+CP] Vũ Điệu Bóng Đêm"
       description: "&8Tàng hình&7 chém 5 nhát."
+      cooldown: 8
     ultimate:
       id: MOON_SLASH
       name: "&c[Shift+CT] Trảm Nguyệt"
       description: "Kiếm khí xuyên thấu."
+      cooldown: 20
 
   ICE_STAFF:
     display-name: "&b&lTrượng Băng Giá &7(Mage)"
@@ -127,9 +141,9 @@ weapons:
       - "  &7▪ ST Phép: &b40.0  &7| Hồi Mana: &f+15%"
     base-damage: 40.0
     base-speed: 1.2
-    mana-cost-skill1: 15
-    mana-cost-skill2: 30
-    mana-cost-ultimate: 100
+    mana-cost-skill1: 25
+    mana-cost-skill2: 60
+    mana-cost-ultimate: 120
     passive:
       id: FROSTBITE
       name: "&b🌀 Nội tại: Tê Cóng"
@@ -138,18 +152,21 @@ weapons:
       id: ICE_SHARD
       name: "&b[CP] Mảnh Băng"
       description: "Bắn ra mũi tên băng gây &c120% ST Phép&7."
+      cooldown: 2
       particle: SNOWBALL
       sound: BLOCK_GLASS_BREAK
     skill2:
       id: BLIZZARD
       name: "&b[CT x3] Bão Tuyết"
       description: "Tạo vùng bão tuyết gây sát thương liên tục."
+      cooldown: 8
       particle: SNOWFLAKE
       sound: WEATHER_RAIN
     ultimate:
       id: ABSOLUTE_ZERO
       name: "&b[Shift+CP] Độ Không Tuyệt Đối"
       description: "Đóng băng tất cả kẻ địch xung quanh trong 3s."
+      cooldown: 20
       particle: FIREWORKS_SPARK
       sound: ENTITY_PLAYER_HURT_FREEZE
 
@@ -171,9 +188,9 @@ weapons:
       - "  &7▪ ST: &c30.0  &7| Xuyên Giáp: &f+10%"
     base-damage: 30.0
     base-speed: 1.0
-    mana-cost-skill1: 5
+    mana-cost-skill1: 10
     mana-cost-skill2: 20
-    mana-cost-ultimate: 80
+    mana-cost-ultimate: 60
     passive:
       id: MARKSMAN
       name: "&a🌀 Nội tại: Bắn Tỉa"
@@ -182,18 +199,21 @@ weapons:
       id: RAPID_FIRE
       name: "&a[CP] Liên Xạ"
       description: "Bắn liên tục 3 mũi tên."
+      cooldown: 3
       particle: CRIT
       sound: ENTITY_ARROW_SHOOT
     skill2:
       id: POISON_ARROW
       name: "&a[CT] Tên Tẩm Độc"
       description: "Mũi tên gây sát thương Độc trong 5s."
+      cooldown: 10
       particle: SLIME
       sound: ENTITY_SPIDER_DEATH
     ultimate:
       id: ARROW_RAIN
       name: "&a[Shift+CP] Mưa Tên"
       description: "Trút cơn mưa mũi tên xuống một vùng chỉ định."
+      cooldown: 20
       particle: CAMPFIRE_COSY_SMOKE
       sound: ENTITY_FIREWORK_ROCKET_BLAST
 
@@ -216,9 +236,9 @@ weapons:
       - "  &7▪ Chống chịu: &a+20%"
     base-damage: 55.0
     base-speed: 0.8
-    mana-cost-skill1: 0
-    mana-cost-skill2: 0
-    mana-cost-ultimate: 0
+    mana-cost-skill1: 10
+    mana-cost-skill2: 20
+    mana-cost-ultimate: 45
     passive:
       id: HEAVY_CLEAVE
       name: "&6🌀 Nội tại: Cuồng Nộ Sát"
@@ -227,17 +247,20 @@ weapons:
       id: LEAP_SMASH
       name: "&6[CP] Dậm Nhảy Đứt Gãy"
       description: "Phóng vọt lên không và nện mạnh xuống đất. Gây &c180% ST&7 và &eHất tung&7 kẻ địch xung quanh."
+      cooldown: 5
       particle: EXPLOSION
       sound: ENTITY_GENERIC_EXPLODE
     skill2:
       id: WHIRLWIND
       name: "&6[CT x3] Cuồng Phong Trảm"
       description: "Xoay vô lăng kiếm liên tục trong 3s, mỗi 0.5s gây &c80% ST&7 lên mọi kẻ địch quanh bản thân."
+      cooldown: 12
       particle: SWEEP_ATTACK
       sound: ENTITY_PLAYER_ATTACK_SWEEP
     ultimate:
       id: DRAGON_EXECUTION
       name: "&6[Shift+CP] Long Kiếm Phán Quyết"
       description: "Tụ lực và chém xuống đòn sấm sét gây &c400% ST&7. Dưới &a30% HP&7 -> &cKết Liễu&7."
+      cooldown: 30
       particle: FLASH
       sound: ENTITY_LIGHTNING_BOLT_THUNDER
