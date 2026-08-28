@@ -93,6 +93,11 @@ public class FlorentinoSkill {
             double trueDamage = (targetMaxHp * (percentHpTrueDmg / 100.0));
             double totalDamage = physicalDmg + trueDamage;
 
+            try {
+                double metaMult = dev.elysium.core.api.CoreAPI.getMetaMultiplier("ASSASSIN");
+                totalDamage *= metaMult;
+            } catch (Exception e) {}
+
             target.setNoDamageTicks(0);
             target.damage(totalDamage, damager);
 

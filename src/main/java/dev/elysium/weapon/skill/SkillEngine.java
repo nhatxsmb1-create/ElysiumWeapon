@@ -102,10 +102,19 @@ public class SkillEngine {
     public void dealDamage(Player attacker, LivingEntity target, double damage) {
         if (!isValidTarget(attacker, target)) return;
         PlayerWeaponState state = plugin.getWeaponManager().getState(attacker);
+        
+        double metaMult = 1.0;
+        try {
+            WeaponData w = plugin.getWeaponManager().getWeapon(state.getCurrentWeapon());
+            if (w != null && w.getClassAffinity() != null) {
+                metaMult = dev.elysium.core.api.CoreAPI.getMetaMultiplier(w.getClassAffinity().name());
+            }
+        } catch (Exception e) {}
+        
         state.setSkillDamage(true);
         try {
             target.setNoDamageTicks(0);
-            target.damage(damage * getAffinityMultiplier(attacker), attacker);
+            target.damage(damage * getAffinityMultiplier(attacker) * metaMult, attacker);
         } finally {
             state.setSkillDamage(false);
         }
@@ -116,11 +125,18 @@ public class SkillEngine {
         double bonus = plugin.getWeaponMastery().getDamageBonus(attacker, weapon.getId(), skillSlot);
         double affinityMult = plugin.getWeaponManager().checkAffinity(attacker, weapon) ? 1.0 : 0.5;
         
+        double metaMult = 1.0;
+        try {
+            if (weapon.getClassAffinity() != null) {
+                metaMult = dev.elysium.core.api.CoreAPI.getMetaMultiplier(weapon.getClassAffinity().name());
+            }
+        } catch (Exception e) {}
+        
         PlayerWeaponState state = plugin.getWeaponManager().getState(attacker);
         state.setSkillDamage(true);
         try {
             target.setNoDamageTicks(0);
-            target.damage(damage * bonus * affinityMult, attacker);
+            target.damage(damage * bonus * affinityMult * metaMult, attacker);
         } finally {
             state.setSkillDamage(false);
         }
