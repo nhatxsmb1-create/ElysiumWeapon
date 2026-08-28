@@ -105,9 +105,9 @@ public class SkillEngine {
         
         double metaMult = 1.0;
         try {
-            WeaponData w = plugin.getWeaponManager().getWeapon(state.getCurrentWeapon());
-            if (w != null && w.getClassAffinity() != null) {
-                metaMult = dev.elysium.core.api.CoreAPI.getMetaMultiplier(w.getClassAffinity().name());
+            WeaponData w = plugin.getWeaponManager().getWeaponData(state.getCurrentWeapon());
+            if (w != null && w.getAffinity() != null) {
+                metaMult = dev.elysium.core.api.CoreAPI.getMetaMultiplier(w.getAffinity().name());
             }
         } catch (Exception e) {}
         
@@ -127,8 +127,8 @@ public class SkillEngine {
         
         double metaMult = 1.0;
         try {
-            if (weapon.getClassAffinity() != null) {
-                metaMult = dev.elysium.core.api.CoreAPI.getMetaMultiplier(weapon.getClassAffinity().name());
+            if (weapon.getAffinity() != null) {
+                metaMult = dev.elysium.core.api.CoreAPI.getMetaMultiplier(weapon.getAffinity().name());
             }
         } catch (Exception e) {}
         
